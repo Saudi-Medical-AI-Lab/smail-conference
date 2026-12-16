@@ -4,7 +4,9 @@ import { App } from "./app/App";
 import { loadPage } from "./app/pages";
 import { LANGS, PAGES, direction, langFromPath, pageFromPath, pathFor, type Lang, type PageId } from "./lib/lang";
 import { pageMeta, type PageMeta } from "./lib/meta";
+import { copy } from "./content";
 import { peopleWithoutPhoto } from "./content/people";
+import { OG_LOCALE, SITE, imageUrl, llmsText, pageUrl, structuredData } from "./lib/seo";
 
 export interface Rendered {
   html: string;
@@ -12,10 +14,11 @@ export interface Rendered {
   dir: "ltr" | "rtl";
   page: PageId | null;
   meta: PageMeta;
+  siteName: string;
 }
 
 export const urls: string[] = LANGS.flatMap((lang) => PAGES.map((page) => pathFor(lang, page)));
-export { PAGES, LANGS, pathFor, peopleWithoutPhoto };
+export { PAGES, LANGS, OG_LOCALE, SITE, imageUrl, llmsText, pageUrl, pathFor, peopleWithoutPhoto, structuredData };
 
 export async function render(url: string): Promise<Rendered> {
   const lang = langFromPath(url);
@@ -26,5 +29,5 @@ export async function render(url: string): Promise<Rendered> {
       <App />
     </StaticRouter>,
   );
-  return { html, lang, dir: direction(lang), page, meta: pageMeta(lang, page ?? "home") };
+  return { html, lang, dir: direction(lang), page, meta: pageMeta(lang, page ?? "home"), siteName: copy[lang].common.siteName };
 }

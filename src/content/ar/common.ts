@@ -1,6 +1,8 @@
 import type { common as en } from "../en/common";
 
 export const common: typeof en = {
+  orgName: "مختبر الذكاء الاصطناعي الطبي المتخصص",
+  location: { city: "الرياض", country: "المملكة العربية السعودية" },
   siteName: "المؤتمر الأول لسمايل",
   onThisPage: "في هذه الصفحة",
   skip: "الانتقال إلى المحتوى",

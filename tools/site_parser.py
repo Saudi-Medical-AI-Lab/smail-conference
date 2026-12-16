@@ -12,6 +12,12 @@ class PageParser(HTMLParser):
         self.ids: set[str] = set()
         self.dates: list[str] = []  # datetime attributes of <time> elements
         self.problems: list[str] = []
+        self.meta: dict[str, str] = {}  # <meta name|property> to content
+        self.links: list[dict[str, str]] = []  # every <link>, as its attributes
+        self.json_ld: list[str] = []  # the text of every JSON-LD block
+        self._in_json_ld = False
+        self._in_title = False
+        self.title = ""
         self.h1_count = 0
         self.html_attrs: dict[str, str] = {}
 
@@ -21,11 +27,33 @@ class PageParser(HTMLParser):
             self.html_attrs = a
         if "id" in a:
             self.ids.add(a["id"])
+        if tag == "title":
+            self._in_title = True
         if tag == "h1":
             self.h1_count += 1
         if tag == "time" and a.get("datetime"):
             self.dates.append(a["datetime"])
+        if tag == "meta" and (a.get("name") or a.get("property")):
+            self.meta[a.get("name") or a["property"]] = a.get("content", "")
+        if tag == "link":
+            self.links.append(a)
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._in_json_ld = True
+            self.json_ld.append("")
+            return  # data, not code: the CSP does not block it
         self._check_attributes(tag, a)
+
+    def handle_data(self, data: str) -> None:
+        if self._in_json_ld:
+            self.json_ld[-1] += data
+        if self._in_title:
+            self.title += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self._in_json_ld = False
+        if tag == "title":
+            self._in_title = False
 
     def _check_attributes(self, tag: str, a: dict[str, str]) -> None:
         url = a.get("href") if tag in ("a", "link") else a.get("src") if tag in ("img", "script", "source") else None

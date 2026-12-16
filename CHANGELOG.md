@@ -2,6 +2,13 @@
 
 Dates are in ISO format.
 
+## Unreleased
+
+- Icons from the logo (favicon, Apple touch icon, app icons, web app manifest) and a link preview image in English and Arabic.
+- Every page has Open Graph and X card tags, a canonical link and `hreflang` links, JSON-LD (organization, website, event, breadcrumbs, FAQ), and the sitemap lists the language alternates. The 404 page is `noindex`.
+- New `llms.txt` and `.well-known/security.txt`, both written at build.
+- The page checks now cover all of this.
+
 ## 2026-12-17: new site (SC-5)
 
 Look and feel

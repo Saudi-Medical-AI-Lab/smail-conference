@@ -10,7 +10,7 @@
 
 ## About the conference
 
-The First SMAIL Conference is a two-day medical AI research conference, proposed for 1 and 2 February 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). SMAIL is the Saudi Medical AI Lab ([smail.org.sa](https://smail.org.sa)).
+The First SMAIL Conference is a one-day medical AI research conference in Riyadh, proposed for 28 September 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). SMAIL is the Specialized Medical AI Lab ([smail.org.sa](https://smail.org.sa)).
 
 The dates are proposed until the organizing committee confirms them. The pages say so.
 
@@ -59,7 +59,7 @@ Read [AGENTS.md](AGENTS.md). The rules are strict and short. The skills are in `
 
 ## Contact
 
-- Email: Saudimedicalailab@gmail.com
+- Email: admin@smail.org.sa
 - LinkedIn: [Saudi Medical AI Lab](https://www.linkedin.com/company/saudi-medical-ai-lab)
 
 ## License

@@ -44,6 +44,8 @@ export const people: Person[] = [
       en: "Principal Scientist, Qatar Computing Research Institute, Hamad Bin Khalifa University (HBKU)",
       ar: "كبير العلماء، معهد قطر لبحوث الحوسبة، جامعة حمد بن خليفة (HBKU)",
     },
+    photo: "/images/people/halima-bensmail.webp",
+    photoSource: "https://www.hbku.edu.qa/en/staff/halima-bensmail",
   },
   {
     id: "salem",
@@ -53,6 +55,8 @@ export const people: Person[] = [
       en: "Research Scientist, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
       ar: "باحث علمي، جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
     },
+    photo: "/images/people/mostafa-salem.webp",
+    photoSource: "https://mostafasalem.netlify.app/",
   },
   {
     id: "almasni",
@@ -71,6 +75,8 @@ export const people: Person[] = [
       en: "Assistant Professor of Personalized Medicine, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
       ar: "أستاذ مساعد في الطب الشخصي، جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
     },
+    photo: "/images/people/jianing-qiu.webp",
+    photoSource: "https://mbzuai.ac.ae/study/faculty/jianing-qiu/",
   },
   {
     id: "househ",
@@ -80,6 +86,8 @@ export const people: Person[] = [
       en: "Professor, College of Science and Engineering, Hamad Bin Khalifa University (HBKU)",
       ar: "أستاذ، كلية العلوم والهندسة، جامعة حمد بن خليفة (HBKU)",
     },
+    photo: "/images/people/mowafa-househ.webp",
+    photoSource: "https://www.hbku.edu.qa/en/staff/mowafa-househ",
   },
   {
     id: "razzak",
@@ -107,6 +115,8 @@ export const people: Person[] = [
       en: "Associate Professor of Computer Vision, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
       ar: "أستاذ مشارك في الرؤية الحاسوبية، جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
     },
+    photo: "/images/people/mohammad-yaqub.webp",
+    photoSource: "https://mbzuai.ac.ae/academics/faculty-directory/mohammad-yaqub",
   },
   {
     id: "abdalrazaq",

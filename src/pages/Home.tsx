@@ -4,6 +4,7 @@ import { ButtonLink, ButtonMail, LinkArrow, SocialButtons } from "../components/
 import { Awards } from "../components/Awards";
 import { Countdown } from "../components/Countdown";
 import { DayPlan } from "../components/DayPlan";
+import { Note, Prose, Subheading } from "../components/content";
 import { PersonCard } from "../components/PersonCard";
 import { PAGE_WIDTH, Section } from "../components/Section";
 import { Timeline } from "../components/Timeline";
@@ -71,19 +72,12 @@ export function Home() {
               { key: "conference", label: home.dates.conference },
             ]}
           />
-          <p className="text-sm text-ink-3">{home.dates.note}</p>
+          <Note>{home.dates.note}</Note>
         </div>
       </Section>
 
       <Section id="tracks" title={tracks.title}>
-        <div className="grid gap-8">
-          <TrackExplorer />
-          <p>
-            <LinkArrow page="papers" hash="tracks">
-              {home.day.link}
-            </LinkArrow>
-          </p>
-        </div>
+        <TrackExplorer />
       </Section>
 
       <Section id="day" title={home.day.title}>
@@ -97,21 +91,23 @@ export function Home() {
       </Section>
 
       <Section id="about" title={home.about.title}>
-        <div className="grid max-w-2xl gap-5 text-xl">
-          <p>{home.about.p1}</p>
-          <p className="text-ink-2">{home.about.p2}</p>
+        <div className="grid gap-10">
+          <div className="grid max-w-2xl gap-5 text-xl">
+            <p>{home.about.p1}</p>
+            <p className="text-ink-2">{home.about.p2}</p>
+          </div>
+          <div className="grid gap-4">
+            <Subheading>{home.awards.title}</Subheading>
+            <Awards items={home.awards.items} />
+          </div>
         </div>
-      </Section>
-
-      <Section id="awards" title={home.awards.title}>
-        <Awards items={home.awards.items} />
       </Section>
 
       <Section id="chairs" title={home.people.title}>
         <div className="grid gap-8">
-          <div className="grid max-w-2xl gap-8 sm:grid-cols-2">
-            <PersonCard person={personById("baharoon")} />
-            <PersonCard person={personById("aldeeri")} />
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <PersonCard person={personById("baharoon")} size="card" />
+            <PersonCard person={personById("aldeeri")} size="card" />
           </div>
           <p>
             <LinkArrow page="organizers">{home.people.link}</LinkArrow>
@@ -120,8 +116,10 @@ export function Home() {
       </Section>
 
       <Section id="sponsors" title={home.sponsors.title} tint>
-        <div className="grid max-w-2xl gap-5">
-          <p className="text-xl">{home.sponsors.text}</p>
+        <div className="grid gap-5">
+          <Prose>
+            <p>{home.sponsors.text}</p>
+          </Prose>
           <p>
             <LinkArrow page="sponsors">{home.sponsors.link}</LinkArrow>
           </p>
@@ -129,8 +127,10 @@ export function Home() {
       </Section>
 
       <Section id="contact" title={home.contact.title}>
-        <div className="grid max-w-2xl gap-5">
-          <p className="text-xl">{home.contact.text}</p>
+        <div className="grid gap-5">
+          <Prose>
+            <p>{home.contact.text}</p>
+          </Prose>
           <div className="flex flex-wrap gap-3">
             <ButtonMail address={EMAIL} />
             <SocialButtons />

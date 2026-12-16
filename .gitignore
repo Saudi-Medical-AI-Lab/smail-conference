@@ -1,0 +1,16 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+# Tools
+node_modules/
+__pycache__/
+# Local agent settings
+.claude/settings.local.json
+.claude/worktrees/

@@ -1,0 +1,11 @@
+/* Document: A4 portrait, white page. Read on paper or a laptop. */
+@page { size: A4; margin: 0; }
+:root {
+  --bg: #ffffff; --card: #f7f7f8;
+  --pw: 210mm; --ph: 297mm; --pad-t: 18mm; --pad-x: 20mm; --pad-b: 18mm;
+  --bar-gap: 22mm; --logo-h: 10mm; --label-gap: 4mm;
+  --fs: 11.5pt; --fs-s: 10pt; --fs-xs: 8.5pt; --fs-label: 10pt; --fs-lead: 13pt;
+  --fs-t: 12.5pt; --fs-n: 18pt; --fs-big: 26pt; --fs-h2: 34pt; --fs-h2-side: 28pt; --fs-h1: 64pt;
+  --h2-gap: 12mm; --gap: 5mm; --gap-l: 8mm; --r: 2mm; --card-pad: 5mm 4.5mm;
+  --measure: 160mm; --side-w: 60mm; --hb-h: 8mm;
+}

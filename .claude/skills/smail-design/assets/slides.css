@@ -1,0 +1,15 @@
+/* Slides: 16:9, the widescreen size (13.333 x 7.5 inches), on the site's page grey.
+   Calm sizes: lots of space, nothing shouts. Bigger text looks zoomed in on a screen. */
+@page { size: 338.67mm 190.5mm; margin: 0; }
+:root {
+  --bg: #f7f7f8; --card: #ffffff;
+  --pw: 338.67mm; --ph: 190.5mm; --pad-t: 14mm; --pad-x: 24mm; --pad-b: 13mm;
+  --bar-gap: 11mm; --logo-h: 9mm; --label-gap: 2.4mm;
+  --fs: 12pt; --fs-s: 10.5pt; --fs-xs: 8.8pt; --fs-label: 9.5pt; --fs-lead: 13.5pt;
+  --fs-t: 13pt; --fs-n: 18pt; --fs-big: 36pt; --fs-h2: 31pt; --fs-h2-side: 26pt; --fs-h1: 58pt;
+  --h2-gap: 8mm; --gap: 5mm; --gap-l: 10mm; --r: 2mm; --card-pad: 4.5mm 5mm;
+  --measure: 230mm; --side-w: 85mm; --hb-h: 8mm;
+}
+/* on a slide, the content sits in the middle of the space under the title, a little high */
+.page:not(.cover):not(.statement) { display: flex; flex-direction: column; }
+.pbody { flex: 1; display: flex; flex-direction: column; justify-content: safe center; padding-bottom: 24mm; }

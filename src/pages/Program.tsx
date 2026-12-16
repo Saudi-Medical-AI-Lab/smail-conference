@@ -29,7 +29,7 @@ export function Program() {
             <FactNote>{facts.formatNote}</FactNote>
           </Fact>
           <Fact icon="mic" term={common.supervision.lead}>
-            <img src="/images/sdaia-wordmark.svg" alt={common.supervision.logoAlt} width={173} height={60} className="h-12 w-auto" />
+            <img src="/images/sdaia-wordmark.svg" alt={common.supervision.logoAlt} width={173} height={60} fetchPriority="high" decoding="async" className="mx-auto h-12 w-auto sm:mx-0" />
           </Fact>
         </FactStrip>
       </div>

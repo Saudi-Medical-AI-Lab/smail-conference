@@ -3,7 +3,7 @@ import { Icon, type IconName } from "./Icon";
 
 /** Body text: a column of paragraphs, and bulleted lists inside it, at a readable width. */
 export function Prose({ children }: { children: ReactNode }) {
-  return <div className="grid max-w-2xl gap-4 text-lg [&_ul]:grid [&_ul]:gap-2 [&_ul]:ps-5 [&_ul]:list-disc [&_li::marker]:text-ink-3">{children}</div>;
+  return <div className="grid max-w-2xl gap-4 text-lg [&_ul]:grid [&_ul]:gap-2 [&_ul]:text-start [&_ul]:ps-5 [&_ul]:list-disc [&_li::marker]:text-ink-3">{children}</div>;
 }
 
 export function Note({ children }: { children: ReactNode }) {
@@ -26,7 +26,7 @@ export function Rows({ children }: { children: ReactNode }) {
 export function Row({ term, icon, children }: { term: ReactNode; icon?: IconName; children?: ReactNode }) {
   return (
     <div className="grid gap-1 border-t border-rule py-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6">
-      <dt className="flex items-start gap-3 font-medium">
+      <dt className="flex items-start justify-center gap-3 font-medium md:justify-start">
         {icon ? <Icon name={icon} className="mt-0.5 size-5 shrink-0 text-red" /> : null}
         <span>{term}</span>
       </dt>
@@ -119,7 +119,7 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
               className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out ${isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <div className="max-w-2xl pb-5 text-ink-2">{item.answer}</div>
+                <div className="max-w-2xl pb-5 text-start text-ink-2">{item.answer}</div>
               </div>
             </div>
           </div>

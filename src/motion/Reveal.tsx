@@ -1,7 +1,7 @@
-import { animate, inView, stagger } from "motion";
+import { animate, stagger } from "motion";
 import { useRef, type ElementType, type ReactNode } from "react";
 import { useIsoLayoutEffect } from "../lib/use-iso-layout-effect";
-import { DURATION, EASE_OUT, isOnFirstScreen, prefersReducedMotion } from "./tokens";
+import { DURATION, EASE_OUT, isOnFirstScreen, onReach, skipsEntrance } from "./tokens";
 
 interface RevealProps {
   children: ReactNode;
@@ -23,12 +23,12 @@ export function Reveal({ children, as: Tag = "div", className, delay = 0, each =
 
   useIsoLayoutEffect(() => {
     const element = ref.current;
-    if (!element || prefersReducedMotion() || isOnFirstScreen(element)) return;
+    if (!element || skipsEntrance() || isOnFirstScreen(element)) return;
     const targets = each ? Array.from(element.children) : [element];
     animate(targets, { opacity: 0, transform: "translateY(24px)" }, { duration: 0 });
-    return inView(element, () => {
+    return onReach(element, () => {
       animate(targets, { opacity: 1, transform: "none" }, { duration: DURATION.slow, delay: each ? stagger(0.08, { startDelay: delay }) : delay, ease: EASE_OUT });
-    }, { amount: 0.15 });
+    });
   }, [delay, each]);
 
   return (

@@ -1,10 +1,10 @@
-import { animate, inView, stagger } from "motion";
+import { animate, stagger } from "motion";
 import { useRef } from "react";
 import { useLang } from "../app/lang-context";
 import { dayNumber, formatDate, isoDate, monthName, type DateKey } from "../lib/dates";
 import { useIsoLayoutEffect } from "../lib/use-iso-layout-effect";
 import { CountUp } from "../motion/CountUp";
-import { DURATION, EASE_OUT, isOnFirstScreen, prefersReducedMotion } from "../motion/tokens";
+import { DURATION, EASE_OUT, isOnFirstScreen, onReach, skipsEntrance } from "../motion/tokens";
 
 export interface TimelineItem {
   key: DateKey;
@@ -18,7 +18,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
 
   useIsoLayoutEffect(() => {
     const root = list.current;
-    if (!root || prefersReducedMotion()) return;
+    if (!root || skipsEntrance()) return;
     const rules = root.querySelectorAll<HTMLElement>("[data-rule]");
     const marks = root.querySelectorAll<HTMLElement>("[data-mark]");
     const run = () => {
@@ -31,18 +31,18 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
       run();
       return;
     }
-    return inView(root, run, { amount: 0.5 });
+    return onReach(root, run);
   }, []);
 
   return (
-    <ol ref={list} className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <ol ref={list} className="grid gap-x-6 gap-y-12 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, index) => {
         const last = index === items.length - 1;
         const year = formatDate(item.key, lang).split(" ").pop();
         return (
-          <li key={item.key} className="relative pt-6">
+          <li key={item.key} className="relative pt-8 sm:pt-6">
             <span data-rule className="absolute inset-x-0 top-0 h-px origin-left bg-rule-strong rtl:origin-right" />
-            <span data-mark className={`absolute start-0 top-0 size-3 -translate-y-1/2 ${last ? "bg-red" : "bg-ink"}`} />
+            <span data-mark className={`absolute start-1/2 top-0 -ms-1.5 size-3 -translate-y-1/2 sm:start-0 sm:ms-0 ${last ? "bg-red" : "bg-ink"}`} />
             <time dateTime={isoDate(item.key)} className="block">
               <CountUp value={dayNumber(item.key)} className="text-5xl font-medium tabular-nums tracking-tight rtl:tracking-normal" />
               <span className="mt-1 block text-lg text-ink-2">

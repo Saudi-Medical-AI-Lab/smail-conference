@@ -1,8 +1,8 @@
-import { animate, inView } from "motion";
+import { animate } from "motion";
 import { useRef } from "react";
 import { useLang } from "../app/lang-context";
 import { useIsoLayoutEffect } from "../lib/use-iso-layout-effect";
-import { DURATION, EASE_OUT, isOnFirstScreen, prefersReducedMotion } from "./tokens";
+import { DURATION, EASE_OUT, isOnFirstScreen, onReach, skipsEntrance } from "./tokens";
 
 const LOCALES = { en: "en-GB", ar: "ar-SA-u-nu-arab" } as const;
 
@@ -14,7 +14,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
 
   useIsoLayoutEffect(() => {
     const element = ref.current;
-    if (!element || prefersReducedMotion()) return;
+    if (!element || skipsEntrance()) return;
     const run = () => {
       animate(0, value, {
         duration: DURATION.slow * 1.6,
@@ -29,7 +29,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
       run();
       return;
     }
-    return inView(element, run, { amount: 0.6 });
+    return onReach(element, run);
   }, [value, lang]);
 
   return (

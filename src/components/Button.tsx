@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 import { PageLink } from "./PageLink";
 
 const BASE =
-  "inline-flex min-h-11 items-center justify-center rounded-[2px] border px-6 font-medium transition-colors duration-150 active:translate-y-px";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-[2px] border px-6 sm:min-h-11 sm:w-auto font-medium transition-colors duration-150 active:translate-y-px";
 const VARIANTS = {
   primary: "border-ink bg-ink text-paper hover:border-red-deep hover:bg-red-deep",
   secondary: "border-ink text-ink hover:bg-ink hover:text-paper",

@@ -25,14 +25,14 @@ export function Home() {
     <>
       <section className={`${PAGE_WIDTH} pb-16 pt-10 md:pb-24 md:pt-16`}>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-16">
-          <div>
-            <h1 className="text-display max-w-[13ch] leading-[1.02] tracking-tight rtl:max-w-none rtl:leading-[1.25] rtl:tracking-normal">
+          <div className="text-center lg:text-start">
+            <h1 className="text-display mx-auto max-w-[13ch] lg:mx-0 leading-[1.02] tracking-tight rtl:max-w-none rtl:leading-[1.25] rtl:tracking-normal">
               <RiseWords text={hero.title} />
             </h1>
-            <p className="rise mt-8 max-w-2xl text-xl text-ink-2 md:text-2xl" style={{ "--i": 6 } as CSSProperties}>
+            <p className="rise mx-auto mt-8 max-w-2xl text-xl text-ink-2 md:text-2xl lg:mx-0" style={{ "--i": 6 } as CSSProperties}>
               {hero.lead}
             </p>
-            <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-3" style={{ "--i": 8 } as CSSProperties}>
+            <div className="rise mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 lg:justify-start" style={{ "--i": 8 } as CSSProperties}>
               <ButtonLink page="papers">{hero.cta}</ButtonLink>
               <LinkArrow page="program">{hero.ctaProgram}</LinkArrow>
             </div>
@@ -57,7 +57,7 @@ export function Home() {
             <FactNote>{hero.formatNote}</FactNote>
           </Fact>
           <Fact icon="mic" term={common.supervision.lead}>
-            <img src="/images/sdaia-wordmark.svg" alt={common.supervision.logoAlt} width={173} height={60} className="h-12 w-auto" />
+            <img src="/images/sdaia-wordmark.svg" alt={common.supervision.logoAlt} width={173} height={60} fetchPriority="high" decoding="async" className="mx-auto h-12 w-auto sm:mx-0" />
           </Fact>
         </FactStrip>
       </section>
@@ -83,7 +83,7 @@ export function Home() {
       <Section id="day" title={home.day.title}>
         <div className="grid gap-10">
           <p className="max-w-2xl text-xl text-ink-2">{home.day.intro}</p>
-          <DayPlan items={home.day.items} />
+          <DayPlan items={home.day.items} time={home.day.time} />
           <p>
             <LinkArrow page="program">{home.day.link}</LinkArrow>
           </p>
@@ -131,7 +131,7 @@ export function Home() {
           <Prose>
             <p>{home.contact.text}</p>
           </Prose>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
             <ButtonMail address={EMAIL} />
             <SocialButtons />
           </div>

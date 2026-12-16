@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { App } from "./app/App";
+import { loadPage } from "./app/pages";
 import { LANGS, PAGES, direction, langFromPath, pageFromPath, pathFor, type Lang, type PageId } from "./lib/lang";
 import { pageMeta, type PageMeta } from "./lib/meta";
 import { peopleWithoutPhoto } from "./content/people";
@@ -16,9 +17,10 @@ export interface Rendered {
 export const urls: string[] = LANGS.flatMap((lang) => PAGES.map((page) => pathFor(lang, page)));
 export { PAGES, LANGS, pathFor, peopleWithoutPhoto };
 
-export function render(url: string): Rendered {
+export async function render(url: string): Promise<Rendered> {
   const lang = langFromPath(url);
   const page = pageFromPath(url);
+  await loadPage(page ?? "notFound");
   const html = renderToString(
     <StaticRouter location={url}>
       <App />

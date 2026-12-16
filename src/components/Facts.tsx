@@ -12,8 +12,8 @@ export function FactStrip({ children, className = "", style }: { children: React
 
 export function Fact({ term, icon, children }: { term: string; icon?: IconName; children: ReactNode }) {
   return (
-    <div className="border-rule px-0 py-6 sm:px-6 sm:first:ps-0 lg:border-s lg:first:border-s-0 [&:not(:first-child)]:border-t sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 sm:[&:nth-child(even)]:border-s lg:[&:nth-child(even)]:border-s">
-      <dt className="flex items-center gap-2 text-sm text-ink-3">
+    <div className="border-rule px-0 py-7 text-center sm:px-6 sm:text-start sm:py-6 sm:first:ps-0 lg:border-s lg:first:border-s-0 [&:not(:first-child)]:border-t sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 sm:[&:nth-child(even)]:border-s lg:[&:nth-child(even)]:border-s">
+      <dt className="flex items-center justify-center gap-2 text-sm text-ink-3 sm:justify-start">
         {icon ? <Icon name={icon} className="size-4 text-red" /> : null}
         {term}
       </dt>

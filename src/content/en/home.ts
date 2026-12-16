@@ -32,6 +32,7 @@ export const home = {
   day: {
     title: "The day",
     intro: "One day with keynote talks, two oral sessions and two poster sessions. Every accepted paper is presented as a poster, and about 10% are also presented orally. The detailed schedule will be published on the program page.",
+    time: "Time to be announced",
     items: [
       "Keynote talks",
       "Oral session",

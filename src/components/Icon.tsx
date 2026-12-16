@@ -25,6 +25,12 @@ const LINE: Record<string, ReactNode> = {
       <path d="m3.5 6.5 8.5 7 8.5-7" />
     </>
   ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
   trophy: <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5c0 3 1.5 4.5 3.5 4.5M16 6h3.5c0 3-1.5 4.5-3.5 4.5M12 13v4M8.5 20h7M10 17h4" />,
   globe: (
     <>

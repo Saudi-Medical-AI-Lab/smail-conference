@@ -27,7 +27,7 @@ export function PageNav({ items }: { items: PageNavItem[] }) {
 
   return (
     <nav aria-label={onThisPage} className="sticky top-0 z-10 border-y border-rule bg-paper">
-      <div className={`${PAGE_WIDTH} flex items-center gap-x-8 overflow-x-auto`}>
+      <div className={`${PAGE_WIDTH} flex items-center gap-x-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
         <span className="hidden shrink-0 text-sm text-ink-3 md:block">{onThisPage}</span>
         <ul className="flex gap-x-6">
           {items.map((item) => (

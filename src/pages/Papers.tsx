@@ -79,8 +79,8 @@ export function Papers() {
           </Prose>
           <Reveal each as="ul" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {formats.items.map((item, index) => (
-              <li key={item.term} className="rounded-[2px] border border-rule p-6 transition-colors duration-200 hover:border-ink">
-                <Icon name={FORMAT_ICONS[index] ?? "file"} className="size-6 text-red" />
+              <li key={item.term} className="rounded-[2px] border border-rule p-7 transition-colors sm:p-6 duration-200 hover:border-ink">
+                <Icon name={FORMAT_ICONS[index] ?? "file"} className="mx-auto size-6 text-red sm:mx-0" />
                 <h3 className="mt-4 text-xl font-medium">{item.term}</h3>
                 <p className="mt-2 text-ink-2">{item.text}</p>
               </li>

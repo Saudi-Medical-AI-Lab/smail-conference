@@ -5,19 +5,19 @@ import { PAGE_WIDTH } from "../components/Section";
 import { Supervision } from "../components/Supervision";
 import { useCopy } from "./lang-context";
 
-const LINK = "inline-flex min-h-8 items-center transition-colors duration-150 hover:text-red-deep";
+const LINK = "inline-flex min-h-10 md:min-h-8 items-center transition-colors duration-150 hover:text-red-deep";
 
 export function Footer() {
   const { common } = useCopy();
   const { footer } = common;
   return (
-    <footer className="mt-12 border-t border-ink py-12 text-[0.9375rem] text-ink-2">
+    <footer className="mt-12 border-t border-ink py-14 text-center text-[0.9375rem] text-ink-2 md:py-12 md:text-start">
       <div className={PAGE_WIDTH}>
         <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div className="grid content-start gap-5">
-            <img src="/images/smail-logo.svg" alt={common.logoAlt} width={132} height={45} className="h-[45px] w-[132px]" />
+          <div className="grid content-start justify-items-center gap-5 md:justify-items-start">
+            <img src="/images/smail-logo.svg" alt={common.logoAlt} width={132} height={45} loading="lazy" decoding="async" className="h-[45px] w-[132px]" />
             <p className="max-w-sm">{footer.tagline}</p>
-            <Supervision className="text-[0.9375rem]" />
+            <Supervision lazy className="text-[0.9375rem]" />
           </div>
           <div>
             <h2 className="mb-3 font-medium text-ink">{footer.conference}</h2>

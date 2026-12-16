@@ -24,9 +24,9 @@ export function Countdown({ className = "" }: { className?: string }) {
   const number = new Intl.NumberFormat(LOCALES[lang], { minimumIntegerDigits: 2, useGrouping: false });
 
   return (
-    <div role="timer" aria-label={countdown.label} className={`inline-grid grid-cols-4 border-y border-rule ${className}`}>
+    <div role="timer" aria-label={countdown.label} className={`grid w-full grid-cols-4 border-y border-rule text-center sm:inline-grid sm:w-auto sm:text-start ${className}`}>
       {UNITS.map((unit, index) => (
-        <div key={unit} className={`px-4 py-3 sm:px-6 ${index === 0 ? "ps-0" : "border-s border-rule"}`}>
+        <div key={unit} className={`px-1 py-4 sm:px-6 sm:py-3 ${index === 0 ? "sm:ps-0" : "border-s border-rule"}`}>
           <span aria-hidden="true" className="block text-3xl font-medium tabular-nums leading-none sm:text-5xl">
             {left ? number.format(unit === "days" ? left.days : left[unit]) : "––"}
           </span>

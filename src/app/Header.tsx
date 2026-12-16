@@ -14,7 +14,7 @@ function LanguageSwitch() {
   const other = lang === "en" ? "ar" : "en";
   const page = pageFromPath(pathname) ?? "home";
   return (
-    <Link to={pathFor(other, page)} lang={other} hrefLang={other} aria-label={switchLanguage.aria} className="inline-flex min-h-11 items-center underline decoration-rule-strong underline-offset-4 transition-colors duration-150 hover:text-red-deep hover:decoration-current">
+    <Link to={pathFor(other, page)} lang={other} hrefLang={other} aria-label={switchLanguage.aria} className="flex min-h-12 items-center justify-center underline md:inline-flex md:min-h-11 md:justify-start decoration-rule-strong underline-offset-4 transition-colors duration-150 hover:text-red-deep hover:decoration-current">
       <Icon name="globe" className="me-2 size-4" />
       {switchLanguage.label}
     </Link>
@@ -37,13 +37,13 @@ export function Header() {
   }, [open]);
 
   const link = ({ isActive }: { isActive: boolean }) =>
-    `flex min-h-11 items-center text-[0.9375rem] transition-colors duration-150 hover:text-red-deep ${isActive ? "text-red-deep shadow-[inset_0_-2px_0_var(--color-red)] md:shadow-[inset_0_-2px_0_var(--color-red)]" : ""}`;
+    `flex min-h-12 items-center justify-center text-[0.9375rem] md:min-h-11 md:justify-start transition-colors duration-150 hover:text-red-deep ${isActive ? "text-red-deep shadow-[inset_0_-2px_0_var(--color-red)] md:shadow-[inset_0_-2px_0_var(--color-red)]" : ""}`;
 
   return (
     <header className="border-b border-rule bg-paper">
       <div className={`${PAGE_WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
         <Link to={pathFor(lang, "home")} className="py-4" aria-label={common.siteName}>
-          <img src="/images/smail-logo.svg" alt={common.logoAlt} width={132} height={45} className="h-[45px] w-[132px]" />
+          <img src="/images/smail-logo.svg" alt={common.logoAlt} width={132} height={45} fetchPriority="high" decoding="async" className="h-[45px] w-[132px]" />
         </Link>
         <button type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)} className="min-h-11 rounded-[2px] border border-rule-strong px-4 md:hidden">
           <Icon name={open ? "close" : "menu"} className="me-2 inline size-4 align-text-bottom" />

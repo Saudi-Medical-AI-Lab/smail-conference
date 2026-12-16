@@ -50,10 +50,10 @@ export function TrackExplorer() {
 
       <div>
         {tracks.items.map((track, index) => (
-          <div key={track.title} role="tabpanel" id={`track-panel-${index}`} aria-labelledby={`track-tab-${index}`} hidden={index !== active} className="panel-in">
-            <p className="text-sm tabular-nums text-red">{String(index + 1).padStart(2, "0")} / {String(tracks.items.length).padStart(2, "0")}</p>
+          <div key={track.title} role="tabpanel" id={`track-panel-${index}`} aria-labelledby={`track-tab-${index}`} hidden={index !== active} className="panel-in text-center lg:text-start">
+            <p className="text-sm tabular-nums text-red"><bdi dir="ltr">{String(index + 1).padStart(2, "0")} / {String(tracks.items.length).padStart(2, "0")}</bdi></p>
             <h3 className="mt-3 text-3xl font-medium leading-tight md:text-4xl">{track.title}</h3>
-            <p className="mt-4 max-w-xl text-lg text-ink-2">{track.scope}</p>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-ink-2 lg:mx-0">{track.scope}</p>
             <h4 className="mt-8 text-sm font-medium text-ink-3">{tracks.chairs}</h4>
             <div className="mt-3 grid gap-x-8 sm:grid-cols-2">
               {(trackChairs[index] ?? []).map((id) => (

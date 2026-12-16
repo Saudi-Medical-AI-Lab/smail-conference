@@ -51,7 +51,7 @@ export function Organizers() {
         <PeopleGrid>
           {withRole("generalChair", "programChair").map((person) => (
             <li key={person.id}>
-              <PersonCard person={person} size="card" />
+              <PersonCard person={person} size="card" eager />
             </li>
           ))}
         </PeopleGrid>
@@ -90,7 +90,7 @@ export function Organizers() {
           <Prose>
             <p>{about.smail}</p>
           </Prose>
-          <p className="flex flex-wrap gap-x-8 gap-y-3 font-medium">
+          <p className="flex flex-wrap justify-center gap-x-8 gap-y-3 font-medium md:justify-start">
             <Rich text={about.smailLink} />
             <Rich text={about.sdaiaLink} />
           </p>

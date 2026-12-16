@@ -15,7 +15,7 @@ const contentSecurityPolicy: Plugin = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), contentSecurityPolicy],
-  build: { target: "es2022" },
+  build: { target: "es2022", manifest: true },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],

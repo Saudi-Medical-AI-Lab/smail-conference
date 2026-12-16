@@ -1,58 +1,46 @@
 import { useCopy } from "../app/lang-context";
-import { ButtonMail, LinkArrow } from "../components/Button";
-import { Prose, Row, Rows } from "../components/content";
+import { ButtonMail } from "../components/Button";
+import { FactCards, InfoCards, type FactCardItem, type InfoCardItem } from "../components/InfoCards";
+import { LinkCard } from "../components/LinkCard";
+import { Prose } from "../components/content";
 import { PageHead, Section } from "../components/Section";
 import { Rich } from "../components/Rich";
+import { EMAIL } from "../content/links";
 
 export function Registration() {
   const { registration } = useCopy();
   const { attend, scholarships, contact } = registration;
+
+  const facts: FactCardItem[] = [
+    { icon: "calendar", term: attend.factDate, value: <Rich text="{date:conference}" />, note: attend.factDateNote },
+    { icon: "pin", term: attend.factPlace, value: attend.factPlaceValue, note: attend.factPlaceNote },
+    { icon: "users", term: attend.factCapacity, value: attend.factCapacityValue, note: attend.factCapacityNote },
+  ];
+  const updates: InfoCardItem[] = [
+    { icon: "file", title: attend.feesTitle, text: attend.fees },
+    { icon: "monitor", title: attend.virtualTitle, text: attend.virtual },
+    { icon: "globe", title: attend.newsTitle, text: <Rich text={attend.news} /> },
+  ];
 
   return (
     <>
       <PageHead title={registration.title} lead={registration.lead} />
 
       <Section id="register" title={attend.title}>
-        <div className="grid gap-8">
-          <Rows>
-            <Row icon="calendar" term={attend.factDate}>
-              <Rich text="{date:conference}" />
-              <span className="block text-sm text-ink-3">{attend.factDateNote}</span>
-            </Row>
-            <Row icon="pin" term={attend.factPlace}>
-              {attend.factPlaceValue}
-              <span className="block text-sm text-ink-3">{attend.factPlaceNote}</span>
-            </Row>
-            <Row icon="users" term={attend.factCapacity}>
-              {attend.factCapacityValue}
-              <span className="block text-sm text-ink-3">{attend.factCapacityNote}</span>
-            </Row>
-          </Rows>
-          <Prose>
-            <p>{attend.fees}</p>
-            <p>{attend.virtual}</p>
-            <p>
-              <Rich text={attend.news} />
-            </p>
-          </Prose>
+        <div className="grid gap-4">
+          <FactCards items={facts} />
+          <InfoCards items={updates} />
         </div>
       </Section>
 
       <Section id="scholarships" title={scholarships.title}>
-        <div className="grid gap-6">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <Prose>
             <p>{scholarships.text}</p>
           </Prose>
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
-            <a
-              href="https://smail.org.sa/students.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-medium underline decoration-rule-strong underline-offset-4 transition-colors duration-150 hover:text-red-deep hover:decoration-current"
-            >
-              {scholarships.program}
-            </a>
-            <LinkArrow page="news">{scholarships.news}</LinkArrow>
+          <div className="grid gap-4">
+            <LinkCard href="https://smail.org.sa/students.html" title={scholarships.program} />
+            <LinkCard page="news" title={scholarships.news} />
           </div>
         </div>
       </Section>
@@ -63,7 +51,7 @@ export function Registration() {
             <p>{contact.text}</p>
           </Prose>
           <p>
-            <ButtonMail address="admin@smail.org.sa" />
+            <ButtonMail address={EMAIL} />
           </p>
         </div>
       </Section>

@@ -30,7 +30,7 @@ export function ButtonMail({ address, variant = "secondary" }: { address: string
   );
 }
 
-function Arrow() {
+export function Arrow() {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" className="transition-transform duration-150 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">
       <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" />

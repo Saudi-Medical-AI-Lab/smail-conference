@@ -1,8 +1,11 @@
 import { useCopy } from "../app/lang-context";
 import { ButtonMail } from "../components/Button";
-import { Faq, Note, Prose, Row, Rows, Subheading } from "../components/content";
+import { Faq, Prose } from "../components/content";
+import { FactCards, InfoCards } from "../components/InfoCards";
+import { PageNav } from "../components/PageNav";
 import { Rich } from "../components/Rich";
 import { PageHead, Section } from "../components/Section";
+import { EMAIL } from "../content/links";
 
 export function Attend() {
   const { attend } = useCopy();
@@ -12,38 +15,40 @@ export function Attend() {
     <>
       <PageHead title={attend.meta.title} lead={attend.lead} />
 
+      <PageNav
+        items={[
+          { id: "venue", label: venue.title },
+          { id: "participants", label: participants.title },
+          { id: "faq", label: faq.title },
+          { id: "contact", label: contact.title },
+        ]}
+      />
+
       <Section id="venue" title={venue.title}>
-        <div className="grid gap-10">
-          <Rows>
-            <Row icon="calendar" term={venue.date}>
-              <Rich text={venue.dateValue} />
-              <Note>{venue.dateNote}</Note>
-            </Row>
-            <Row icon="pin" term={venue.city}>
-              {venue.cityValue}
-              <Note>{venue.cityNote}</Note>
-            </Row>
-            <Row icon="pin" term={venue.place}>
-              {venue.placeValue}
-              <Note>{venue.placeNote}</Note>
-            </Row>
-          </Rows>
-          <div id="travel" className="grid scroll-mt-6 gap-4">
-            <Subheading>{venue.travelTitle}</Subheading>
-            <Prose>
-              <p>{venue.travelText}</p>
-            </Prose>
+        <div className="grid gap-4">
+          <FactCards
+            items={[
+              { icon: "calendar", term: venue.date, value: <Rich text={venue.dateValue} />, note: venue.dateNote },
+              { icon: "pin", term: venue.city, value: venue.cityValue, note: venue.cityNote },
+              { icon: "pin", term: venue.place, value: venue.placeValue, note: venue.placeNote },
+            ]}
+          />
+          <div id="travel" className="scroll-mt-14">
+            <InfoCards items={[{ icon: "plane", title: venue.travelTitle, text: venue.travelText }]} className="md:grid-cols-1" />
           </div>
         </div>
       </Section>
 
       <Section id="participants" title={participants.title}>
-        <Rows>
-          <Row icon="users" term={participants.modeTerm}>{participants.modeText}</Row>
-          <Row icon="globe" term={participants.languageTerm}>{participants.languageText}</Row>
-          <Row icon="shield" term={participants.conductTerm}>{participants.conductText}</Row>
-          <Row icon="plane" term={<span id="visa">{participants.visaTerm}</span>}>{participants.visaText}</Row>
-        </Rows>
+        <InfoCards
+          className="sm:grid-cols-2"
+          items={[
+            { icon: "users", title: participants.modeTerm, text: participants.modeText },
+            { icon: "globe", title: participants.languageTerm, text: participants.languageText },
+            { icon: "shield", title: participants.conductTerm, text: participants.conductText },
+            { icon: "plane", title: participants.visaTerm, text: participants.visaText },
+          ]}
+        />
       </Section>
 
       <Section id="faq" title={faq.title}>
@@ -51,10 +56,12 @@ export function Attend() {
       </Section>
 
       <Section id="contact" title={contact.title}>
-        <div className="grid max-w-2xl gap-5">
-          <p className="text-xl">{contact.text}</p>
+        <div className="grid gap-6">
+          <Prose>
+            <p>{contact.text}</p>
+          </Prose>
           <p>
-            <ButtonMail address="admin@smail.org.sa" />
+            <ButtonMail address={EMAIL} />
           </p>
         </div>
       </Section>

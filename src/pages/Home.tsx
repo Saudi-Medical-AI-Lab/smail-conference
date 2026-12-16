@@ -90,6 +90,17 @@ export function Home() {
         </div>
       </Section>
 
+      <Section id="registration" title={home.registration.title}>
+        <div className="grid gap-6">
+          <Prose>
+            <p>{home.registration.text}</p>
+          </Prose>
+          <div className="flex justify-center md:justify-start">
+            <ButtonLink page="registration">{home.registration.link}</ButtonLink>
+          </div>
+        </div>
+      </Section>
+
       <Section id="about" title={home.about.title}>
         <div className="grid gap-10">
           <div className="grid max-w-2xl gap-5 text-xl">

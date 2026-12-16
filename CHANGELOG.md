@@ -8,6 +8,7 @@ Dates are in ISO format.
 - Every page has Open Graph and X card tags, a canonical link and `hreflang` links, JSON-LD (organization, website, event, breadcrumbs, FAQ), and the sitemap lists the language alternates. The 404 page is `noindex`.
 - New `llms.txt` and `.well-known/security.txt`, both written at build.
 - The page checks now cover all of this.
+- The home page has a Registration section that links to the registration page. Fees and the opening date are still to be announced.
 
 ## 2026-12-17: new site (SC-5)
 

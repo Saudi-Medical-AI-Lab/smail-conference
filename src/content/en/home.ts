@@ -45,6 +45,11 @@ export const home = {
     ],
     link: "Full program",
   },
+  registration: {
+    title: "Registration",
+    text: "Attend the conference in person in Riyadh, with room for up to 200 participants. Registration fees and the opening date will be announced on the registration page.",
+    link: "Registration and scholarships",
+  },
   awards: {
     title: "Awards",
     items: ["Best paper", "Best poster", "Best paper using Saudi or MENA data"],

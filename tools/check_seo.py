@@ -9,7 +9,7 @@ from site_parser import PageParser
 
 SHARE_TAGS = ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:locale", "og:image", "og:image:alt", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]
 ICON_RELS = {"icon", "apple-touch-icon", "manifest"}
-ROOT_FILES = ["favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "site.webmanifest", "robots.txt", "sitemap.xml", "llms.txt", ".well-known/security.txt"]
+ROOT_FILES = ["favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "site.webmanifest", "robots.txt", "sitemap.xml", "llms.txt", "security.txt"]
 MAX_TITLE = 70
 MAX_DESCRIPTION = 320
 
@@ -78,10 +78,10 @@ def check_files(site: str, dist: Path, errors: list[str]) -> None:
         for icon in manifest.get("icons", []):
             if not (dist / icon["src"].lstrip("/")).is_file():
                 errors.append(f"dist/site.webmanifest: icon {icon['src']} does not exist")
-    if (dist / ".well-known/security.txt").is_file():
-        text = (dist / ".well-known/security.txt").read_text(encoding="utf-8")
+    if (dist / "security.txt").is_file():
+        text = (dist / "security.txt").read_text(encoding="utf-8")
         if "Contact:" not in text or "Expires:" not in text:
-            errors.append("dist/.well-known/security.txt: needs Contact and Expires")
+            errors.append("dist/security.txt: needs Contact and Expires")
 
 
 def check_not_found(page: Path, parser: PageParser, errors: list[str]) -> None:

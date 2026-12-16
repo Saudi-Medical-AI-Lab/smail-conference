@@ -51,8 +51,8 @@ export function Organizers() {
             ))}
           </div>
           <ul className="grid gap-x-10 md:grid-cols-2 xl:grid-cols-3">
-            {people.map((person) => (
-              <li key={person.id} hidden={filter !== "all" && !person.roles.includes(filter)}>
+            {people.map((person, index) => (
+              <li key={`${person.id}-${filter}`} className="panel-in" style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }} hidden={filter !== "all" && !person.roles.includes(filter)}>
                 <PersonCard person={person} size="sm" />
               </li>
             ))}

@@ -49,7 +49,9 @@ export function Header() {
           <Icon name={open ? "close" : "menu"} className="me-2 inline size-4 align-text-bottom" />
           {open ? common.closeMenu : common.menu}
         </button>
-        <nav id="site-nav" aria-label={common.mainNav} className={`${open ? "block" : "hidden"} basis-full pb-4 md:flex md:basis-auto md:items-center md:gap-8 md:pb-0`}>
+        <nav id="site-nav" aria-label={common.mainNav} className={`grid basis-full transition-[grid-template-rows,visibility] duration-300 ease-out md:visible md:flex md:basis-auto md:items-center md:gap-8 md:transition-none ${open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+          <div className="overflow-hidden md:flex md:items-center md:gap-8 md:overflow-visible">
+            <div className="pb-4 md:flex md:items-center md:gap-8 md:pb-0">
           <ul className="grid md:flex md:gap-6">
             {NAV.filter((page) => (PAGES as readonly string[]).includes(page)).map((page) => (
               <li key={page}>
@@ -60,6 +62,8 @@ export function Header() {
             ))}
           </ul>
           <LanguageSwitch />
+            </div>
+          </div>
         </nav>
       </div>
     </header>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
 /** Body text: a column of paragraphs, and bulleted lists inside it, at a readable width. */
@@ -80,19 +80,51 @@ export function DataTable({ head, rows, caption }: { head: string[]; rows: React
   );
 }
 
-/** Questions that open and close. Plain <details>, so it works without scripts. */
+/** Questions that open and close with a smooth height change. Every answer is in the page text, only collapsed. */
 export function Faq({ items }: { items: { question: string; answer: ReactNode }[] }) {
+  const base = useId();
+  const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
+  const toggle = (index: number) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+
   return (
     <div className="border-b border-rule">
-      {items.map((item) => (
-        <details key={item.question} className="group border-t border-rule">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium marker:hidden [&::-webkit-details-marker]:hidden">
-            {item.question}
-            <span aria-hidden="true" className="text-ink-3 transition-transform duration-150 group-open:rotate-45">+</span>
-          </summary>
-          <div className="max-w-2xl pb-5 text-ink-2">{item.answer}</div>
-        </details>
-      ))}
+      {items.map((item, index) => {
+        const isOpen = open.has(index);
+        return (
+          <div key={item.question} className="border-t border-rule">
+            <h3 className="text-base">
+              <button
+                type="button"
+                id={`${base}-q${index}`}
+                aria-expanded={isOpen}
+                aria-controls={`${base}-a${index}`}
+                onClick={() => toggle(index)}
+                className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-start font-medium transition-colors duration-150 hover:text-red-deep"
+              >
+                {item.question}
+                <span aria-hidden="true" className={`text-xl leading-none text-ink-3 transition-transform duration-300 ease-out ${isOpen ? "rotate-45" : ""}`}>
+                  +
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`${base}-a${index}`}
+              role="region"
+              aria-labelledby={`${base}-q${index}`}
+              className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out ${isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
+            >
+              <div className="overflow-hidden">
+                <div className="max-w-2xl pb-5 text-ink-2">{item.answer}</div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

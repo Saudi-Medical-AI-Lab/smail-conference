@@ -66,6 +66,8 @@ export const people: Person[] = [
       en: "Assistant Professor, Department of Bioengineering, King Fahd University of Petroleum & Minerals (KFUPM)",
       ar: "أستاذ مساعد، قسم الهندسة الحيوية، جامعة الملك فهد للبترول والمعادن (KFUPM)",
     },
+    photo: "/images/people/mohammed-al-masni.webp",
+    photoSource: "https://bioe.kfupm.edu.sa/people/faculty/faculty-details/dr.-mohammed-a.-al-masni",
   },
   {
     id: "qiu",
@@ -106,6 +108,8 @@ export const people: Person[] = [
       en: "Adjunct Professor, College of Medicine, Alfaisal University",
       ar: "أستاذ زائر، كلية الطب، جامعة الفيصل",
     },
+    photo: "/images/people/mariam-aleissa.webp",
+    photoSource: "https://www.jhah.com/en/bios/dr-mariam-al-eissa",
   },
   {
     id: "yaqub",
@@ -126,6 +130,8 @@ export const people: Person[] = [
       en: "Assistant Professor of Research in Population Health Sciences and Director of AI for Precision Women's Health, Weill Cornell Medicine-Qatar",
       ar: "أستاذ مساعد باحث في علوم صحة السكان ومدير الذكاء الاصطناعي لصحة المرأة الدقيقة، وايل كورنيل للطب في قطر",
     },
+    photo: "/images/people/alaa-abd-alrazaq.webp",
+    photoSource: "https://scholars.weill.cornell.edu/alaa-ali-abd-alrazaq",
   },
 ];
 

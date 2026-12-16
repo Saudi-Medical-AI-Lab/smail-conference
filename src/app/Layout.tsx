@@ -21,7 +21,7 @@ function useDocumentState() {
     document.documentElement.dir = direction(lang);
     document.title = pageMeta(lang, page).title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", pageMeta(lang, page).description);
-    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     else if (!first.current) window.scrollTo(0, 0);
     first.current = false;
   }, [lang, pathname, hash]);

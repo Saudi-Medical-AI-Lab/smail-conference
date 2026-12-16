@@ -1,5 +1,5 @@
 /* SMAIL look: light page, ink text, one red accent, system sans (Latin) and Cairo (Arabic, if installed).
-   Tokens match assets/css/styles.css of the site. Sizes come from variables set in slides.css (16:9)
+   Tokens follow src/styles/index.css of the site, adjusted for print. Sizes come from variables set in slides.css (16:9)
    or doc.css (A4), so every part works in both. Direction rules use logical properties (start/end),
    so a page with dir="rtl" mirrors by itself. */
 

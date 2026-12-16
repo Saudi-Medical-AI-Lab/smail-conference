@@ -1,0 +1,142 @@
+import type { CSSProperties } from "react";
+import { useCopy, useLang } from "../app/lang-context";
+import { ButtonLink, ButtonMail, LinkArrow, SocialButtons } from "../components/Button";
+import { Awards } from "../components/Awards";
+import { Countdown } from "../components/Countdown";
+import { DayPlan } from "../components/DayPlan";
+import { PersonCard } from "../components/PersonCard";
+import { PAGE_WIDTH, Section } from "../components/Section";
+import { Timeline } from "../components/Timeline";
+import { TrackExplorer } from "../components/TrackExplorer";
+import { EMAIL } from "../content/links";
+import { Fact, FactNote, FactStrip } from "../components/Facts";
+import { personById } from "../content/people";
+import { datesStatus, formatDate, isoDate } from "../lib/dates";
+import { Helix } from "../motion/Helix";
+import { RiseWords } from "../motion/RiseWords";
+
+export function Home() {
+  const lang = useLang();
+  const { home, common, tracks } = useCopy();
+  const { hero } = home;
+
+  return (
+    <>
+      <section className={`${PAGE_WIDTH} pb-16 pt-10 md:pb-24 md:pt-16`}>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-16">
+          <div>
+            <h1 className="text-display max-w-[13ch] leading-[1.02] tracking-tight rtl:max-w-none rtl:leading-[1.25] rtl:tracking-normal">
+              <RiseWords text={hero.title} />
+            </h1>
+            <p className="rise mt-8 max-w-2xl text-xl text-ink-2 md:text-2xl" style={{ "--i": 6 } as CSSProperties}>
+              {hero.lead}
+            </p>
+            <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-3" style={{ "--i": 8 } as CSSProperties}>
+              <ButtonLink page="papers">{hero.cta}</ButtonLink>
+              <LinkArrow page="program">{hero.ctaProgram}</LinkArrow>
+            </div>
+            <Countdown className="rise mt-10" />
+          </div>
+          <div className="mx-auto w-full max-w-[24rem] lg:max-w-none">
+            <Helix label="" />
+          </div>
+        </div>
+
+        <FactStrip className="rise mt-14" style={{ "--i": 10 } as CSSProperties}>
+          <Fact icon="calendar" term={hero.factDate}>
+            <time dateTime={isoDate("conference")}>{formatDate("conference", lang)}</time>
+            <FactNote>{datesStatus === "proposed" ? common.proposed : ""}</FactNote>
+          </Fact>
+          <Fact icon="pin" term={hero.factPlace}>
+            {hero.placeValue}
+            <FactNote>{hero.placeNote}</FactNote>
+          </Fact>
+          <Fact icon="users" term={hero.factFormat}>
+            {hero.formatValue}
+            <FactNote>{hero.formatNote}</FactNote>
+          </Fact>
+          <Fact icon="mic" term={common.supervision.lead}>
+            <img src="/images/sdaia-wordmark.svg" alt={common.supervision.logoAlt} width={173} height={60} className="h-12 w-auto" />
+          </Fact>
+        </FactStrip>
+      </section>
+
+      <Section id="dates" title={home.dates.title}>
+        <div className="grid gap-8">
+          <Timeline
+            items={[
+              { key: "submission", label: home.dates.submission },
+              { key: "notification", label: home.dates.notification },
+              { key: "finalPapers", label: home.dates.finalPapers },
+              { key: "conference", label: home.dates.conference },
+            ]}
+          />
+          <p className="text-sm text-ink-3">{home.dates.note}</p>
+        </div>
+      </Section>
+
+      <Section id="tracks" title={tracks.title}>
+        <div className="grid gap-8">
+          <TrackExplorer />
+          <p>
+            <LinkArrow page="papers" hash="tracks">
+              {home.day.link}
+            </LinkArrow>
+          </p>
+        </div>
+      </Section>
+
+      <Section id="day" title={home.day.title}>
+        <div className="grid gap-10">
+          <p className="max-w-2xl text-xl text-ink-2">{home.day.intro}</p>
+          <DayPlan items={home.day.items} />
+          <p>
+            <LinkArrow page="program">{home.day.link}</LinkArrow>
+          </p>
+        </div>
+      </Section>
+
+      <Section id="about" title={home.about.title}>
+        <div className="grid max-w-2xl gap-5 text-xl">
+          <p>{home.about.p1}</p>
+          <p className="text-ink-2">{home.about.p2}</p>
+        </div>
+      </Section>
+
+      <Section id="awards" title={home.awards.title}>
+        <Awards items={home.awards.items} />
+      </Section>
+
+      <Section id="chairs" title={home.people.title}>
+        <div className="grid gap-8">
+          <div className="grid max-w-2xl gap-8 sm:grid-cols-2">
+            <PersonCard person={personById("baharoon")} />
+            <PersonCard person={personById("aldeeri")} />
+          </div>
+          <p>
+            <LinkArrow page="organizers">{home.people.link}</LinkArrow>
+          </p>
+        </div>
+      </Section>
+
+      <Section id="sponsors" title={home.sponsors.title} tint>
+        <div className="grid max-w-2xl gap-5">
+          <p className="text-xl">{home.sponsors.text}</p>
+          <p>
+            <LinkArrow page="sponsors">{home.sponsors.link}</LinkArrow>
+          </p>
+        </div>
+      </Section>
+
+      <Section id="contact" title={home.contact.title}>
+        <div className="grid max-w-2xl gap-5">
+          <p className="text-xl">{home.contact.text}</p>
+          <div className="flex flex-wrap gap-3">
+            <ButtonMail address={EMAIL} />
+            <SocialButtons />
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

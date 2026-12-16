@@ -9,14 +9,14 @@ Read the first column's skill, then the "also read" ones. Load only what matches
 | The task touches | Read | Also read |
 |---|---|---|
 | A bug | `testing`, `bug-cases.md` (in `team-operations`) | `pr-quality`, the skill of the area the bug is in |
-| A page, styles, design tokens, the language button | `frontend-and-design-tokens` | `structure`, `smail-design`, `typescript-clean-code`, `writing-style` |
+| A page, a component, styles, design tokens, motion, the language button, Arabic text | `frontend-and-design-tokens` | `structure`, `smail-design`, `typescript-clean-code`, `writing-style` |
 | How a page or figure should look | `smail-design` | `frontend-and-design-tokens`, `ui-ux-foundations` (global) |
 | Where a file goes, how it is named | `structure` | `typescript-clean-code` |
-| Script style and types | `typescript-clean-code` | `structure`, `testing` |
+| React and TypeScript style, types | `typescript-clean-code` | `structure`, `testing` |
 | Writing or fixing tests or `tools/check_site.py` | `testing` | `typescript-clean-code`, `pull-request` |
-| A dependency, a script, a font, an outside host, a workflow | `supply-chain` | `security`, `guardrails` |
+| A dependency or version bump, a font, an outside host, a workflow | `supply-chain` | `security`, `guardrails` |
 | CSP, links, forms, headers, secrets | `security` | `guardrails`, `supply-chain` |
-| Slow pages, image size, load time | `performance` (later) | `frontend-and-design-tokens` |
+| Slow pages, image size, bundle size, load time | `performance` | `frontend-and-design-tokens` |
 | A metric or analytics | `adding-metrics` (later) | `security`, `guardrails` (a new service is ask-first) |
 | Queries, server code, data shapes | `backend-and-data` (later) | `security`, `caching-and-redis`, `database-changes` |
 | A database or a migration | `database-changes` (later) | `backend-and-data`, `testing`, `guardrails` |

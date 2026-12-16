@@ -1,6 +1,6 @@
 # ADR-001: Plain static site
 
-Status: accepted, 2026-12-17
+Status: accepted, 2026-12-17. Partly superseded by ADR-004: the site now has a build step (Vite, React, Tailwind) and is pre-rendered to static HTML. Still true: no backend, no outside host, GitHub Pages hosting, and `tools/check_site.py` using only the Python standard library.
 
 ## Context
 

@@ -19,6 +19,7 @@ class PageParserTest(unittest.TestCase):
 
     def test_image_with_alt_is_fine(self) -> None:
         self.assertEqual(parse('<img src="a.png" alt="A logo">').problems, [])
+        self.assertEqual(parse('<img src="a.png" alt="">').problems, [])
 
     def test_new_tab_link_needs_noopener(self) -> None:
         self.assertEqual(len(parse('<a href="https://x.org" target="_blank">x</a>').problems), 1)
@@ -26,26 +27,22 @@ class PageParserTest(unittest.TestCase):
 
     def test_script_from_another_host_is_a_problem(self) -> None:
         self.assertEqual(len(parse('<script src="https://cdn.example.com/a.js"></script>').problems), 1)
-        self.assertEqual(parse('<script type="module" src="/assets/js/main.js"></script>').problems, [])
+        self.assertEqual(parse('<script type="module" src="/assets/index.js"></script>').problems, [])
 
-    def test_inline_style_and_handlers_are_problems(self) -> None:
-        self.assertEqual(len(parse('<p style="color:red">x</p>').problems), 1)
-        self.assertEqual(len(parse('<button onclick="go()">x</button>').problems), 1)
+    def test_inline_style_script_and_handlers_are_problems(self) -> None:
         self.assertEqual(len(parse("<style>p{}</style>").problems), 1)
         self.assertEqual(len(parse("<script>go()</script>").problems), 1)
-        self.assertEqual(parse('<script type="application/ld+json">{}</script>').problems, [])
+        self.assertEqual(len(parse('<button onclick="go()">x</button>').problems), 1)
 
-    def test_i18n_keys_ids_and_text_are_collected(self) -> None:
-        parser = parse('<h1 id="top" data-i18n="hero_title">The  First <b>one</b></h1><p data-i18n="plain">Plain text</p>')
-        self.assertEqual(parser.i18n_keys, {"hero_title", "plain"})
+    def test_style_attributes_are_allowed_because_the_policy_allows_them(self) -> None:
+        self.assertEqual(parse('<p style="color:red">x</p>').problems, [])
+
+    def test_ids_dates_h1_and_html_attributes_are_collected(self) -> None:
+        parser = parse('<html lang="ar" dir="rtl"><h1 id="top">x</h1><time datetime="2027-09-28">28</time></html>')
         self.assertEqual(parser.ids, {"top"})
-        self.assertIn(("plain", "Plain text", False), parser.texts)
-        self.assertIn(("hero_title", "The First one", True), parser.texts)
+        self.assertEqual(parser.dates, ["2027-09-28"])
         self.assertEqual(parser.h1_count, 1)
-
-    def test_dates_are_collected(self) -> None:
-        parser = parse('<time data-date="conference" datetime="2027-09-28">28 September 2027</time>')
-        self.assertEqual(parser.dates, [("conference", "2027-09-28", "28 September 2027")])
+        self.assertEqual(parser.html_attrs["dir"], "rtl")
 
 
 class RuleTest(unittest.TestCase):
@@ -57,11 +54,12 @@ class RuleTest(unittest.TestCase):
     def test_unpublished_words_are_found(self) -> None:
         for text in ("Springer", "published in LNCS", "gets a DOI", "open-access", "Crossref"):
             self.assertTrue(check_site.UNPUBLISHED.search(text), text)
-        self.assertFalse(check_site.UNPUBLISHED.search("proceedings, details to be confirmed"))
+        self.assertFalse(check_site.UNPUBLISHED.search("Accepted papers will be published in proceedings."))
 
-    def test_string_line_needs_double_quotes_on_one_line(self) -> None:
-        self.assertTrue(check_site.STRING_LINE.match('    hero_title: "The First",'))
-        self.assertFalse(check_site.STRING_LINE.match("    hero_title: 'The First',"))
+    def test_internal_wording_is_found(self) -> None:
+        for text in ("once the organizing committee confirms the schedule", "pending a committee decision", "we will route your question", "TBA"):
+            self.assertTrue(check_site.INTERNAL.search(text), text)
+        self.assertFalse(check_site.INTERNAL.search("Dates are subject to change."))
 
 
 if __name__ == "__main__":

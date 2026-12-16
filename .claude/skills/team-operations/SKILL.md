@@ -5,7 +5,7 @@ description: "Use before any step that needs the owner (merge to main, GitHub se
 
 # Team operations
 
-Goal: work keeps moving when the owner is away, and nothing that cannot be undone happens without the owner. General method: the global `agent-team` skill. This is the small SMAIL version, for a volunteer team and a static site.
+Goal: work keeps moving when the owner is away, and nothing that cannot be undone happens without the owner. General method: the global `agent-team` skill. This is the small SMAIL version, for a volunteer team and a pre-rendered conference site.
 
 ## The four seats
 
@@ -14,7 +14,7 @@ Agents live in `.claude/agents/`. The chief is the default agent for every sessi
 | Seat | Agent | Owns | Never |
 |---|---|---|---|
 | Chief | `chief` | routing, the one answer, the board view | builds. It has no edit tools |
-| Engineering | `engineering` | pages, styles, scripts, tests, pull requests | hosted systems, anything sent outside |
+| Engineering | `engineering` | pages, components, styles, content, tests, pull requests | hosted systems, anything sent outside |
 | Checker | `checker` | "done" means proof | fixes what it judges |
 | Misc | `misc` | one-off lookups with no owner | edits, sends anything outside |
 
@@ -82,8 +82,8 @@ From, to, objective, artifacts (branch, PR, files, output), decisions, open ques
 
 `checker` runs once, before a PR is opened or a gated step is handed off. It does not run on every step. The proof is what already exists here:
 
-- `make check` passes (links and anchors, missing translations, a header or footer that differs, dates, inline style or script, files from other hosts, banned words, em dashes, missing alt text, AI-tool mentions).
-- A browser check in English and in Arabic (`make dev`, then `http://localhost:8000`): language button works, text flips to RTL, no raw `data-i18n` key shows, nothing overlaps on a narrow screen.
+- `make check` passes (type check, unit tests, lint, then on the built pages: links and anchors, a header or footer that differs, dates, inline script or style blocks, files from other hosts, internal wording, banned words, em dashes, missing alt text, AI-tool mentions).
+- A browser check in English and in Arabic (`make dev`, then `http://localhost:5173`): language button works, text flips to RTL, no missing or English text on an Arabic page, nothing overlaps on a narrow screen, nothing moves with reduced motion on.
 
 Each seat that builds carries its own checklist (pass or fail per line) in its agent file.
 
@@ -97,7 +97,7 @@ Each seat that builds carries its own checklist (pass or fail per line) in its a
 | Status, assignee, roster, what is live on the site | fetched live, never remembered |
 | What this run is doing | the issue |
 
-If being wrong about a fact could change an action, fetch it. Conference dates are "proposed" until the committee confirms them, so read the page, not memory.
+If being wrong about a fact could change an action, fetch it. Conference dates are "Subject to change" until the committee confirms them, so read `src/content/dates.json`, not memory.
 
 ## Bugs
 

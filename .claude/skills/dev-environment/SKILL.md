@@ -1,39 +1,46 @@
 ---
 name: dev-environment
-description: "Use to start, stop or debug the local dev server: make dev, port 8000, footer not loading, env files once a backend exists."
+description: "Use to set up, start, stop or debug the local site: make setup, make dev (Vite, port 5173), Node 22, a build that fails, env files once a backend exists."
 ---
 
 # Dev environment
 
-Today the site is static, so the dev environment is one command. The backend parts below apply once this repo has a backend. Until then they are a reference.
+The site is a Vite and React project, so the dev environment is two commands. The backend parts below apply once this repo has a backend. Until then they are a reference.
 
 ## Start the site
 
+You need Node 22 (`engines` in `package.json`; CI uses 22) and Python 3 (the checks).
+
 ```bash
-make dev        # serves the site at http://localhost:8000
-make check      # run the site checks before you push
+make setup      # npm ci: installs the exact versions in package-lock.json
+make dev        # Vite dev server at http://localhost:5173 with live reload
+make build      # type check, build, and write one HTML file per page into dist/
+make check      # build, vitest, eslint, tools/check_site.py on dist/, then the checker tests
 ```
 
-`make dev` runs `python3 -m http.server 8000`. Use a server, not `file://`, because the pages load JavaScript modules and `content/dates.json`, and the browser blocks both from a file. Pages use root-absolute paths (`/assets/...`), which also need a server.
+Use `npm ci` (through `make setup`), never `npm install`, so the lockfile stays as committed. Stop the dev server with Ctrl-C. Start only one: a second one takes the next port and you look at the wrong one.
 
-Stop it with Ctrl-C. Start only one server. A second one fights for the port.
+The dev server shows the app rendered in the browser. The finished pages, with the CSP and the pre-rendered HTML, exist only after `make build`. Run `npm run preview` to see `dist/` served.
 
 ## Rules
 
 - **Local only.** The dev server listens on your machine. Do not expose it to the network, and do not open a tunnel to share it.
 - **Fake data only.** No real attendee, author, reviewer or sponsor data in the repo, a fixture or a screenshot.
 - **Never point the app at a hosted service.** Not a hosted database, not a hosted form or analytics service. Hosted systems are the owner's (see `guardrails`).
-- Check both languages on the page you changed: switch with the language button and look at the right-to-left layout.
+- Check both languages on the page you changed: `/program/` and `/ar/program/`, and the right-to-left layout.
 
 ## When something breaks
 
 | Symptom | Fix |
 |---|---|
-| "Address already in use" | Another server owns port 8000. Find it with `lsof -nP -iTCP:8000 -sTCP:LISTEN`. Stop that process if it is yours, or run on another port: `python3 -m http.server 8001` |
-| Styles, dates or Arabic text do not load | You opened the file directly. Use `make dev` and the `http://localhost` address |
-| The page shows old CSS or JS | Hard reload (Shift + Reload). The browser cached the file |
-| Arabic text or direction looks wrong | Check `data-i18n` keys exist in both languages in `assets/js/strings/common.js` or the page's file in `assets/js/strings/` |
-| `make check` reports a broken link | Fix the path. Links are relative to the page |
+| "Port 5173 is in use" and Vite moves to 5174 | Another server owns 5173. Find it with `lsof -nP -iTCP:5173 -sTCP:LISTEN`. Stop it if you started it |
+| `make dev` fails with a module error | Run `make setup`. A pulled change may have added or bumped a dependency |
+| Wrong Node version, or syntax errors from a dependency | Use Node 22 (`node -v`) |
+| `make check` says `dist/ is missing` | Run `make build`. `check_site.py` reads the built pages |
+| The page shows old CSS or text | Hard reload (Shift + Reload). If the build output looks stale, delete `dist/` and `dist-server/` and run `make build` |
+| Arabic text is missing or the build fails on a type error in `src/content/ar/` | The Arabic object must have every key of the English one. Add the key in both |
+| Styles do not apply to a new class | Tailwind reads class names from the source as plain strings. Write the full class name, not one built from parts |
+| `make check` reports a broken link | Fix the link. Internal links use the page helper (`pathFor`, `PageLink`), not hand-typed paths |
 
 ## Env files (only when a backend exists)
 

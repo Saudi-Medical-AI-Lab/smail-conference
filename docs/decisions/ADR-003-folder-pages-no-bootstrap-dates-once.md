@@ -1,6 +1,6 @@
 # ADR-003: Folder pages, hand-written CSS, dates in one file
 
-Status: accepted, 2026-12-17. Updates ADR-001.
+Status: accepted, 2026-12-17. Updates ADR-001. Partly superseded by ADR-004: the CSS is now Tailwind tokens in `src/styles/index.css`, text and dates are in `src/content/`, and the header and footer are one component. Still true: one folder URL per page, no Bootstrap, self-hosted fonts, dates written once, and no publisher wording.
 
 ## Context
 
@@ -14,7 +14,7 @@ The first version of the site looked like a stock Bootstrap template. Body text 
 - **Dates in one file.** `content/dates.json` holds every date. `assets/js/dates.js` writes them into `data-date` elements in the page language. The English date in the HTML is a fallback, and `make check` fails if it differs from the file or if a retired date appears.
 - **Text per page.** `assets/js/strings/common.js` and one `assets/js/strings/<page>.js` per page hold the English and Arabic text. `make check` compares the HTML text with the English string.
 - **The header and footer are written in each page.** `make check` fails if they differ.
-- **Proceedings wording.** The site does not name a publisher or a book series, and does not say open access or DOI. The organizer asked for this until the publisher confirms.
+- **Proceedings wording.** The site does not name a publisher or a book series, and says nothing about how the proceedings are published. The organizer asked for this until it is confirmed.
 
 ## Alternatives
 

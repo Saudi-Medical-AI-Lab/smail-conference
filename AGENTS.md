@@ -18,7 +18,7 @@ If a rule blocks you, stop and say what you need. Do not work around it with ano
 
 - One task per branch and pull request. The ticket id (`SC-12`) is in the branch, the commits and the title. Squash merge to `main`. Open pull requests as drafts.
 - Everything runs locally: `make dev` serves the site, `make check` runs the checks.
-- Reuse first: search for an existing page part, style, token or `data-i18n` key before you write one.
+- Reuse first: search for an existing component, token or text key before you write one.
 - Every text change is made in English and Arabic, in the same change.
 - No legacy code: when you replace something, delete the old file, style and doc in the same change. No commented-out code and no `TODO`.
 - Keep docs true in the same change: README, `docs/`, the skill that covers it.
@@ -28,7 +28,7 @@ If a rule blocks you, stop and say what you need. Do not work around it with ano
 
 ## Work efficiently
 
-- Search before you read: `rg`, then read only the range you need. Text is in `assets/js/strings/` (one file per page plus `common.js`): search for the key.
+- Search before you read: `rg`, then read only the range you need. Text is in `src/content/en/` and `src/content/ar/` (one file per page plus `common.ts`): search for the key.
 - Do not re-read a file you just edited. Batch independent searches and reads in one step.
 - Make small edits. Delegate broad multi-file searches to a subagent that returns a short summary.
 - Stop exploring when you can act. Answer short: what changed, what you checked, what is left.
@@ -43,19 +43,20 @@ Load only the ones that match the task, never all:
 |---|---|
 | A hosted system, personal data, secrets, the guard files, or a rule blocks you | `guardrails` |
 | Where a file goes, a new page, naming | `structure` |
-| Screens, styles, colors, Arabic and right-to-left layout, `data-i18n` | `frontend-and-design-tokens` |
+| Screens, components, styles, colors, motion, Arabic and right-to-left layout, text keys | `frontend-and-design-tokens` |
 | Slides, a PDF or a one-pager for the conference | `smail-design` |
 | A Word or Google Doc for Drive | `smail-doc` |
 | Writing or fixing checks, testing a page | `testing` |
 | Headers, CSP, links, forms, anything a visitor can reach | `security` |
-| A script, a font, a CDN link, a workflow | `supply-chain` |
-| JavaScript style | `typescript-clean-code` |
+| A dependency, a font, an outside host, a workflow | `supply-chain` |
+| TypeScript and React style | `typescript-clean-code` |
 | Page speed, images, fonts | `performance` |
 | Branch, commit, pull request | `pull-request`, then `pr-quality` before you mark it ready |
 | Any text you write: docs, comments, commits, page copy | `writing-style` |
 | Who approves, a handoff, "is this done", a bug | `team-operations` |
 | Starting on the project (run with `/onboarding`) | `onboarding` |
-| `dev-environment`, `backend-and-data`, `database-changes`, `caching-and-redis`, `adding-metrics`, `ai-app-structure`, `ai-through-privacy` | Only once the repo has a backend or a model call. Until then they are a reference, and the ADR comes first |
+| Running the site, Node version, ports, a broken setup | `dev-environment` |
+| `backend-and-data`, `database-changes`, `caching-and-redis`, `adding-metrics`, `ai-app-structure`, `ai-through-privacy` | Only once the repo has a backend or a model call. Until then they are a reference, and the ADR comes first |
 
 Global skills, available outside this repo and not copied here:
 
@@ -76,7 +77,7 @@ The default agent is `chief`. It routes and never edits. Work goes to `engineeri
 
 ## Naming and size
 
-- Files: `kebab-case`, no spaces. Pages are folders with an `index.html` (`program/index.html`). Only root files that GitHub and tools look for are upper case.
+- Files: `kebab-case`, no spaces. React components are `PascalCase.tsx`. A page is a component in `src/pages/`, built to a folder URL (`/program/`). Only root files that GitHub and tools look for are upper case.
 - Name by meaning. No `utils`, `helpers`, `data`, `info` or `temp`.
 - About 300 lines per file and about 40 per function. Split by responsibility.
 
@@ -88,4 +89,4 @@ The default agent is `chief`. It routes and never edits. Work goes to `engineeri
 
 ## Ask first when
 
-You need a new dependency, a new script, font or CDN host, a change to the CSP, a form or any outside service, a change to a workflow, a new page type, a backend or database, a model call, hosting or DNS, or a change to dates, fees, speakers, sponsors or the program. If a model call is ever added, it must go through the MawHub privacy gateway, and that needs the owner's approval first.
+You need a new dependency, a new build script, a font or an outside host, a change to the CSP, a form or any outside service, a change to a workflow, a new page type, a backend or database, a model call, hosting or DNS, or a change to dates, fees, speakers, sponsors or the program. If a model call is ever added, it must go through the MawHub privacy gateway, and that needs the owner's approval first.

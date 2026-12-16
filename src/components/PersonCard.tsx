@@ -12,10 +12,10 @@ function initials(name: string): string {
 }
 
 /** Photo (or initials when no photo was supplied), name, role and affiliation. */
-export function PersonCard({ person, size = "md", showRole = true }: { person: Person; size?: "sm" | "md"; showRole?: boolean }) {
+export function PersonCard({ person, size = "md", showRole = true, track }: { person: Person; size?: "sm" | "md" | "card"; showRole?: boolean; track?: string }) {
   const lang = useLang();
   const { roles } = useCopy().common;
-  const frame = size === "sm" ? "size-20 md:size-24" : "aspect-square w-full";
+  const frame = size === "sm" ? "size-20 md:size-24" : size === "card" ? "size-36" : "aspect-square w-full";
   return (
     <figure className={size === "sm" ? "flex items-start gap-5 border-t border-rule py-5" : "flex flex-col gap-4"}>
       {person.photo ? (
@@ -29,6 +29,7 @@ export function PersonCard({ person, size = "md", showRole = true }: { person: P
         <span className="block font-medium text-ink">{person.name}</span>
         {showRole ? <span className="block text-sm text-red-deep">{person.roles.map((role) => roles[role]).join(" · ")}</span> : null}
         <span className="mt-1 block text-sm leading-snug text-ink-2">{person.affiliation[lang]}</span>
+        {track ? <span className="mt-3 block border-s-2 border-red ps-3 text-sm leading-snug">{track}</span> : null}
       </figcaption>
     </figure>
   );

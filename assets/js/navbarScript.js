@@ -9,6 +9,7 @@
   btn.className = 'lang-toggle-btn';
   btn.type = 'button';
   btn.setAttribute('aria-label', 'Switch language');
+  btn.setAttribute('data-i18n-aria-label', 'aria_switch_language');
   btn.textContent = 'AR'; // default; i18n.js updates this on load
   btn.addEventListener('click', toggleLanguage);
 

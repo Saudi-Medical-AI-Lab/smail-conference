@@ -38,6 +38,10 @@ const translations = {
     tba_full: 'To Be Announced',
     coming_soon: 'Coming Soon',
     lang_toggle_label: 'AR',
+    aria_close_menu: 'Close menu',
+    aria_toggle_navigation: 'Toggle navigation',
+    aria_switch_language: 'Switch language',
+    aria_email: 'Email',
 
     // ── Home: Hero ──────────────────────────────────────────
     hero_eyebrow: 'SMAIL First Conference, Proposed Feb 1–2, 2027',
@@ -398,6 +402,10 @@ const translations = {
     tba_full: 'سيُعلن لاحقًا',
     coming_soon: 'قريبًا',
     lang_toggle_label: 'EN',
+    aria_close_menu: 'إغلاق القائمة',
+    aria_toggle_navigation: 'تبديل التنقل',
+    aria_switch_language: 'تغيير اللغة',
+    aria_email: 'البريد الإلكتروني',
 
     // ── Home: Hero ──────────────────────────────────────────
     hero_eyebrow: 'مؤتمر سمايل الأول، مقترح ١–٢ فبراير ٢٠٢٧',
@@ -740,6 +748,13 @@ function applyLanguage(lang) {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) {
       el.innerHTML = t[key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (t[key] !== undefined) {
+      el.setAttribute('aria-label', t[key]);
     }
   });
 

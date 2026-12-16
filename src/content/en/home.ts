@@ -47,7 +47,7 @@ export const home = {
   },
   registration: {
     title: "Registration",
-    text: "Attend the conference in person in Riyadh, with room for up to 200 participants. Registration fees and the opening date will be announced on the registration page.",
+    text: "Registration fees and the opening date will be announced on the registration page.",
     link: "Registration and scholarships",
   },
   awards: {

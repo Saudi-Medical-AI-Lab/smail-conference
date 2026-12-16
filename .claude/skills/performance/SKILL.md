@@ -1,6 +1,6 @@
 ---
 name: performance
-description: "Use when a page is slow, or before adding images, fonts, scripts or a heavy section: Web Vitals targets and plain-HTML speed rules."
+description: "Use when a page is slow, or before adding images, fonts, a dependency, an animation or a heavy section: Web Vitals targets and speed rules for the pre-rendered React site."
 ---
 
 # Performance
@@ -21,16 +21,17 @@ Locally you can check LCP and layout shift in the browser's performance panel an
 
 ## How the pages stay fast
 
-1. **Images.** Resize to the size shown (and a bit more for sharp screens). Use WebP or AVIF for photos, SVG for logos and icons. Keep each image as small as the quality allows.
-2. **Set `width` and `height`** on every `<img>`, so the browser reserves the space before it loads.
-3. **`loading="lazy"`** on images below the fold. Not on the main image at the top of the page.
-4. **Fonts.** Use `font-display: swap`. Load only the weights and the languages you use. Cairo is for Arabic only.
-5. **One stylesheet** for the site (`assets/css/styles.css`). Do not add a stylesheet per page, and no big inline style blocks.
-6. **Scripts.** Use `defer`. No script in the `<head>` that blocks the page. Keep `assets/js/` small.
-7. **No layout shift.** Reserve space for anything that loads late (the footer, images, the countdown). Animate `transform` and `opacity` only.
-8. **CDN scripts and styles only when needed.** Each one is a new request, a new dependency and a new risk. A new one is ask-first and needs an SRI hash (see `supply-chain`).
-9. **Do not block on the footer.** `main.js` fetches `footer.html`. Keep it small, and keep the page usable if it is slow.
-10. **Check Arabic too.** Right-to-left pages must not shift after the font loads.
+1. **Pre-rendered HTML.** Every page is complete HTML before any script runs (`tools/prerender.mjs`), so content shows at once and a slow bundle never leaves a blank page. Do not move first-screen content behind a client-only effect.
+2. **Images.** Resize to the size shown (and a bit more for sharp screens). People photos are 480 px webp in `public/images/people/`. Use WebP for photos, SVG for logos, icons and the hero art. Keep each image as small as the quality allows. Say the file size in the pull request when you add one over 100 KB.
+3. **Set `width` and `height`** on every `<img>`, so the browser reserves the space before it loads.
+4. **`loading="lazy"`** on images below the fold. Not on the main image at the top of the page.
+5. **Fonts.** IBM Plex Sans and IBM Plex Sans Arabic are self-hosted in `public/fonts/` (woff2, weights 400 and 500) with `font-display: swap` and a `unicode-range` per file, so a page downloads only the script it uses. `index.html` preloads only the Latin 400 file. Do not add a weight, a style or another family.
+6. **CSS.** Tailwind builds one stylesheet with only the classes the source uses. Do not add a stylesheet per page.
+7. **JavaScript.** One bundle that Vite splits and hashes. Every runtime dependency (react, react-dom, react-router, motion) costs the visitor bytes, so a new one is ask-first (`supply-chain`). Import only what you use from `motion`.
+8. **Motion.** Animate `transform` and `opacity` only. One easing curve and durations of 150, 300 and 600 ms (`src/motion/tokens.ts`). Respect `prefers-reduced-motion`. Reveals hide content only below the fold and only after hydration, so the first screen never waits for JavaScript. Do not animate layout properties and do not run work on every frame when nothing moves.
+9. **No layout shift.** Reserve space for anything that loads late (images, the countdown). The countdown uses tabular digits.
+10. **No outside hosts.** The site loads nothing from another origin, and the CSP enforces it. A new outside file is ask-first (see `supply-chain`).
+11. **Check Arabic too.** Right-to-left pages must not shift after the font loads.
 
 ## Later, with a backend
 
@@ -48,6 +49,6 @@ Read `measuring.md` when you need to measure a page, and for what to write in a 
 ## See also
 
 - `frontend-and-design-tokens`: images, fonts and CSS rules
-- `supply-chain`: a new CDN script
+- `supply-chain`: a new dependency or outside file
 - `backend-and-data`: query shape, later
 - `adding-metrics`: counts and timings, later

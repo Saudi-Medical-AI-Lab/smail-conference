@@ -1,0 +1,43 @@
+import type { common as en } from "../en/common";
+
+export const common: typeof en = {
+  siteName: "المؤتمر الأول لسمايل",
+  onThisPage: "في هذه الصفحة",
+  skip: "الانتقال إلى المحتوى",
+  menu: "القائمة",
+  closeMenu: "إغلاق القائمة",
+  mainNav: "القائمة الرئيسية",
+  logoAlt: "سمايل",
+  nav: {
+    program: "البرنامج",
+    papers: "الأوراق البحثية",
+    registration: "التسجيل",
+    attend: "الحضور",
+    organizers: "المنظمون",
+    sponsors: "الرعاة",
+    news: "الأخبار",
+  },
+  switchLanguage: { label: "English", aria: "التبديل إلى الإنجليزية" },
+  countdown: { label: "الوقت المتبقي على انعقاد المؤتمر", days: "يوم", hours: "ساعة", minutes: "دقيقة", seconds: "ثانية" },
+  supervision: {
+    lead: "بإشراف",
+    name: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+    logoAlt: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+  },
+  footer: {
+    tagline: "ينظّم المؤتمر الأول لسمايل مختبر الذكاء الاصطناعي الطبي المتخصص (سمايل).",
+    conference: "المؤتمر",
+    attend: "الحضور",
+    contact: "تواصل معنا",
+    venue: "المكان والسفر",
+    faq: "الأسئلة الشائعة",
+    scholarships: "المنح",
+    mainSite: "موقع سمايل",
+    x: "منصة إكس",
+    linkedin: "لينكد إن",
+    copyright: "جميع الحقوق محفوظة © ٢٠٢٦ مختبر الذكاء الاصطناعي الطبي المتخصص.",
+  },
+  roles: { generalChair: "رئيس المؤتمر", programChair: "رئيس البرنامج العلمي", areaChair: "رئيس المسار", advisor: "اللجنة الاستشارية" },
+  notFound: { title: "الصفحة غير موجودة", text: "عذرًا، الصفحة التي تبحث عنها غير موجودة. يرجى التحقق من الرابط أو العودة إلى الصفحة الرئيسية.", back: "العودة إلى الصفحة الرئيسية" },
+  proposed: "قابل للتعديل",
+};

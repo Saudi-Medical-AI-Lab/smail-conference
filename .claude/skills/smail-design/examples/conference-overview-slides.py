@@ -1,7 +1,7 @@
 """SMAIL conference overview: 8 slides (16:9), in English.
 
-Every fact comes from the repo pages index.html, program.html and call-for-papers.html.
-Dates are proposed, speakers and times are TBA. No prices, no fees, no names of people.
+Every fact comes from the repo content in src/content/en/ and src/content/dates.json.
+Dates are subject to change. No prices, no fees, no names of people.
 
   python3 <skill folder>/build.py <skill folder>/examples/conference-overview-slides.py
 
@@ -17,81 +17,80 @@ LANG = "en"
 TITLE = "SMAIL conference - overview"
 OUT_PDF = os.path.join(tempfile.gettempdir(), "smail-conference-overview.pdf")
 
-SOURCES = "Source: the conference site, pages index, program and call-for-papers."
+SOURCES = "Source: the conference site (src/content/en/ and src/content/dates.json)."
 
 PAGES = [
-    cover("SMAIL first conference · proposed 1-2 Feb 2027",
+    cover("SMAIL first conference · 28 September 2027",
           "Medical AI research<br>in Saudi Arabia",
-          "A two-day, peer-reviewed medical AI research conference, under the supervision of SDAIA.",
-          facts=[("2", "conference days"), ("7", "research tracks"), ("200", "target participants"), ("4", "paper formats")],
-          left="Dates are proposed, pending final committee approval"),
+          "A one-day, peer-reviewed medical AI research conference in Riyadh, under the supervision of SDAIA.",
+          facts=[("1", "conference day"), ("7", "research tracks"), ("200", "participants, at most"), ("4", "paper formats")],
+          left="Dates are subject to change"),
 
-    page("1 · Why", "A rigorous stage for medical AI research",
+    page("1 · About", "A peer-reviewed stage for medical AI research",
          cards([
-             dict(n="1", t="A real publication platform", d="Peer review and publication experience for early-career researchers and students."),
-             dict(n="2", t="Bridges academia and healthcare", d="Connects universities, hospitals and Saudi health-tech companies."),
-             dict(n="3", t="Aligned with Vision 2030", d="Supports digital health and the localization of AI."),
-             dict(n="4", t="Regional research leadership", d="A hub for specialized events, open to Gulf and Arab institutions."),
+             dict(n="1", t="Research papers", d="From students and researchers in medical AI."),
+             dict(n="2", t="Reviewed in stages", d="The strongest work is presented in one day."),
+             dict(n="3", t="A Saudi venue", d="For researchers from the Kingdom and the wider MENA region."),
+             dict(n="4", t="Under SDAIA supervision", d="Organized by the Specialized Medical AI Lab (SMAIL), a Saudi non-profit."),
          ], cols=4),
-         rule("For the Kingdom, it is a chance to <b>strengthen medical AI research from the ground up</b>."),
+         rule("Held <b>in person in Riyadh</b>, for up to 200 participants."),
          small(SOURCES)),
 
     page("2 · Scope", "Seven research tracks",
          cards([
              dict(t="Clinical ML and risk prediction", d="Diagnosis, prognosis, decision support."),
              dict(t="AI in medical imaging", d="Radiology, neuro, cardiac and retinal imaging."),
-             dict(t="Generative and foundation models", d="Medical NLP, Arabic and English clinical text."),
+             dict(t="Foundation models and agentic AI", d="Medical language models, AI agents, Arabic and English text."),
              dict(t="Multimodal digital health", d="Health records, wearables, remote monitoring."),
-             dict(t="Trustworthy and responsible AI", d="Fairness, interpretability, privacy, governance."),
-             dict(t="Translational and real-world use", d="External validation, deployment, health economics."),
-             dict(t="Genomics and drug discovery", d="Genome analysis, molecules, multi-omics."),
+             dict(t="Trustworthy and responsible medical AI", d="Fairness, interpretability, privacy, governance."),
+             dict(t="Translational and real-world applications", d="External validation, deployment, health economics."),
+             dict(t="Genomics, drug discovery and computational biology", d="Genomes, molecules, multi-omics."),
          ], cols=4),
          small(SOURCES)),
 
     page("3 · Papers", "Four ways to submit",
          cards([
-             dict(k="Primary track", t="Full paper", d="Accepted papers need a print-ready camera-ready copy.", cls="top-red"),
-             dict(k="4 to 6 pages", t="Short paper", d="A compact contribution. Optional category, pending committee decision."),
+             dict(k="Main type", t="Full paper", d="Accepted papers need a final camera-ready copy.", cls="top-red"),
+             dict(k="4 to 6 pages", t="Short paper", d="A more compact contribution."),
              dict(k="Juried", t="Poster", d="Applied or early-stage work, shown in the poster session."),
              dict(k="Live or recorded", t="Demo", d="Deployed or deployable medical AI systems."),
          ], cols=4),
-         rule("A <b>Best Paper Award for Saudi and MENA Data</b> goes to the strongest paper built on regional data."),
+         rule("A <b>Best paper using Saudi or MENA data</b> award goes to the strongest paper built on regional data."),
          small(SOURCES)),
 
     page("4 · Review", "Every full paper gets three reviewers or more",
          flow([
-             dict(n="1", t="Submit", d="Through OpenReview. The portal is coming soon."),
-             dict(n="2", t="Double-blind review", d="At least three reviewers per full paper."),
-             dict(n="3", t="Decisions and rebuttals", d="Planned for Dec 2026 to Jan 2027."),
-             dict(n="4", t="Camera-ready", d="Final materials and final program, planned for Dec 2026 to Jan 2027."),
-             dict(n="5", t="Present", d="An oral slot, or the poster and demo session.", cls="dark"),
+             dict(n="1", t="Submit", d="Through OpenReview."),
+             dict(n="2", t="Screening", d="For scope and formal requirements."),
+             dict(n="3", t="Double-blind review", d="At least three reviewers per full paper."),
+             dict(n="4", t="Decision", d="With reviewer comments, and a presentation format."),
+             dict(n="5", t="Present", d="Every accepted paper is a poster. About 10% are also oral.", cls="dark"),
          ]),
          rule("Reviewers judge <b>novelty, rigor, clinical significance, and evaluation and reproducibility</b>."),
          small(SOURCES)),
 
-    page("5 · Program", "Two days, one running order",
+    page("5 · Program", "One day, one running order",
          cards([
-             dict(k="Day 1", t="Methodologies and new horizons",
-                  lines=["Opening and welcome", "Keynote", "Track sessions 1 to 3", "Invited clinical perspective",
-                         "Poster and demo session", "Industry panel"]),
-             dict(k="Day 2", t="Clinical translation and impact",
-                  lines=["Keynote", "Track sessions 4 to 7", "Real-world deployment case studies", "Governance and trust panel",
-                         "Awards: best paper, poster, regional paper", "Closing: Saudi Medical AI Research Agenda 2028"]),
-         ], cols=2),
-         small("The order is fixed. Session times and speakers are TBA until the venue and speakers are confirmed. " + SOURCES)),
+             dict(k="Talks", t="Keynotes and perspectives",
+                  lines=["Keynote talks", "Invited clinical perspective", "Real-world deployment case studies"]),
+             dict(k="Papers", t="Oral and poster sessions",
+                  lines=["Two oral sessions", "Two poster sessions", "Awards: best paper, best poster, best paper using Saudi or MENA data"]),
+             dict(k="Panels", t="Industry and governance",
+                  lines=["Panel on industry", "Panel on governance of medical AI"]),
+         ], cols=3),
+         small("The detailed schedule is published on the program page. " + SOURCES)),
 
-    page("6 · Dates", "The dates are proposed",
+    page("6 · Dates", "Dates for authors and the conference day",
          timeline([
-             dict(w="Oct - Dec 2026", t="Call for papers opens", lines=["Planned"], cls="now"),
-             dict(w="TBA", t="Submission deadline", lines=["Announced once confirmed"], cls="next"),
-             dict(w="Dec 2026 - Jan 2027", t="Review and decisions", lines=["Planned"], cls="next"),
-             dict(w="Dec 2026 - Jan 2027", t="Camera-ready and final program", lines=["Planned"], cls="next"),
-             dict(w="Proposed 1-2 Feb 2027", t="Conference", lines=["Pending committee approval"], cls="next"),
+             dict(w="30 April 2027", t="Paper submission deadline", lines=["Subject to change"], cls="now"),
+             dict(w="25 June 2027", t="Acceptance notification", lines=["Subject to change"], cls="next"),
+             dict(w="15 July 2027", t="Final papers due", lines=["Subject to change"], cls="next"),
+             dict(w="28 September 2027", t="Conference day", lines=["Riyadh, in person"], cls="next"),
          ]),
-         small("This is the committee's planning timeline. " + SOURCES)),
+         small(SOURCES)),
 
     statement("Questions?",
-              "The organizing team routes each question to the right volunteer track.",
+              "Write to the organizing team at admin@smail.org.sa.",
               kicker="SMAIL first conference",
-              left="Dates are proposed, pending final committee approval"),
+              left="Dates are subject to change"),
 ]

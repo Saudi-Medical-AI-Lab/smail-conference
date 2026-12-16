@@ -6,7 +6,7 @@
 | **Project** | SMAIL conference website |
 | **Owner** | *one person* |
 | **Last change** | 17 Dec 2026 |
-| **Links** | [The site](https://conference.smail.org.sa) · page *index.html*, section Important Dates |
+| **Links** | [The site](https://conference.smail.org.sa) · page *Papers*, section Important dates |
 
 *How to use this example: copy it, keep the shape, and change the words. Every line in italics is guidance for the owner, so replace it or delete it.*
 
@@ -26,7 +26,7 @@ A researcher wants to know **when things happen**: when the call opens, when to 
 | Camera-ready and final program | Dec 2026 to Jan 2027 | Planned |
 | Conference | 1-2 Feb 2027 | Proposed |
 
-*Source: the Important Dates table on index.html. The conference dates are proposed, pending final committee approval.*
+*Source: the dates in `src/content/dates.json`. The conference dates are proposed, pending final committee approval.*
 
 ## 2. What it does
 
@@ -62,7 +62,7 @@ make dev
 make check
 ```
 
-`index.html` in a line is code. *A muted italic line is a note or a source.*
+`src/content/dates.json` in a line is code. *A muted italic line is a note or a source.*
 
 ## 4. العربية
 

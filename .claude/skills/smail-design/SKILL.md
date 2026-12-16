@@ -5,12 +5,12 @@ description: "Use when someone asks for slides (16:9) or an A4 PDF for the SMAIL
 
 # SMAIL design: slides and PDFs in our look
 
-This is the look of the conference site, on a page. You do not design from zero: you choose ready parts and write the words. The tokens are the same as `assets/css/styles.css` of the site.
+This is the look of the conference site, on a page. You do not design from zero: you choose ready parts and write the words. The colours and type follow the site's tokens in `src/styles/index.css` (ink, the red from the logo, IBM Plex). The values in `assets/base.css` here are for print and may differ a little from the site.
 
 ## The look, in 6 rules
 
 1. **Light page, dark ink, one red.** Slides use the site's page grey `#f7f7f8`, documents use white. Ink `#1a1a1a`, soft ink `#5a5a5a`, borders `#e0e0e0`, red `#CC3333`. Red is for the label, the dot, numbers and one key thing per page. Small red text uses the deep red `#8b1a16`, so it stays readable. No other colors.
-2. **System sans for Latin, Cairo for Arabic.** The builder uses Cairo only if this machine has it, and the system Arabic font if not. Never download or bundle font files.
+2. **Plex for Latin and Arabic.** The site uses IBM Plex Sans and IBM Plex Sans Arabic. The builder uses the system sans for Latin, and the Arabic font it finds on this machine. Never download or bundle font files.
 3. **Every page has the same top:** the logo and the page number, a small red label (`2 · Scope`), then a big title that ends in a red dot. The title is the idea of the page, said as a short claim: "Seven research tracks", not "Tracks".
 4. **One idea per page.** If a page needs two titles, it is two pages.
 5. **Few words.** Short B1 sentences. A card has a title and one line, two at most. A page has one key sentence, not a paragraph. If it needs explaining, the presenter says it.
@@ -22,7 +22,7 @@ This is the look of the conference site, on a page. You do not design from zero:
 - Inside one line, `ar("...")` and `en("...")` mark a piece in the other language. `ltr("...")` keeps a number, a URL or a code word in its own order.
 - Write each language on its own pages when you can. Mixed lines are for names and terms.
 - Arabic pages have no uppercase and no letter spacing (it breaks the joined letters). The builder handles this.
-- Every deck for a public audience exists in English and Arabic, with the same pages in the same order. Take the Arabic text from `assets/js/i18n.js` when the site already says it.
+- Every deck for a public audience exists in English and Arabic, with the same pages in the same order. Take the Arabic text from `src/content/ar/` when the site already says it, and keep its formal Modern Standard Arabic register.
 - Page numbers stay in Western digits.
 
 ## Choose the format
@@ -35,7 +35,7 @@ This is the look of the conference site, on a page. You do not design from zero:
 ## Steps
 
 1. **Plan the pages first, in chat.** One line per page: the label, the title (the claim), and which part shows it. A deck for a 20-minute talk is 8 to 12 slides; fewer is better. Merge two small ideas before you add a page.
-2. **Get the facts.** Every number, date, name and description comes from a source in the repo (`index.html`, `program.html`, `call-for-papers.html` and the other pages) or from the owner, never from memory or a guess. Write the source of a number in a `small()` line. If a fact is not on the site, leave it out or ask the owner.
+2. **Get the facts.** Every number, date, name and description comes from a source in the repo (the page text in `src/content/en/`, the dates in `src/content/dates.json`, the people in `src/content/people.ts`) or from the owner, never from memory or a guess. Write the source of a number in a `small()` line. If a fact is not on the site, leave it out or ask the owner.
 3. **Write the spec.** Copy `examples/conference-overview-slides.py` (slides) or `examples/one-pager-a4.py` (A4). Set `FORMAT`, `LANG`, `TITLE`, `OUT_PDF` and the list `PAGES`. Build each page from the parts below. A part only one file needs goes in `EXTRA_CSS`. Keep `OUT_PDF` outside the repo (a scratch folder): PDFs are not committed.
 4. **Build:** `python3 <this skill's folder>/build.py <spec.py>`. It prints the PDF path and a folder of page images. It stops with "FIX" when a page overflows, something sticks out at the side, or the last line is too close to the bottom.
 5. **Look at every page image** before you show anyone. Check: nothing wraps badly (a lone word on a line, a name broken in two), cards in one row look even, red is used once or twice per page, the page is not empty at the top and full at the bottom. On an Arabic page, check that the layout is mirrored and that numbers and URLs read in the right order.

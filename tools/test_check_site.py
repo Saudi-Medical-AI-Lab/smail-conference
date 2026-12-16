@@ -1,9 +1,10 @@
-"""Tests for check_site.py. Run with `python3 -m unittest discover tools`. Pages here are invented."""
+"""Tests for the site checks. Run with `python3 -m unittest discover tools`. Pages here are invented."""
 from __future__ import annotations
 
 import unittest
 
-from check_site import PageParser
+import check_site
+from site_parser import PageParser
 
 
 def parse(html: str) -> PageParser:
@@ -18,23 +19,47 @@ class PageParserTest(unittest.TestCase):
 
     def test_image_with_alt_is_fine(self) -> None:
         self.assertEqual(parse('<img src="a.png" alt="A logo">').problems, [])
+        self.assertEqual(parse('<img src="a.png" alt="">').problems, [])
 
     def test_new_tab_link_needs_noopener(self) -> None:
         self.assertEqual(len(parse('<a href="https://x.org" target="_blank">x</a>').problems), 1)
         self.assertEqual(parse('<a href="https://x.org" target="_blank" rel="noopener noreferrer">x</a>').problems, [])
 
-    def test_cdn_script_needs_integrity_and_crossorigin(self) -> None:
+    def test_script_from_another_host_is_a_problem(self) -> None:
         self.assertEqual(len(parse('<script src="https://cdn.example.com/a.js"></script>').problems), 1)
-        ok = '<script src="https://cdn.example.com/a.js" integrity="sha384-x" crossorigin="anonymous"></script>'
-        self.assertEqual(parse(ok).problems, [])
+        self.assertEqual(parse('<script type="module" src="/assets/index.js"></script>').problems, [])
 
-    def test_google_fonts_css_is_exempt_from_sri(self) -> None:
-        self.assertEqual(parse('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo">').problems, [])
+    def test_inline_style_script_and_handlers_are_problems(self) -> None:
+        self.assertEqual(len(parse("<style>p{}</style>").problems), 1)
+        self.assertEqual(len(parse("<script>go()</script>").problems), 1)
+        self.assertEqual(len(parse('<button onclick="go()">x</button>').problems), 1)
 
-    def test_i18n_keys_and_ids_are_collected(self) -> None:
-        parser = parse('<h1 id="top" data-i18n="hero_title">x</h1>')
-        self.assertEqual(parser.i18n_keys, {"hero_title"})
+    def test_style_attributes_are_allowed_because_the_policy_allows_them(self) -> None:
+        self.assertEqual(parse('<p style="color:red">x</p>').problems, [])
+
+    def test_ids_dates_h1_and_html_attributes_are_collected(self) -> None:
+        parser = parse('<html lang="ar" dir="rtl"><h1 id="top">x</h1><time datetime="2027-09-28">28</time></html>')
         self.assertEqual(parser.ids, {"top"})
+        self.assertEqual(parser.dates, ["2027-09-28"])
+        self.assertEqual(parser.h1_count, 1)
+        self.assertEqual(parser.html_attrs["dir"], "rtl")
+
+
+class RuleTest(unittest.TestCase):
+    def test_retired_dates_are_found(self) -> None:
+        for text in ("Feb 1", "1\u20132 Feb", "February 1\u20132", "Sep 21", "a two-day event"):
+            self.assertTrue(check_site.RETIRED_DATES.search(text), text)
+        self.assertFalse(check_site.RETIRED_DATES.search("28 September 2027"))
+
+    def test_unpublished_words_are_found(self) -> None:
+        for text in ("Springer", "published in LNCS", "gets a DOI", "open-access", "Crossref"):
+            self.assertTrue(check_site.UNPUBLISHED.search(text), text)
+        self.assertFalse(check_site.UNPUBLISHED.search("Accepted papers will be published in proceedings."))
+
+    def test_internal_wording_is_found(self) -> None:
+        for text in ("once the organizing committee confirms the schedule", "pending a committee decision", "we will route your question", "TBA"):
+            self.assertTrue(check_site.INTERNAL.search(text), text)
+        self.assertFalse(check_site.INTERNAL.search("Dates are subject to change."))
 
 
 if __name__ == "__main__":

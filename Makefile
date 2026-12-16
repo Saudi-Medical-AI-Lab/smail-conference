@@ -1,9 +1,20 @@
-.PHONY: dev check
+.PHONY: setup dev build check
 
-# Serve the site at http://localhost:8000. Use a server, not file://, because main.js fetches footer.html.
+# Install the exact versions in package-lock.json.
+setup:
+	npm ci
+
+# Serve the site at http://localhost:5173 with live reload.
 dev:
-	python3 -m http.server 8000
+	npm run dev
 
-check:
+# Type check, build the client and server bundles, and write one HTML file per page.
+build:
+	npm run build
+
+# Everything CI runs: build, unit tests, lint, then the checks on the built pages.
+check: build
+	npm test
+	npm run lint
 	python3 tools/check_site.py
 	python3 -m unittest discover tools

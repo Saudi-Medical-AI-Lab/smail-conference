@@ -24,9 +24,9 @@ One task only. If it grows into a second task, split it. Do not tidy code the ta
 
 ## 3. Check before you commit
 
-Run `make check`. It looks for broken local links, em dashes, CDN tags without SRI, missing alt text and AI tool names. If a check fails, fix it first. If you could not run one, say so in the pull request.
+Run `make check`. It builds the site, runs the unit tests and the linter, then checks the built pages for broken links and anchors, a header or footer that differs between pages, dates that differ from `src/content/dates.json`, inline script or style blocks and files from other hosts, internal wording in visitor text, words we may not publish, em dashes, missing alt text and AI tool names. A missing Arabic key fails the type check. If a check fails, fix it first. If you could not run one, say so in the pull request.
 
-Then open the pages you changed with `make dev`, in English and in Arabic, on a wide screen and on a phone width. The checks do not see a broken layout or a wrong translation.
+Then open the pages you changed with `make dev` (http://localhost:5173), in English and in Arabic, on a wide screen and on a phone width. The checks do not see a broken layout or a wrong translation.
 
 ## 4. Commit
 
@@ -65,8 +65,8 @@ The repo fills in `.github/PULL_REQUEST_TEMPLATE.md`. Keep its lines and answer 
 Add these when they apply:
 
 - A text change: say it is in both languages (skill `writing-style`).
-- A screen change: before and after screenshots, English and Arabic.
-- A new script, style or host from outside: why, and the SRI hash (skill `supply-chain`).
+- A screen change: before and after screenshots, English and Arabic, and a note that you checked reduced motion if you changed motion.
+- A new dependency, font or host: why, the exact version, `npm audit` result, the CSP change if any, and the sha256 of any new self-hosted file (skill `supply-chain`). `package-lock.json` goes in the same pull request.
 - A change to dates, fees, speakers or the program: who gave the word.
 
 Write it the way the `writing-style` skill says: short sentences, plain words, no em dashes, nothing you did not do.

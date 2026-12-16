@@ -71,7 +71,7 @@ def build(spec_path: Path):
 
     css = "\n".join((ASSETS / f).read_text(encoding="utf-8") for f in ("base.css", f"{fmt}.css"))
     cairo = has_font("Cairo")
-    if not cairo:  # Cairo is only named in the CSS when this machine has it
+    if not cairo:  # the CSS names Cairo only when this machine has it
         css += f"\n:root {{ --font-ar: {ARABIC_FALLBACK}; }}"
     css += "\n" + getattr(S, "EXTRA_CSS", "")
     logo = furl(ASSETS / "smail-logo.svg")
@@ -128,7 +128,7 @@ def build(spec_path: Path):
         n = total
         print("pypdfium2 is not installed: no page images.")
     print("pages:", n, "| format:", fmt, "| default language:", lang)
-    print("Arabic font:", "Cairo (installed on this machine)" if cairo else "the system Arabic font (install Cairo to match the site)")
+    print("Arabic font:", "Cairo (installed on this machine)" if cairo else "the system Arabic font (install Cairo for the builder)")
     print("pdf:", out_pdf.resolve())
     print("check images:", check)
     if overflow or tight or wide:

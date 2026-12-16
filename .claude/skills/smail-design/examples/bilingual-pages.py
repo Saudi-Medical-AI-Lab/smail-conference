@@ -2,7 +2,7 @@
 
 Page 1 is Arabic (dir="rtl", mirrored layout). Page 2 is English with an Arabic name inside a
 line. Page 3 is Arabic with an English word and a URL inside a line. The Arabic text is the
-text of the site (assets/js/i18n.js), so the two versions say the same thing.
+text of the site (src/content/en/ and src/content/ar/), so the two versions say the same thing.
 
 To make the whole deck Arabic, set LANG = "ar" and write every page in Arabic. A page can still
 override it with lang="en". Page numbers stay in Western digits.

@@ -10,4 +10,4 @@ labels: content
 
 **Who confirmed it?** (the organizing committee, through the owner)
 
-Please do not post private details here. To remove personal information, email Saudimedicalailab@gmail.com.
+Please do not post private details here. To remove personal information, email admin@smail.org.sa.

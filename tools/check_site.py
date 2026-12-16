@@ -1,125 +1,153 @@
-"""Checks the static site. Run with `make check`. Uses only the Python standard library.
+"""Checks the built site in dist/. Run with `make check` (it builds first). Uses only the Python standard library.
 
 Checks:
+  pages     every page exists in English and Arabic, has one h1, and its <html lang dir> matches its folder
   links     every local href and src points to a file, and every #anchor exists
   sitemap   every page is listed in sitemap.xml
-  i18n      every data-i18n key is defined in both English and Arabic
-  sri       every CDN script and stylesheet has integrity and crossorigin
-  alt       every image has an alt attribute
-  noopener  every target="_blank" link has rel="noopener"
-  dashes    no em dash in any text file
-  authors   no AI tool name or co-author line in any text file
+  shell     the header and footer are identical on every page of a language
+  dates     every <time> date is one of the dates in src/content/dates.json, and no retired date is left
+  csp       no inline style element, script or handler, nothing loaded from another host
+  words     nothing the organizer asked us not to publish, nothing internal in the visitor text,
+            no em dash, no AI tool name or co-author line (in the source too)
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from site_parser import PageParser
+
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "node_modules"}
-TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".yml", ".yaml", ".py", ".svg", ".cff"}
+DIST = ROOT / "dist"
+SITE = "https://conference.smail.org.sa"
+PAGE_NAMES = ["program", "papers", "registration", "attend", "organizers", "sponsors", "news"]
+SKIP_DIRS = {".git", "node_modules", "dist", "dist-server"}
+TEXT_SUFFIXES = {".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".md", ".txt", ".xml", ".yml", ".yaml", ".py", ".svg", ".cff"}
 TEXT_NAMES = {"CNAME", "LICENSE", "NOTICE", "Makefile", ".gitignore"}
-SRI_EXEMPT_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}  # Google Fonts CSS changes per browser, so it cannot carry a hash
+SKIP_FILES = {"package-lock.json"}
 EM_DASH = "\u2014"
 AUTHOR_PATTERN = re.compile(r"\bClaude\b|Anthropic|Co-Authored-By|Generated with")
+UNPUBLISHED = re.compile(r"Springer|LNCS|CCIS|LNBIP|Crossref|\bDOIs?\b|open[- ]access", re.IGNORECASE)
+RETIRED_DATES = re.compile(r"Feb(ruary)?\.? ?1\b|1[\u2013-]2 Feb|February 1[\u2013-]2|Sep(tember)?\.? ?21\b|two-day|two days|\u064a\u0648\u0645\u0627\u0646")
+# Words that describe how the organizers work behind the scenes. Visitors should not read them.
+INTERNAL = re.compile(
+    r"organizing committee (confirm|decid)|committee decision|pending (confirmation|a committee)|route your question|once (we|the committee)|\bTBA\b|\bTODO\b|placeholder",
+    re.IGNORECASE,
+)
+SHELL = {"header": re.compile(r"<header.*?</header>", re.S), "footer": re.compile(r"<footer.*?</footer>", re.S)}
 
 
-class PageParser(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self.refs: list[tuple[str, str]] = []
-        self.ids: set[str] = set()
-        self.i18n_keys: set[str] = set()
-        self.problems: list[str] = []
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        a = {k: (v or "") for k, v in attrs}
-        if "id" in a:
-            self.ids.add(a["id"])
-        if "data-i18n" in a:
-            self.i18n_keys.add(a["data-i18n"])
-        for key in ("data-i18n-placeholder", "data-i18n-aria-label", "data-i18n-title"):
-            if key in a:
-                self.i18n_keys.add(a[key])
-        url = a.get("href") if tag in ("a", "link") else a.get("src") if tag in ("img", "script", "source") else None
-        if url:
-            self.refs.append((tag, url))
-        if tag == "img" and "alt" not in a:
-            self.problems.append(f'<img src="{a.get("src", "")}"> has no alt attribute')
-        if tag == "a" and a.get("target") == "_blank" and "noopener" not in a.get("rel", ""):
-            self.problems.append(f'link to {a.get("href", "")} opens a new tab without rel="noopener"')
-        host = urlparse(url or "").netloc
-        if tag in ("script", "link") and host and host not in SRI_EXEMPT_HOSTS:
-            if not a.get("integrity") or not a.get("crossorigin"):
-                self.problems.append(f"{url} is loaded from a CDN without integrity and crossorigin")
+def page_files() -> dict[str, Path]:
+    """Maps each URL path to its built file."""
+    urls = ["/", *(f"/{name}/" for name in PAGE_NAMES)]
+    urls += ["/ar/", *(f"/ar/{name}/" for name in PAGE_NAMES)]
+    return {url: DIST / url.strip("/") / "index.html" for url in urls}
 
 
-def text_files() -> list[Path]:
-    found = []
-    for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or SKIP_DIRS & set(path.relative_to(ROOT).parts):
+def check_page(url: str, page: Path, parser: PageParser, ids: dict[Path, set[str]], sitemap: str, errors: list[str]) -> None:
+    rel = page.relative_to(ROOT)
+    errors.extend(f"{rel}: {p}" for p in parser.problems)
+    if parser.h1_count != 1:
+        errors.append(f"{rel}: needs exactly one h1, has {parser.h1_count}")
+    lang, direction = ("ar", "rtl") if url.startswith("/ar") else ("en", "ltr")
+    if parser.html_attrs.get("lang") != lang or parser.html_attrs.get("dir") != direction:
+        errors.append(f'{rel}: <html> must have lang="{lang}" dir="{direction}"')
+    if f"<loc>{SITE}{url}</loc>" not in sitemap:
+        errors.append(f"{rel}: not listed in sitemap.xml as {SITE}{url}")
+    for tag, ref in parser.refs:
+        parts = urlparse(ref)
+        if parts.scheme or ref.startswith("//"):
             continue
-        if path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES:
-            found.append(path)
-    return found
+        base = DIST if ref.startswith("/") else page.parent
+        target = page if not parts.path else (base / unquote(parts.path).lstrip("/")).resolve()
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.is_file():
+            errors.append(f"{rel}: {ref} points to a file that does not exist")
+        elif parts.fragment and target.suffix == ".html" and parts.fragment not in ids.get(target, set()):
+            errors.append(f"{rel}: {ref} points to an anchor that does not exist")
 
 
-def i18n_keys_by_language() -> dict[str, set[str]]:
-    source = (ROOT / "assets/js/i18n.js").read_text(encoding="utf-8")
-    match = re.search(r"^\s{2}ar:\s*\{", source, re.MULTILINE)
-    if not match:
-        return {"en": set(), "ar": set()}
-    key = re.compile(r"^\s{4}([A-Za-z0-9_]+):", re.MULTILINE)
-    return {"en": set(key.findall(source[: match.start()])), "ar": set(key.findall(source[match.start():]))}
+def check_dates(page: Path, parser: PageParser, dates: dict, errors: list[str]) -> None:
+    known = {value["date"] for key, value in dates.items() if isinstance(value, dict)}
+    for stamp in parser.dates:
+        if stamp not in known:
+            errors.append(f"{page.relative_to(ROOT)}: date {stamp} is not in src/content/dates.json")
 
 
-def check_pages(errors: list[str]) -> None:
-    languages = i18n_keys_by_language()
-    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
-    pages = sorted(ROOT.glob("*.html"))
-    parsed: dict[str, PageParser] = {}
-    for page in pages:
-        parser = PageParser()
-        parser.feed(page.read_text(encoding="utf-8"))
-        parsed[page.name] = parser
-    for page in pages:
-        parser = parsed[page.name]
-        errors.extend(f"{page.name}: {p}" for p in parser.problems)
-        for lang, keys in languages.items():
-            for missing in sorted(parser.i18n_keys - keys):
-                errors.append(f"{page.name}: data-i18n key '{missing}' is missing in {lang}")
-        if page.name != "footer.html" and f"/{page.name}<" not in sitemap and page.name != "index.html":
-            errors.append(f"{page.name}: not listed in sitemap.xml")
-        for tag, url in parser.refs:
-            parts = urlparse(url)
-            if parts.scheme in ("http", "https", "mailto", "tel", "data") or url.startswith("//"):
-                continue
-            target = page if not parts.path else (ROOT / unquote(parts.path)).resolve()
-            if not target.is_file():
-                errors.append(f"{page.name}: {url} points to a file that does not exist")
-            elif parts.fragment and target.suffix == ".html":
-                ids = parsed[target.name].ids if target.name in parsed else set()
-                if parts.fragment not in ids:
-                    errors.append(f"{page.name}: {url} points to an anchor that does not exist")
+def check_shell(html: dict[str, str], errors: list[str]) -> None:
+    def shell(source: str, name: str) -> str:
+        found = SHELL[name].search(source)
+        if not found:
+            return ""
+        text = re.sub(r'\s*aria-current="page"', "", found.group(0))
+        text = re.sub(r'\s*class="[^"]*"', "", text)  # the current page link is styled differently
+        return re.sub(r'<a [^>]*hreflang="[^"]*"[^>]*>.*?</a>', "", text, flags=re.S | re.I)  # the language switch differs per page
+
+    for prefix in ("/ar/", "/"):
+        group = {u: h for u, h in html.items() if u.startswith("/ar/") == (prefix == "/ar/")}
+        first = next(iter(group))
+        for name in SHELL:
+            reference = shell(group[first], name)
+            for url, source in group.items():
+                if shell(source, name) != reference:
+                    errors.append(f"{url}: <{name}> differs from {first}. The layout component must render the same shell everywhere.")
+
+
+def check_visitor_text(url: str, source: str, errors: list[str]) -> None:
+    text = re.sub(r"<(script|style)\b.*?</\1>", "", source, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    for found in INTERNAL.finditer(text):
+        errors.append(f"{url}: internal wording for visitors: '{found.group(0)}'. Say what a visitor needs instead.")
 
 
 def check_text(errors: list[str]) -> None:
-    this_file = Path(__file__).resolve()
-    for path in text_files():
-        text = path.read_text(encoding="utf-8", errors="replace")
+    this_dir = Path(__file__).resolve().parent
+    for path in sorted(ROOT.rglob("*")):
         rel = path.relative_to(ROOT)
+        if not path.is_file() or SKIP_DIRS & set(rel.parts) or path.name in SKIP_FILES:
+            continue
+        if path.suffix not in TEXT_SUFFIXES and path.name not in TEXT_NAMES:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
         if EM_DASH in text:
             errors.append(f"{rel}: has an em dash. Use a period, comma, colon or parentheses.")
-        if path.resolve() != this_file and AUTHOR_PATTERN.search(text):
+        if path.parent != this_dir and AUTHOR_PATTERN.search(text):
             errors.append(f"{rel}: names an AI tool or has a co-author line. Remove it.")
+        if rel.parts[0] == "src" and path.suffix in {".ts", ".tsx"} and not path.name.endswith((".test.ts", ".test.tsx")):
+            if UNPUBLISHED.search(text):
+                errors.append(f"{rel}: has a word we may not publish yet (publisher, DOI, open access). See docs/decisions.")
+            if RETIRED_DATES.search(text):
+                errors.append(f"{rel}: has a retired date or a two-day wording. The conference is one day, see src/content/dates.json.")
 
 
 def main() -> int:
     errors: list[str] = []
-    check_pages(errors)
+    if not (DIST / "index.html").is_file():
+        print("dist/ is missing. Run `npm run build` first (make check does it).")
+        return 1
+    dates = json.loads((ROOT / "src/content/dates.json").read_text(encoding="utf-8"))
+    sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    files = page_files()
+    html: dict[str, str] = {}
+    for url, page in files.items():
+        if not page.is_file():
+            errors.append(f"{page.relative_to(ROOT)}: page was not built")
+            continue
+        html[url] = page.read_text(encoding="utf-8")
+    parsed = {}
+    for url, source in html.items():
+        parsed[url] = PageParser()
+        parsed[url].feed(source)
+    ids = {files[url].resolve(): parser.ids for url, parser in parsed.items()}
+    for url, parser in parsed.items():
+        check_page(url, files[url], parser, ids, sitemap, errors)
+        check_dates(files[url], parser, dates, errors)
+        check_visitor_text(url, html[url], errors)
+    check_shell(html, errors)
     check_text(errors)
     for error in errors:
         print(error)

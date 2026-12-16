@@ -11,7 +11,7 @@
 
 ## How to measure
 
-1. Run `make dev` and open the page in a private window with no extensions.
+1. Run `make build` and `npm run preview`, and open the page in a private window with no extensions. Measure the built site, not the dev server, which does not minify or pre-render.
 2. Throttle to a mid-range phone and a slow connection in the developer tools.
 3. Run Lighthouse in mobile mode three times and use the middle result. Numbers move a little between runs.
 4. Do it for the English page and the Arabic page.

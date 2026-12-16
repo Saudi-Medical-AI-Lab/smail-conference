@@ -54,7 +54,7 @@ Not supported: Obsidian `![[embeds]]` and `[[wikilinks]]` (they print as text), 
 
 1. **Find the doc's home first.** Is there already a Google Doc with this name? Then edit it in Drive, do not rebuild it: Drive is the live version, and a rebuild loses the team's edits.
 2. **Plan the parts in chat,** one line each. Shorter is better: a feature page is 1 page, a plan 4 at most.
-3. **Get the facts.** Every number, date, name and description comes from a source in the repo (the site pages, `docs/`) or from the owner, never from memory. Name the source in the facts table or in a grey note.
+3. **Get the facts.** Every number, date, name and description comes from a source in the repo (the page text in `src/content/`, `docs/`) or from the owner, never from memory. Name the source in the facts table or in a grey note.
 4. **Write the Markdown** in a scratch folder, not in the repo. Start from `examples/Example - Feature page.md` to see every part, including an Arabic section.
 5. **Build it:** `python3 <this skill's folder>/build.py "<file>.md" --label "<Area> · <Doc name> · Draft v0.1" --preview`. Without `--label`, the label is the title. The .docx lands next to the .md (or `--out <file.docx>`). Fix every `WARN` line it prints.
 6. **Look at every page image** (it prints the folder; the preview needs Word or LibreOffice). Check: no table column squeezed to one word per line, no heading alone at the bottom of a page, red only on headings, numbers, boxes and links, and an Arabic part that reads right to left. Fix by cutting words or splitting a table, never by making text smaller.
@@ -77,6 +77,6 @@ Not supported: Obsidian `![[embeds]]` and `[[wikilinks]]` (they print as text), 
 
 - `build.py`: the builder (Markdown to .docx, the checks, `--preview`).
 - `assets/smail-icon.png`: the SMAIL icon at the top.
-- `examples/Example - Feature page.md`: every part of the look in 2 pages, with an Arabic section. Its facts come from `index.html`.
+- `examples/Example - Feature page.md`: every part of the look in 2 pages, with an Arabic section. Its facts come from `src/content/en/home.ts` and `src/content/dates.json`.
 
 **Needs:** Python 3 and `python-docx` (the owner installs it on their machine). The preview also needs Word or LibreOffice, and `pypdfium2` for page images. None of this is a dependency of the repo. Do not `pip install` it yourself: if it is missing, tell the owner.

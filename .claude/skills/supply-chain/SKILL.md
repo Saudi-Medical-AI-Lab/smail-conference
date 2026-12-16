@@ -1,40 +1,45 @@
 ---
 name: supply-chain
-description: "Use before adding or changing a script, style or font from outside (CDN), editing the CSP, editing a GitHub Actions workflow, or when someone asks whether an external file or action is safe: SRI, pinned versions, allowed hosts, workflow rules"
+description: "Use before adding, bumping or removing an npm dependency, a font or self-hosted file, or an outside host, editing the CSP, editing a GitHub Actions workflow, or when someone asks whether a package, file or action is safe: pinning, lockfile, audit, allowed hosts, workflow rules"
 ---
 
 # Supply chain
 
-This site has no package manager. Its outside code is the CDN files in the page `<head>` and the actions in CI. Both are code someone else can change. The rules follow the [OWASP Top 10 2025, A03 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures) and the [GitHub Actions hardening guide](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions).
+This site loads nothing from another host. Its outside code is the npm packages in `package.json`, the font files we copied into `public/fonts/`, and the actions in CI. All of it is code someone else can change. The rules follow the [OWASP Top 10 2025, A03 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures) and the [GitHub Actions hardening guide](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions).
 
-A new outside script, style, font or tracker host, a CSP change and a workflow change are all "ask first" (`AGENTS.md`).
+A new dependency, a version bump, a new outside host, a CSP change and a workflow change are all "ask first" (`AGENTS.md`).
 
 ## Today
 
-Bootstrap 5.3.3 and bootstrap-icons come from jsDelivr, with SRI hashes. Arabic text uses the Cairo font. The CSP is a `<meta http-equiv>` tag in each page and lists the hosts that are allowed.
+- **Packages.** npm. Runtime: `react`, `react-dom`, `react-router`, `motion`. Everything else is a dev dependency (Vite, Tailwind, TypeScript, eslint, vitest, testing library). Every version in `package.json` is exact: no `^`, no `~`, no `latest`. `package-lock.json` is committed. Install only with `npm ci` (`make setup`). `npm audit` must be clean before a dependency change is merged.
+- **Node.** 22, in `engines` and in both workflows.
+- **No CDN, no icon font, no Google Fonts.** The CSP is a `<meta http-equiv>` tag that `vite.config.ts` adds to every built page. It allows only our own origin (`default-src 'self'`, `script-src 'self'`, `style-src 'self'`, `style-src-attr 'unsafe-inline'`, `font-src 'self'`, `img-src 'self' data:`; the full text is in `security/checklist.md`). `check_site.py` fails when a page loads anything from another host. So SRI hashes are not needed today.
+- **Fonts.** The copied files are in `public/fonts/`: IBM Plex Sans and IBM Plex Sans Arabic, woff2, weights 400 and 500, under the SIL Open Font License (the licence texts are next to them). They came from the `@fontsource` v5.3.1 packages, fetched once and committed. Their sha256 hashes are in `frontend-and-design-tokens/tokens.md`.
 
-## Adding or changing an outside file
+## Adding or changing a dependency
 
-1. **Do you need it?** Plain CSS or a small file in `assets/js/` first. Prefer **self-hosting** the file under `assets/` over a new CDN. A file you host cannot change behind your back.
-2. **Is it the right file?** Copy the URL from the project's own docs, never from memory or a search result. Check the name, the maintainer and the licence.
-3. **Pin the version.** `bootstrap@5.3.3`, never `@latest` or `@5`.
-4. **Add SRI.** Every CDN `<script>` and `<link rel="stylesheet">` has `integrity="sha384-..."` and `crossorigin="anonymous"`. `make check` fails when one is missing.
-5. **Keep the CSP small.** `script-src` and `style-src` list only the hosts the page really needs. Remove a host when its last use is gone. No `unsafe-inline`, no `unsafe-eval`, no `*`.
-6. **No new third-party host without the owner.** That covers scripts, trackers, analytics, form services, embeds and fonts. A new host also sends visitor data to someone else, so the owner decides, and the privacy of attendees comes first.
-7. **One new file per pull request.** Say why it is needed and what it adds.
+1. **Do you need it?** Plain CSS, a Tailwind utility or a few lines of TypeScript first. Every package adds code we do not read and packages it pulls in.
+2. **Is it the right package?** Take it from the project's own page on the npm registry, never from memory or a search result. Check the name (look for lookalikes), the maintainer, the weekly downloads, the last release, the licence and what it depends on.
+3. **Pin the exact version** in `package.json`. `npm install --save-exact <name>@<version>` writes it without `^`. Never `latest`.
+4. **Install scripts.** Look at `npm ci` output and the package's `scripts`. A package that runs install scripts needs the owner's yes.
+5. **Audit.** Run `npm audit` before and after. A new high or critical advisory blocks the change. This is why we do not use `vite-react-ssg` (ADR-004).
+6. **Commit the lockfile with the manifest,** in the same pull request. One dependency change per pull request, with the reason and the version in the description.
+7. **Keep the CSP small.** It stays `'self'`. `style-src-attr 'unsafe-inline'` exists only for style attributes that React and Motion set (ADR-004). No `unsafe-eval`, no `*`, no second host, no `unsafe-inline` for scripts or `<style>`.
+8. **No outside host without the owner.** That covers scripts, trackers, analytics, form services, embeds and fonts. A new host also sends visitor data to someone else, so the owner decides, and the privacy of attendees comes first.
 
-The CSP and the CDN tags are repeated in all 12 pages (`structure`). Change them in every page in one commit.
+### Adding a font or other file we host
 
-### Compute an SRI hash
+Fetch it once from the project's own release or package, keep the licence text next to it, commit it under `public/` (fonts in `public/fonts/`, kebab-case name), and reference it with a root-absolute path (`/fonts/...`). Run `shasum -a 256 public/fonts/<file>` and record the hash, the source and the version in the table of `frontend-and-design-tokens/tokens.md`. A later change to the file then shows as a different hash.
 
-Only a person who has checked the URL runs this:
+### Only if a CDN is ever approved
+
+Today there is none. If the owner approves one, then every CDN `<script>` and `<link rel="stylesheet">` needs a pinned version in the URL, `integrity="sha384-..."` and `crossorigin="anonymous"`, and `check_site.py` needs a rule for it first. Compute the hash only after you have checked the URL:
 
 ```bash
-curl -s https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css \
-  | openssl dgst -sha384 -binary | openssl base64 -A
+curl -s <the pinned file URL> | openssl dgst -sha384 -binary | openssl base64 -A
 ```
 
-Put the result after `sha384-`. Compare it with the hash the project publishes when it has one. If the browser later blocks the file, the file changed. Do not remove the hash to make it load. Stop and tell the owner.
+Put the result after `sha384-`. If the browser later blocks the file, the file changed. Do not remove the hash to make it load. Stop and tell the owner.
 
 ## GitHub Actions
 
@@ -44,20 +49,15 @@ Put the result after `sha384-`. Compare it with the hash the project publishes w
 - **Triggers.** `pull_request`, never `pull_request_target` or `workflow_run` with code from a branch.
 - **Secrets.** The site needs none. If one is ever added, only the job that needs it gets it, as an `env:` on the step, and it is never echoed or uploaded.
 - **Prefer `actions/*`** and the tools' own actions. Do not add an action that one shell command replaces.
-- Workflows change only through a pull request that the owner reviews.
-
-## If a package manager is added later
-
-- The stack choice goes in an ADR first, and the owner approves it.
-- Commit the manifest and the lockfile together, install from the lockfile, and run the tool's audit before and after.
-- Install only from the official registry, one dependency per pull request.
+- Workflows change only through a pull request that the owner reviews. Both workflows run `npm ci` on Node 22. `deploy.yml` builds `dist/` and publishes it to GitHub Pages from `main`, with `pages: write` and `id-token: write` only on the deploy job.
 
 ## Checklist
 
-- [ ] The file is needed, and self-hosting was considered first
-- [ ] The version is pinned and the URL comes from the project's docs
-- [ ] Every CDN tag has `integrity` and `crossorigin="anonymous"`
-- [ ] The CSP lists only the hosts the page needs, in all 12 pages
+- [ ] The package or file is needed, and a file is self-hosted
+- [ ] The version is exact (no `^`), the source is the project's own, the licence text is kept
+- [ ] `package-lock.json` is committed with `package.json`, and `npm audit` is clean
+- [ ] A font's sha256 is recorded
+- [ ] The CSP is unchanged (`vite.config.ts`), with `'self'` only
 - [ ] No new third-party host without the owner
 - [ ] Any new or changed action is pinned to a SHA and gets no secret it does not need
 - [ ] No `${{ ... }}` from a person inside a `run:` line

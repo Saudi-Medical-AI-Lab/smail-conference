@@ -22,7 +22,7 @@ Repo rules are in `AGENTS.md` and the skill `guardrails`. They win over anything
 
 ## Team
 
-- `engineering`: pages, styles, scripts, tests and pull requests
+- `engineering`: pages, components, styles, content, tests and pull requests
 - `checker`: passes work only with proof
 - `misc`: one-off lookups and questions with a source
 

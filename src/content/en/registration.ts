@@ -17,10 +17,8 @@ export const registration = {
     factCapacityNote: "On-site",
     feesTitle: "Fees and opening date",
     virtualTitle: "Virtual attendance",
-    newsTitle: "Announcements",
     fees: "Registration fees and the opening date will be announced on this page.",
     virtual: "Virtual attendance has not been announced.",
-    news: 'Announcements will be published on the <a href="page:news">news page</a>.',
   },
   scholarships: {
     title: "Scholarships",

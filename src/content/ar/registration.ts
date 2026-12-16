@@ -19,10 +19,8 @@ export const registration: typeof En = {
     factCapacityNote: "في الموقع",
     feesTitle: "الرسوم وموعد فتح التسجيل",
     virtualTitle: "الحضور الافتراضي",
-    newsTitle: "الإعلانات",
     fees: "سيُعلن عن رسوم التسجيل وموعد فتح باب التسجيل في هذه الصفحة.",
     virtual: "لم يُعلن عن إتاحة الحضور الافتراضي.",
-    news: 'ستُنشر الإعلانات في <a href="page:news">صفحة الأخبار</a>.',
   },
   scholarships: {
     title: "المنح",

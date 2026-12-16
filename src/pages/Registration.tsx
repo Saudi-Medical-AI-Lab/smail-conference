@@ -19,7 +19,6 @@ export function Registration() {
   const updates: InfoCardItem[] = [
     { icon: "file", title: attend.feesTitle, text: attend.fees },
     { icon: "monitor", title: attend.virtualTitle, text: attend.virtual },
-    { icon: "globe", title: attend.newsTitle, text: <Rich text={attend.news} /> },
   ];
 
   return (
@@ -29,7 +28,7 @@ export function Registration() {
       <Section id="register" title={attend.title}>
         <div className="grid gap-4">
           <FactCards items={facts} />
-          <InfoCards items={updates} />
+          <InfoCards items={updates} className="md:grid-cols-2" />
         </div>
       </Section>
 

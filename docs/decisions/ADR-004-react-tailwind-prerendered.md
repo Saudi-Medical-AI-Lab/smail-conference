@@ -14,11 +14,13 @@ Vite, React 19, TypeScript (strict), Tailwind CSS v4, Motion and react-router 7.
 - **Typed text.** Text is in `src/content/en/<page>.ts` and `src/content/ar/<page>.ts`. Arabic is typed as the English object, so a missing key is a build error. Dates are only in `src/content/dates.json`.
 - **Tokens in Tailwind.** Colors, fonts, easing and sizes are `@theme` tokens in `src/styles/index.css`. Right to left uses logical utilities only (`ms-`, `ps-`, `text-start`, `start-0`).
 - **Motion.** The Motion library and CSS keyframes. One easing curve, durations of 150, 300 and 600 ms, only `transform` and `opacity`, and everything respects `prefers-reduced-motion`. The pre-rendered HTML is fully visible. Only below-the-fold reveals are hidden, after hydration.
+- **Page code on demand.** `src/app/pages.tsx` loads each page's code when it is needed. The server build and the first client render wait for it, so the pre-rendered markup is adopted as it is. `prerender.mjs` adds a `modulepreload` link for the page's files from the Vite manifest, so the browser fetches them while it reads the HTML.
+- **Reloads and links.** A reveal runs once when any part of its element is on screen or the reader has already scrolled past it, so a link to a section or a reload in the middle of a page never leaves content hidden. The first page after a reload or a back step shows without entrance animation.
 - **Fonts and hosts.** IBM Plex Sans and IBM Plex Sans Arabic stay self-hosted in `public/fonts`. No CDN and no outside host.
 - **CSP.** A meta tag added by `vite.config.ts` at build: `default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'`.
 - **Checks.** `make check` builds, runs vitest and eslint, then `tools/check_site.py` on `dist/`, then the tests of the checks.
 - **Supply chain.** npm with exact versions (no `^`), `package-lock.json` committed, `npm ci` only, `npm audit` clean, Node 22 in CI, GitHub Actions pinned to full commit SHAs. Skill `supply-chain`.
-- **Deploy.** The `deploy` workflow builds `dist/` and publishes it to GitHub Pages from `main`. The owner sets the Pages source to "GitHub Actions".
+- **Deploy.** The `deploy` workflow builds `dist/` and publishes it to GitHub Pages from `main`. The Pages source is "GitHub Actions". With that source the custom domain is set in the Pages settings, not by a `CNAME` file, and HTTPS is enforced there once GitHub has issued the certificate. The owner controls these settings.
 
 ## Alternatives
 

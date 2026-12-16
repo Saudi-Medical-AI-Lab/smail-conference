@@ -14,30 +14,7 @@ The First SMAIL Conference is a one-day medical AI research conference in Riyadh
 
 The dates can still change. The pages say "Subject to change" until they are confirmed.
 
-## How the site is built
-
-A React 19 and TypeScript (strict) site, built with Vite and styled with Tailwind CSS v4. Motion is the Motion library plus a few CSS keyframes. Routing is react-router 7. A small script renders every page to real HTML at build time, so each page works and reads well before any JavaScript runs. The site is in English and Arabic, with a language button in the menu. The decision is in [ADR-004](docs/decisions/ADR-004-react-tailwind-prerendered.md).
-
-```
-index.html           the page template Vite fills in
-src/app/             App (routes), Layout, Header, Footer, language context
-src/pages/           one component per page, and NotFound
-src/components/      Button, Section, PersonCard, Rich, Icon, Timeline, TrackExplorer, DayPlan, Countdown
-src/motion/          Helix (hero art), Reveal, CountUp, RiseWords, motion tokens
-src/content/         en/ and ar/ text (one typed file per page), people.ts, links.ts, dates.json
-src/lib/             dates, language and page helpers, page meta
-src/styles/          index.css: Tailwind theme tokens, fonts, keyframes
-public/              CNAME, robots.txt, fonts (IBM Plex, self-hosted), images, people photos (480 px webp)
-tools/               prerender.mjs, check_site.py and its tests
-docs/                decisions and who approves what
-.claude/             skills and agent seats for AI coding tools
-```
-
-URLs: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/`, `/sponsors/`, `/news/`, and the same under `/ar/`.
-
-Text lives in `src/content/en/<page>.ts` and `src/content/ar/<page>.ts`. The Arabic object is typed as the English one, so a missing key is a build error. Dates are written once, in `src/content/dates.json`, and shown through `formatDate` or a `{date:conference}` token in a string. Arabic is formal Modern Standard Arabic, in the register of the SDAIA website.
-
-## Run it on your computer
+## Quick start
 
 You need Node 22 and Python 3.
 
@@ -46,29 +23,66 @@ git clone https://github.com/Saudi-Medical-AI-Lab/smail-conference.git
 cd smail-conference
 make setup    # npm ci, the exact versions in package-lock.json
 make dev      # the site at http://localhost:5173 with live reload
+make build    # the finished site in dist/
+make check    # build, tests, lint and the page checks
 ```
 
-`make build` writes the finished site to `dist/`.
+## How the site is built
+
+React 19 and TypeScript (strict), built with Vite, styled with Tailwind CSS v4, animated with Motion and routed with react-router 7. A small script renders every page to real HTML at build time, so each page reads well before any JavaScript runs. The code of each page loads on demand and is preloaded in that page's HTML. The site is in English and Arabic. The decision is in [ADR-004](docs/decisions/ADR-004-react-tailwind-prerendered.md).
+
+```
+src/app/         routes, page loading, layout, header, footer, language context
+src/pages/       one component per page
+src/components/  buttons, sections, cards, timeline, track explorer, countdown and the rest
+src/motion/      hero art, reveals, count-up, motion tokens
+src/content/     text in en/ and ar/ (one typed file per page), people, links, dates.json
+src/lib/         dates, language and page helpers
+src/styles/      Tailwind theme tokens, fonts, keyframes
+public/          fonts (IBM Plex, self-hosted), images, people photos, robots.txt
+tools/           prerender.mjs, check_site.py and its tests
+docs/            decisions and who approves what
+.claude/         skills and agent seats for AI coding tools
+```
+
+Pages: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/`, `/sponsors/`, `/news/`, and the same under `/ar/`.
+
+## Content
+
+- Text lives in `src/content/en/<page>.ts` and `src/content/ar/<page>.ts`. The Arabic object is typed as the English one, so a missing key is a build error.
+- Arabic is formal Modern Standard Arabic, in the register of the SDAIA website.
+- Dates are written once, in `src/content/dates.json`, and shown through `formatDate` or a `{date:conference}` token in a string.
+- People are in `src/content/people.ts`, with a photo path and the page the photo came from. A person without a photo shows an initials tile, and the build lists them.
+- Page text is for visitors only. No internal process wording.
 
 ## Checks
 
-```sh
-make check
-```
+`make check` builds the site, runs the unit tests (vitest) and the linter (eslint), then `tools/check_site.py` on the built pages in `dist/`, then the tests of the checks.
 
-It builds the site, then runs the unit tests (vitest), the linter (eslint) and `tools/check_site.py` on the built pages in `dist/`, then the tests of the checks. The page checks cover: every page exists in English and Arabic with one h1 and the right `lang` and `dir`; local links and anchors; every page in `sitemap.xml`; the same header and footer on every page; dates match `src/content/dates.json` and no retired date is left; no inline style element, script or handler and nothing loaded from another host; image `alt` text; `rel="noopener"`; no internal wording in the visitor text; no em dash; no words we may not publish; no AI tool named as an author. Then open the changed pages in both languages, on a phone and a wide screen.
+The page checks cover:
+
+- every page in English and Arabic, with one h1 and the right `lang` and `dir`
+- local links and anchors, and every page in `sitemap.xml`
+- the same header and footer on every page
+- dates that match `src/content/dates.json`, and no retired date
+- no inline script, style element or handler, and nothing loaded from another host
+- image `alt` text and `rel="noopener"`
+- no internal wording, no em dash, no word we may not publish, no AI tool named as an author
+
+After a change, open the pages in both languages, on a phone and on a wide screen.
 
 ## Publishing
 
-`main` is built and published by GitHub Pages at conference.smail.org.sa (`public/CNAME` holds the domain) through the `deploy` workflow. The owner controls the repo settings, Pages (its source is "GitHub Actions") and DNS. Do not push untested changes to `main`.
+Changes reach `main` by pull request, after the `check` workflow passes. The `deploy` workflow then builds `dist/` and publishes it with GitHub Pages at conference.smail.org.sa. The owner controls the repo settings, the Pages settings (source "GitHub Actions", custom domain, HTTPS) and DNS.
 
-## Working on it with AI coding tools
+## Working with AI coding tools
 
 Read [AGENTS.md](AGENTS.md). The rules are strict and short. The skills are in `.claude/skills/`, and `.claude/skills/team-operations/skill-map.md` says which one to read for which task.
 
 ## Contact
 
 - Email: admin@smail.org.sa
+- X: [@SMAILResearch](https://x.com/SMAILResearch)
 - LinkedIn: [Saudi Medical AI Lab](https://www.linkedin.com/company/saudi-medical-ai-lab)
 
 ## License

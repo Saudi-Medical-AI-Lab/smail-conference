@@ -15,7 +15,7 @@ Thank you for helping with the SMAIL conference site. Fixes are welcome.
 2. Install and run the site (Node 22): `make setup`, then `make dev`, then open http://localhost:5173.
 3. Open the pages you changed in English and Arabic, on a wide screen and on a phone.
 4. Run `make check`.
-5. Open a draft pull request and say what you changed and why.
+5. Open a draft pull request and say what you changed and why. The owner merges it by squash after the `check` workflow passes.
 
 ## Rules
 

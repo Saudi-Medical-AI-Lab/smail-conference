@@ -9,7 +9,7 @@ A React 19 and TypeScript (strict) site built with Vite and Tailwind v4, rendere
 
 ```
 index.html          the template Vite fills in (head, font preload, #root)
-src/app/            App.tsx (routes), Layout, Header, Footer, lang-context
+src/app/            App.tsx (routes), pages.tsx (page code loaded on demand), Layout, Header, Footer, lang-context
 src/pages/          one component per page (Home, Program, Papers, Registration,
                     Attend, Organizers, Sponsors, News) and NotFound
 src/components/     Button, Section, content blocks, PersonCard, Rich, Icon, Timeline,
@@ -37,7 +37,7 @@ Root files for people: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_C
 
 | You are adding | Put it in |
 |---|---|
-| A new page | Add its id to `PAGES` in `src/lib/lang.ts`. Add `src/content/en/<page>.ts` and `src/content/ar/<page>.ts` (each with `meta.title` and `meta.description`) and register both in `src/content/index.ts`. Add `src/pages/<Page>.tsx`, a route entry in `src/app/App.tsx` (`PAGE_ELEMENTS`), and a nav or footer link if it needs one. The prerender and the sitemap pick it up. Add the page name to `PAGE_NAMES` in `tools/check_site.py`. A new page type is ask-first |
+| A new page | Add its id to `PAGES` in `src/lib/lang.ts`. Add `src/content/en/<page>.ts` and `src/content/ar/<page>.ts` (each with `meta.title` and `meta.description`) and register both in `src/content/index.ts`. Add `src/pages/<Page>.tsx`, a loader in `src/app/pages.tsx` (`LOADERS`, with the page id in `RouteId`), and a nav or footer link if it needs one. The prerender and the sitemap pick it up. Add the page name to `PAGE_NAMES` in `tools/check_site.py`. A new page type is ask-first |
 | New text | `src/content/en/<page>.ts` (or `common.ts` for the menu, footer and shared words) and the same key in `src/content/ar/`. Arabic is typed as the English object, so a missing key fails `tsc`. Never type visible words in a component |
 | A date | `src/content/dates.json` only. In text, write `{date:conference}` (keys `conference`, `submission`, `notification`, `finalPapers`) and let `Rich` show it. In code, use `formatDate` from `src/lib/dates.ts` |
 | A person | `src/content/people.ts`: name, roles, affiliation in both languages. A photo only with the person's agreement: put a 480 px webp in `public/images/people/` and set `photo` and `photoSource`. Without a photo, an initials tile shows and the build lists the person |

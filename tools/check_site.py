@@ -7,6 +7,7 @@ Checks:
   shell     the header and footer are identical on every page of a language
   dates     every <time> date is one of the dates in src/content/dates.json, and no retired date is left
   csp       no inline style element, script or handler, nothing loaded from another host
+  seo       canonical and language links, link-preview tags, icons, JSON-LD, and the root files (robots, sitemap, llms.txt, security.txt)
   words     nothing the organizer asked us not to publish, nothing internal in the visitor text,
             no em dash, no AI tool name or co-author line (in the source too)
 """
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from check_seo import check_files, check_head, check_not_found
 from site_parser import PageParser
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,7 +149,12 @@ def main() -> int:
         check_page(url, files[url], parser, ids, sitemap, errors)
         check_dates(files[url], parser, dates, errors)
         check_visitor_text(url, html[url], errors)
+        check_head(url, files[url].relative_to(ROOT), parser, SITE, DIST, errors)
     check_shell(html, errors)
+    check_files(SITE, DIST, errors)
+    not_found = PageParser()
+    not_found.feed((DIST / "404.html").read_text(encoding="utf-8"))
+    check_not_found(DIST / "404.html", not_found, errors)
     check_text(errors)
     for error in errors:
         print(error)

@@ -55,6 +55,14 @@ Pages: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/
 - People are in `src/content/people.ts`, with a photo path and the page the photo came from. A person without a photo shows an initials tile, and the build lists them.
 - Page text is for visitors only. No internal process wording.
 
+## Icons, link previews and search
+
+- **Icons** come from the logo: `public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, a padded `icon-maskable-512.png`, and `site.webmanifest`.
+- **Link previews.** Every page has Open Graph and X card tags. The image is `public/images/og-en.png` or `og-ar.png` (1200 by 630, the logo, the title and the SDAIA line). It shows no date, so it stays true when dates change. If the title changes, draw the two images again at the same size.
+- **Search engines.** `tools/prerender.mjs` writes a canonical link, `hreflang` links (en, ar, x-default), a sitemap with language alternates, and the 404 page with `noindex`.
+- **AI assistants.** Each page carries JSON-LD from `src/lib/seo.ts`: the organization, website and event on the home page, a breadcrumb on inner pages, and the questions and answers of the Attend page as FAQ. `llms.txt` lists the pages with their descriptions. All of it is built from the same text and dates as the pages.
+- **Other root files.** `robots.txt`, and `.well-known/security.txt`, written at build with an expiry one year ahead.
+
 ## Checks
 
 `make check` builds the site, runs the unit tests (vitest) and the linter (eslint), then `tools/check_site.py` on the built pages in `dist/`, then the tests of the checks.
@@ -67,6 +75,7 @@ The page checks cover:
 - dates that match `src/content/dates.json`, and no retired date
 - no inline script, style element or handler, and nothing loaded from another host
 - image `alt` text and `rel="noopener"`
+- canonical and language links, link-preview tags, a 1200 by 630 preview image, icons, valid JSON-LD, and the root files above
 - no internal wording, no em dash, no word we may not publish, no AI tool named as an author
 
 After a change, open the pages in both languages, on a phone and on a wide screen.

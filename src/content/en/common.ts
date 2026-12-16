@@ -1,5 +1,7 @@
 export const common = {
   siteName: "The First SMAIL Conference",
+  orgName: "Specialized Medical AI Lab",
+  location: { city: "Riyadh", country: "Saudi Arabia" },
   onThisPage: "On this page",
   skip: "Skip to content",
   menu: "Menu",

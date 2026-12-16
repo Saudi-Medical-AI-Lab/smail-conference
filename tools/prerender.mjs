@@ -6,9 +6,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const SITE = "https://conference.smail.org.sa";
 
-const { render, urls, peopleWithoutPhoto } = await import(pathToFileURL(join(root, "dist-server/entry-server.js")).href);
+const { render, urls, peopleWithoutPhoto, SITE, OG_LOCALE, imageUrl, llmsText, pageUrl, structuredData } = await import(pathToFileURL(join(root, "dist-server/entry-server.js")).href);
 const template = await readFile(join(dist, "index.html"), "utf8");
 const manifest = JSON.parse(await readFile(join(dist, ".vite/manifest.json"), "utf8"));
 
@@ -26,25 +25,68 @@ function preloads(routeId) {
 }
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const INDENT = "\n    ";
+
+/** The English and Arabic address of the page that `url` belongs to. */
+function languagePair(url) {
+  const english = url.replace(/^\/ar(?=\/)/, "") || "/";
+  return { english, arabic: english === "/" ? "/ar/" : `/ar${english}` };
+}
 
 function alternates(url) {
-  const english = url.replace(/^\/ar(?=\/)/, "") || "/";
-  const arabic = english === "/" ? "/ar/" : `/ar${english}`;
+  const { english, arabic } = languagePair(url);
   const self = url.startsWith("/ar") ? arabic : english;
   return [
     `<link rel="canonical" href="${SITE}${self}">`,
     `<link rel="alternate" hreflang="en" href="${SITE}${english}">`,
     `<link rel="alternate" hreflang="ar" href="${SITE}${arabic}">`,
-  ].join("\n    ");
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${english}">`,
+  ];
 }
 
-async function page(url, withAlternates = true) {
-  const { html, lang, dir, meta, page: routeId } = await render(url);
+/** Open Graph and X card tags: what a chat app or social network shows when the link is pasted. */
+function share(lang, routeId, meta, siteName) {
+  const tags = {
+    "og:type": "website",
+    "og:site_name": siteName,
+    "og:title": meta.title,
+    "og:description": meta.description,
+    "og:url": pageUrl(lang, routeId),
+    "og:locale": OG_LOCALE[lang],
+    "og:locale:alternate": OG_LOCALE[lang === "en" ? "ar" : "en"],
+    "og:image": imageUrl(lang),
+    "og:image:type": "image/png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": siteName,
+  };
+  const card = { "twitter:card": "summary_large_image", "twitter:site": "@SMAILResearch", "twitter:title": meta.title, "twitter:description": meta.description, "twitter:image": imageUrl(lang) };
+  return [
+    ...Object.entries(tags).map(([name, value]) => `<meta property="${name}" content="${escape(value)}">`),
+    ...Object.entries(card).map(([name, value]) => `<meta name="${name}" content="${escape(value)}">`),
+  ];
+}
+
+/** JSON-LD for search engines and AI assistants. "<" is escaped so the data can never close the script tag. */
+function jsonLd(lang, routeId) {
+  const graph = { "@context": "https://schema.org", "@graph": structuredData(lang, routeId) };
+  return `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
+}
+
+function headTags(url, rendered) {
+  const { lang, page: routeId, meta, siteName } = rendered;
+  if (!routeId) return ['<meta name="robots" content="noindex">'];
+  return [...alternates(url), ...share(lang, routeId, meta, siteName), jsonLd(lang, routeId)];
+}
+
+async function page(url) {
+  const rendered = await render(url);
+  const { html, lang, dir, meta, page: routeId } = rendered;
   return template
     .replace('<html lang="en" dir="ltr">', `<html lang="${lang}" dir="${dir}">`)
     .replace(/<title>.*?<\/title>/, `<title>${escape(meta.title)}</title>`)
     .replace('<meta name="description" content="" />', `<meta name="description" content="${escape(meta.description)}" />`)
-    .replace("<!--head-->", [...(withAlternates ? [alternates(url)] : []), ...preloads(routeId ?? "notFound")].join("\n    "))
+    .replace("<!--head-->", [...headTags(url, rendered), ...preloads(routeId ?? "notFound")].join(INDENT))
     .replace("<!--app-->", html);
 }
 
@@ -53,13 +95,33 @@ for (const url of urls) {
   await mkdir(folder, { recursive: true });
   await writeFile(join(folder, "index.html"), await page(url));
 }
-await writeFile(join(dist, "404.html"), await page("/page-not-found/", false));
+await writeFile(join(dist, "404.html"), await page("/page-not-found/"));
 await rm(join(dist, ".vite"), { recursive: true });
 
-const entries = urls.map((url) => `  <url>\n    <loc>${SITE}${url}</loc>\n  </url>\n`).join("");
-await writeFile(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}</urlset>\n`);
+const sitemapEntry = (url) => {
+  const { english, arabic } = languagePair(url);
+  const links = [["en", english], ["ar", arabic], ["x-default", english]]
+    .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${path}"/>\n`)
+    .join("");
+  return `  <url>\n    <loc>${SITE}${url}</loc>\n${links}  </url>\n`;
+};
+await writeFile(
+  join(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(sitemapEntry).join("")}</urlset>\n`,
+);
 
-console.log(`prerendered ${urls.length} pages and 404.html`);
+await writeFile(join(dist, "llms.txt"), llmsText());
+
+// security.txt (RFC 9116) must carry an expiry date. Writing it at build time keeps it from going stale.
+const expires = new Date();
+expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+await mkdir(join(dist, ".well-known"), { recursive: true });
+await writeFile(
+  join(dist, ".well-known/security.txt"),
+  `Contact: mailto:admin@smail.org.sa\nExpires: ${expires.toISOString()}\nPreferred-Languages: en, ar\nPolicy: https://github.com/Saudi-Medical-AI-Lab/smail-conference/security/policy\nCanonical: ${SITE}/.well-known/security.txt\n`,
+);
+
+console.log(`prerendered ${urls.length} pages, 404.html, sitemap.xml, llms.txt and security.txt`);
 if (peopleWithoutPhoto.length > 0) {
   console.log(`photos still missing for ${peopleWithoutPhoto.length} people: ${peopleWithoutPhoto.map((p) => p.name).join(", ")}`);
 }

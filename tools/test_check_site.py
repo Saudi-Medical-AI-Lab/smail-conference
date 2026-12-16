@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
+import check_seo
 import check_site
 from site_parser import PageParser
 
@@ -60,6 +62,37 @@ class RuleTest(unittest.TestCase):
         for text in ("once the organizing committee confirms the schedule", "pending a committee decision", "we will route your question", "TBA"):
             self.assertTrue(check_site.INTERNAL.search(text), text)
         self.assertFalse(check_site.INTERNAL.search("Dates are subject to change."))
+
+
+PAGE = (
+    '<html lang="en"><head><title>Papers</title><meta name="description" content="About papers.">'
+    '<meta property="og:title" content="Papers"><link rel="canonical" href="https://example.org/papers/">'
+    '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage"}]}</script></head></html>'
+)
+
+
+class SeoTest(unittest.TestCase):
+    def test_head_details_are_collected(self) -> None:
+        parser = parse(PAGE)
+        self.assertEqual(parser.title, "Papers")
+        self.assertEqual(parser.meta["og:title"], "Papers")
+        self.assertEqual(parser.links[0]["rel"], "canonical")
+        self.assertEqual(len(parser.json_ld), 1)
+
+    def test_json_ld_is_data_not_an_inline_script(self) -> None:
+        self.assertEqual(parse(PAGE).problems, [])
+
+    def test_a_head_without_share_tags_or_icons_is_reported(self) -> None:
+        errors: list[str] = []
+        check_seo.check_head("/papers/", Path("papers/index.html"), parse(PAGE), "https://example.org", Path("."), errors)
+        self.assertTrue(any("hreflang" in e for e in errors))
+        self.assertTrue(any("og:image" in e for e in errors))
+        self.assertTrue(any("manifest" in e for e in errors))
+
+    def test_not_found_page_must_not_be_indexed(self) -> None:
+        errors: list[str] = []
+        check_seo.check_not_found(Path("404.html"), parse("<html></html>"), errors)
+        self.assertEqual(len(errors), 1)
 
 
 if __name__ == "__main__":

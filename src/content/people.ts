@@ -109,7 +109,7 @@ export const people: Person[] = [
       ar: "أستاذ زائر، كلية الطب، جامعة الفيصل",
     },
     photo: "/images/people/mariam-aleissa.webp",
-    photoSource: "https://www.jhah.com/en/bios/dr-mariam-al-eissa",
+    photoSource: "Supplied by the organizers",
   },
   {
     id: "yaqub",

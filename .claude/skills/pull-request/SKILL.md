@@ -24,7 +24,7 @@ One task only. If it grows into a second task, split it. Do not tidy code the ta
 
 ## 3. Check before you commit
 
-Run `make check`. It looks for broken local links, em dashes, CDN tags without SRI, missing alt text and AI tool names. If a check fails, fix it first. If you could not run one, say so in the pull request.
+Run `make check`. It looks for broken links and anchors, missing translations, a header or footer that differs between pages, dates that differ from `content/dates.json`, inline style or script and files from other hosts, words we may not publish, em dashes, missing alt text and AI tool names. If a check fails, fix it first. If you could not run one, say so in the pull request.
 
 Then open the pages you changed with `make dev`, in English and in Arabic, on a wide screen and on a phone width. The checks do not see a broken layout or a wrong translation.
 
@@ -66,7 +66,7 @@ Add these when they apply:
 
 - A text change: say it is in both languages (skill `writing-style`).
 - A screen change: before and after screenshots, English and Arabic.
-- A new script, style or host from outside: why, and the SRI hash (skill `supply-chain`).
+- A new script, style, font or host: why, the CSP change, and the sha256 of any new self-hosted file (skill `supply-chain`).
 - A change to dates, fees, speakers or the program: who gave the word.
 
 Write it the way the `writing-style` skill says: short sentences, plain words, no em dashes, nothing you did not do.

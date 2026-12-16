@@ -14,7 +14,7 @@ make dev        # serves the site at http://localhost:8000
 make check      # run the site checks before you push
 ```
 
-`make dev` runs `python3 -m http.server 8000`. Use a server, not `file://`, because `assets/js/main.js` fetches `footer.html` and the browser blocks that from a file.
+`make dev` runs `python3 -m http.server 8000`. Use a server, not `file://`, because the pages load JavaScript modules and `content/dates.json`, and the browser blocks both from a file. Pages use root-absolute paths (`/assets/...`), which also need a server.
 
 Stop it with Ctrl-C. Start only one server. A second one fights for the port.
 
@@ -30,9 +30,9 @@ Stop it with Ctrl-C. Start only one server. A second one fights for the port.
 | Symptom | Fix |
 |---|---|
 | "Address already in use" | Another server owns port 8000. Find it with `lsof -nP -iTCP:8000 -sTCP:LISTEN`. Stop that process if it is yours, or run on another port: `python3 -m http.server 8001` |
-| The footer is missing | You opened the file directly. Use `make dev` and the `http://localhost` address |
+| Styles, dates or Arabic text do not load | You opened the file directly. Use `make dev` and the `http://localhost` address |
 | The page shows old CSS or JS | Hard reload (Shift + Reload). The browser cached the file |
-| Arabic text or direction looks wrong | Check `data-i18n` keys exist in both languages in `assets/js/i18n.js` |
+| Arabic text or direction looks wrong | Check `data-i18n` keys exist in both languages in `assets/js/strings/common.js` or the page's file in `assets/js/strings/` |
 | `make check` reports a broken link | Fix the path. Links are relative to the page |
 
 ## Env files (only when a backend exists)

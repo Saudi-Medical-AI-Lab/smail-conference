@@ -29,7 +29,7 @@ make dev
 
 It starts `python3 -m http.server 8000`. Open http://localhost:8000. Switch the language with the language button and see the page flip to right to left.
 
-**Check:** the home page loads in English and in Arabic, the footer shows, and the browser console has no red error.
+**Check:** the home page loads in English and in Arabic, the footer shows, the dates are filled in, and the browser console has no red error.
 
 ## Step 3. Run the checks
 
@@ -42,8 +42,8 @@ make check
 ## Step 4. Make a first change
 
 1. Pick a typo or one word on a page.
-2. Find it in the page: `grep -rn "the text" *.html assets/js/i18n.js`.
-3. Fix it in both languages. The text lives in the page and in `assets/js/i18n.js`.
+2. Find it: `rg -n "the text" --glob '*.html' --glob 'assets/js/strings/*.js'`.
+3. Fix it in both languages. The text lives in the page (the English) and in `assets/js/strings/`: `common.js` for the menu and footer, otherwise the page's own file, with `en` and `ar`. `make check` fails if the English in the page and in the file differ.
 4. Reload the page in English and in Arabic.
 5. Run `make check` again.
 

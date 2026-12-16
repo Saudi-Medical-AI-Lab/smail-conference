@@ -24,12 +24,12 @@ Locally you can check LCP and layout shift in the browser's performance panel an
 1. **Images.** Resize to the size shown (and a bit more for sharp screens). Use WebP or AVIF for photos, SVG for logos and icons. Keep each image as small as the quality allows.
 2. **Set `width` and `height`** on every `<img>`, so the browser reserves the space before it loads.
 3. **`loading="lazy"`** on images below the fold. Not on the main image at the top of the page.
-4. **Fonts.** Use `font-display: swap`. Load only the weights and the languages you use. Cairo is for Arabic only.
-5. **One stylesheet** for the site (`assets/css/styles.css`). Do not add a stylesheet per page, and no big inline style blocks.
-6. **Scripts.** Use `defer`. No script in the `<head>` that blocks the page. Keep `assets/js/` small.
-7. **No layout shift.** Reserve space for anything that loads late (the footer, images, the countdown). Animate `transform` and `opacity` only.
-8. **CDN scripts and styles only when needed.** Each one is a new request, a new dependency and a new risk. A new one is ask-first and needs an SRI hash (see `supply-chain`).
-9. **Do not block on the footer.** `main.js` fetches `footer.html`. Keep it small, and keep the page usable if it is slow.
+4. **Fonts.** IBM Plex Sans and IBM Plex Sans Arabic are self-hosted in `assets/fonts/` (woff2, weights 400 and 500) with `font-display: swap` and a `unicode-range` per file, so a page downloads only the script it uses. Preload only the Latin 400 file. Do not add a weight, a style or another family.
+5. **Four small stylesheets** shared by every page: `tokens.css`, `base.css`, `components.css`, `layout.css`. Do not add a stylesheet per page. Inline style blocks are blocked by the CSP.
+6. **Scripts.** One module (`main.js`, `type="module"`, deferred by the browser). Each page loads only its own strings file. Keep `assets/js/` small.
+7. **No layout shift.** Reserve space for anything that loads late (images, the countdown). Animate `transform` and `opacity` only.
+8. **No outside hosts.** The site loads nothing from another origin, and the CSP enforces it. A new outside file is ask-first (see `supply-chain`).
+9. **The text is in the HTML.** The footer and every string are written in the page, and `i18n.js` only swaps them for Arabic. A slow script never leaves a blank page. Keep it that way.
 10. **Check Arabic too.** Right-to-left pages must not shift after the font loads.
 
 ## Later, with a backend

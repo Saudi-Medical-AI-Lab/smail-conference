@@ -1,0 +1,243 @@
+/* Page structure: a narrow label column beside the content, like a margin note */
+.section {
+  padding-block: var(--s-8);
+  border-top: 1px solid var(--rule);
+}
+
+.section > h2 {
+  margin-bottom: var(--s-5);
+  font-size: var(--text-lg);
+}
+
+.stack > * + * {
+  margin-top: var(--s-4);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 56rem) {
+  .section > .wrap {
+    display: grid;
+    grid-template-columns: var(--note-col) minmax(0, 1fr);
+    column-gap: var(--s-7);
+  }
+
+  .section > .wrap > h2 {
+    margin-bottom: 0;
+    font-size: var(--text-lg);
+  }
+}
+
+.hero {
+  padding-block: var(--s-8) var(--s-9);
+}
+
+.hero h1 {
+  max-width: 16ch;
+}
+
+.hero .lead {
+  margin-top: var(--s-5);
+}
+
+.hero .status {
+  margin-top: var(--s-3);
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: var(--text-lg);
+  color: var(--ink-2);
+}
+
+.page-head {
+  padding-block: var(--s-8) var(--s-7);
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem);
+}
+
+.page-head .lead {
+  margin-top: var(--s-4);
+}
+
+.facts {
+  display: grid;
+  gap: var(--s-4) var(--s-6);
+  margin-block: var(--s-7);
+  padding-block: var(--s-5);
+  border-block: 1px solid var(--ink);
+}
+
+.facts dt {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.facts dd {
+  font-size: var(--text-h2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.facts .sub {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.status {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+/* Deadlines: a line with a mark for each date */
+.timeline {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+}
+
+.timeline li {
+  position: relative;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  inset-inline-start: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.timeline li:last-child::before {
+  background: var(--red);
+}
+
+.timeline time,
+.timeline .when {
+  display: block;
+  font-size: var(--text-h3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline .what {
+  color: var(--ink-2);
+}
+
+@media (min-width: 40rem) {
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .timeline {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Numbered list, rows with a rule, definition rows */
+.numbered {
+  counter-reset: item;
+  display: grid;
+}
+
+.numbered li {
+  counter-increment: item;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.numbered li::before {
+  content: counter(item, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+@media (min-width: 48rem) {
+  .numbered.cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+}
+
+.rows > div {
+  display: grid;
+  gap: var(--s-1) var(--s-5);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--rule);
+}
+
+.rows dt {
+  font-weight: 500;
+}
+
+.rows dd {
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .rows > div {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+.prose {
+  max-width: 42rem;
+}
+
+.prose > * + * {
+  margin-top: var(--s-4);
+}
+
+.prose h3 {
+  margin-top: var(--s-6);
+}
+
+.prose ul {
+  padding-inline-start: var(--s-5);
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: var(--s-2);
+}
+
+.prose li::marker {
+  color: var(--ink-3);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-wrap th {
+  font-weight: 500;
+  white-space: nowrap;
+}

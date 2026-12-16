@@ -32,7 +32,7 @@ Run the `humanizer` skill over any English text longer than a few sentences befo
 - Empty or "coming soon" sections say why and when to check back, without a made-up date.
 - Headings use sentence case in English. Arabic has no case, so keep headings short.
 - Numbers and dates: the same date in both languages. Write the month in words so nobody reads day and month the wrong way.
-- Every text change touches the page and `assets/js/i18n.js` in the same commit.
+- Every text change touches the page and its file in `assets/js/strings/` in the same commit. The English in the page equals the English string, and the Arabic is in the same file.
 
 ## Commit and pull request text
 

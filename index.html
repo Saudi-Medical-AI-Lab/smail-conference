@@ -1,358 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" dir="ltr">
 <head>
-  <title>SMAIL Conference 2027 | Home</title>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The First SMAIL Conference: a two-day medical AI research conference proposed for Feb 1–2, 2027, under the supervision of the Saudi Data and AI Authority (SDAIA).">
-  <meta name="keywords" content="SMAIL conference, medical AI conference Saudi Arabia, SDAIA, medical AI research, call for papers medical AI">
-  <meta property="og:title" content="SMAIL Conference 2027">
-  <meta property="og:description" content="A two-day medical AI research conference proposed for Feb 1–2, 2027, under SDAIA supervision.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SMAIL Conference">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="robots" content="index, follow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/normalize.css" />
-  <link rel="stylesheet" href="./assets/css/styles.css" />
-  <link rel="icon" href="./assets/images/smail-icon.png" type="image/png">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The First SMAIL Conference</title>
+  <meta name="description" content="The First SMAIL Conference: a one-day, peer-reviewed medical AI research conference in Riyadh, proposed for 28 September 2027, under the supervision of SDAIA.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <link rel="icon" href="/assets/images/smail-icon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <script type="module" src="/assets/js/main.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Event",
-    "name": "SMAIL First Conference",
-    "startDate": "2027-02-01",
-    "endDate": "2027-02-02",
+    "name": "The First SMAIL Conference",
+    "startDate": "2027-09-28",
+    "endDate": "2027-09-28",
     "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-    "organizer": { "@type": "Organization", "name": "SMAIL (Saudi Medical AI Lab)", "url": "https://smail.org.sa/" },
-    "description": "Proposed dates, pending final organizing-committee approval. A two-day medical AI research conference under the supervision of the Saudi Data and AI Authority (SDAIA)."
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": { "@type": "Place", "name": "Riyadh", "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" } },
+    "organizer": { "@type": "Organization", "name": "Specialized Medical AI Lab (SMAIL)", "url": "https://smail.org.sa/" },
+    "description": "Proposed date, pending confirmation by the organizing committee. A one-day medical AI research conference under the supervision of the Saudi Data and AI Authority (SDAIA)."
   }
   </script>
 </head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
 
-<body>
-  <nav class="navbar navbar-expand-lg custom-navbar">
-    <div class="container">
-      <a class="navbar-brand pt-1" href="index.html">
-        <img src="./assets/images/smail-logo.svg" width="120" alt="SMAIL Logo" />
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <button class="close-navbar" aria-label="Close menu">&times;</button>
-        <ul class="navbar-nav mx-auto">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html" data-i18n="nav_home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="call-for-papers.html" data-i18n="nav_cfp">Calls</a></li>
-          <li class="nav-item"><a class="nav-link" href="program.html" data-i18n="nav_program">Program</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="attendDropdown" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" data-i18n="nav_attend">Attend</a>
-            <ul class="dropdown-menu" aria-labelledby="attendDropdown">
-              <li><a class="dropdown-item" href="registration.html" data-i18n="nav_registration">Registration</a></li>
-              <li><a class="dropdown-item" href="participants-info.html" data-i18n="nav_participants">Participants Info</a></li>
-              <li><a class="dropdown-item" href="venue-travel.html" data-i18n="nav_venue">Venue &amp; Travel</a></li>
-              <li><a class="dropdown-item" href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="organizers.html" data-i18n="nav_organizers">Organizers</a></li>
-          <li class="nav-item"><a class="nav-link" href="sponsors.html" data-i18n="nav_sponsors">Sponsors</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" data-i18n="nav_more">More</a>
-            <ul class="dropdown-menu" aria-labelledby="moreDropdown">
-              <li><a class="dropdown-item" href="ethics.html" data-i18n="nav_ethics">Ethics</a></li>
-              <li><a class="dropdown-item" href="news.html" data-i18n="nav_news">News</a></li>
-              <li><a class="dropdown-item" href="faq.html" data-i18n="nav_faq">FAQ</a></li>
-            </ul>
-          </li>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/"><img src="/assets/images/smail-logo.svg" width="106" height="36" alt="SMAIL"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav_menu">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-i18n-aria-label="nav_main_label">
+        <ul>
+          <li><a href="/program/" data-i18n="nav_program">Program</a></li>
+          <li><a href="/papers/" data-i18n="nav_papers">Papers</a></li>
+          <li><a href="/registration/" data-i18n="nav_registration">Registration</a></li>
+          <li><a href="/attend/" data-i18n="nav_attend">Attend</a></li>
+          <li><a href="/organizers/" data-i18n="nav_organizers">Organizers</a></li>
+          <li><a href="/sponsors/" data-i18n="nav_sponsors">Sponsors</a></li>
         </ul>
-        <span id="navLangAnchor"></span>
-      </div>
+        <button class="lang-toggle" id="lang-toggle" type="button" lang="ar" aria-label="Switch to Arabic" data-i18n="lang_toggle" data-i18n-aria-label="lang_toggle_label">العربية</button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <div class="page-wrapper">
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n="hero_title">The First SMAIL Conference</h1>
+        <p class="lead" data-i18n="hero_lead">A peer-reviewed conference on medical AI research, held in Riyadh under the supervision of the Saudi Data and AI Authority (SDAIA).</p>
 
-    <!-- Hero -->
-    <section class="conf-hero">
-      <div class="conf-hero-content">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-9">
-              <span class="hero-eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">SMAIL First Conference, Proposed Feb 1–2, 2027</span></span>
-              <h1 class="hero-title">
-                <span data-i18n="hero_title_pre">MEDICAL AI RESEARCH</span><br>
-                <span class="accent-red" data-i18n="hero_title_accent">IN SAUDI ARABIA</span>
-              </h1>
-              <p class="hero-subtitle" data-i18n="hero_subtitle">A two-day, peer-reviewed medical AI research conference, under the supervision of SDAIA.</p>
-
-              <div class="hero-meta-row">
-                <span class="hero-meta-chip"><i class="bi bi-people-fill"></i><span data-i18n="hero_chip_capacity">Up to 200 participants</span></span>
-                <span class="hero-meta-chip"><i class="bi bi-shield-check"></i><span data-i18n="hero_chip_sdaia">Under SDAIA supervision</span></span>
-              </div>
-
-              <div class="mb-3">
-                <div class="countdown-strip" data-countdown data-target="2027-02-01T09:00:00+03:00">
-                  <div class="countdown-unit"><div class="num" data-unit="days">00</div><div class="label" data-i18n="countdown_days">Days</div></div>
-                  <div class="countdown-unit"><div class="num" data-unit="hours">00</div><div class="label" data-i18n="countdown_hours">Hours</div></div>
-                  <div class="countdown-unit"><div class="num" data-unit="minutes">00</div><div class="label" data-i18n="countdown_minutes">Min</div></div>
-                  <div class="countdown-unit"><div class="num" data-unit="seconds">00</div><div class="label" data-i18n="countdown_seconds">Sec</div></div>
-                </div>
-                <p class="hero-countdown-caption mt-2 mb-0" data-i18n="hero_countdown_label">Countdown to the proposed opening</p>
-              </div>
-
-              <div class="hero-buttons mt-4">
-                <button type="button" class="btn btn-coming-soon" disabled aria-disabled="true" title="OpenReview submission opens once the Call for Papers is finalized">
-                  <i class="bi bi-clock-history"></i> <span data-i18n="btn_submit_paper">Submit a Paper</span> (<span data-i18n="coming_soon">Coming Soon</span>)
-                </button>
-                <a href="call-for-papers.html" class="btn btn-secondary-custom" data-i18n="btn_read_cfp">Read the Call for Papers</a>
-              </div>
-            </div>
+        <dl class="facts">
+          <div>
+            <dt data-i18n="fact_date">Date</dt>
+            <dd><time data-date="conference" datetime="2027-09-28">28 September 2027</time><span class="sub" data-i18n="fact_date_note">Proposed, pending confirmation</span></dd>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- At a glance -->
-    <section class="section-white section-tight">
-      <div class="container">
-        <div class="glance-grid">
-          <div class="glance-item"><div class="glance-num">2</div><div class="glance-label" data-i18n="glance_days_label">Conference days</div></div>
-          <div class="glance-item"><div class="glance-num">7</div><div class="glance-label" data-i18n="glance_tracks_label">Research tracks</div></div>
-          <div class="glance-item"><div class="glance-num">200</div><div class="glance-label" data-i18n="glance_capacity_label">Target participants</div></div>
-          <div class="glance-item"><div class="glance-num">4</div><div class="glance-label" data-i18n="glance_types_label">Paper formats</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Important Dates -->
-    <section class="section-light-pink" id="dates">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="dates_eyebrow">Schedule</span>
-          <h2 class="section-heading" data-i18n="dates_heading">Important Dates</h2>
-          <p class="section-description" data-i18n="dates_description">The committee's planning timeline. Exact deadlines are TBA.</p>
-        </div>
-
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-i18n="dates_col_milestone">Milestone</th>
-                <th data-i18n="dates_col_window">Window</th>
-                <th data-i18n="dates_col_status">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span data-i18n="dates_m3">Call for Papers opens</span><small data-i18n="dates_m3_sub">Promotion, registration and sponsorship outreach begin</small></td>
-                <td data-i18n="dates_window_3">Oct – Dec 2026</td>
-                <td><span class="status-pill tentative" data-i18n="dates_status_planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><span data-i18n="dates_m4">Paper submission deadline</span><small data-i18n="dates_m4_sub">Exact date to be announced once confirmed</small></td>
-                <td data-i18n="dates_window_4">TBA</td>
-                <td><span class="status-pill tba" data-i18n="dates_status_tba">TBA</span></td>
-              </tr>
-              <tr>
-                <td><span data-i18n="dates_m5">Review, decisions &amp; rebuttals</span><small data-i18n="dates_m5_sub">Double-blind review by ≥3 reviewers per full paper</small></td>
-                <td data-i18n="dates_window_5">Dec 2026 – Jan 2027</td>
-                <td><span class="status-pill tentative" data-i18n="dates_status_planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><span data-i18n="dates_m6">Camera-ready &amp; final program</span><small data-i18n="dates_m6_sub">Final materials prepared</small></td>
-                <td data-i18n="dates_window_6">Dec 2026 – Jan 2027</td>
-                <td><span class="status-pill tentative" data-i18n="dates_status_planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td><span data-i18n="dates_m7">Conference</span><small data-i18n="dates_m7_sub">Proposed, pending final committee approval</small></td>
-                <td data-i18n="dates_window_7">Feb 1–2, 2027</td>
-                <td><span class="status-pill tentative" data-i18n="dates_status_proposed">Proposed</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section-white" id="about">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-7">
-            <span class="section-eyebrow" data-i18n="about_eyebrow">About the Conference</span>
-            <h2 class="section-heading" data-i18n="about_heading">Medical AI research, given a rigorous stage</h2>
-            <p class="section-description mb-3" data-i18n="about_p1">The conference invites research papers from students and researchers in medical AI, reviewed in multiple stages before the strongest work is presented over two days. It aims to become a leading Saudi venue for researchers from the Kingdom and the wider MENA region.</p>
-            <p class="section-description" data-i18n="about_p2">For the Kingdom, it's a chance to strengthen the medical-AI research ecosystem from the ground up.</p>
+          <div>
+            <dt data-i18n="fact_place">Place</dt>
+            <dd><span data-i18n="fact_place_value">Riyadh, Saudi Arabia</span><span class="sub" data-i18n="fact_place_note">In person</span></dd>
           </div>
-          <div class="col-lg-5 mt-4 mt-lg-0">
-            <div class="sdaia-panel">
-              <a href="https://www.sdaia.gov.sa/" target="_blank" rel="noopener noreferrer" class="sdaia-panel-link">
-                <img src="./assets/images/sdaia-icon.svg" alt="" class="sdaia-inline-logo">
-                <span class="sdaia-wordmark">SDAIA</span>
-              </a>
-              <img src="./assets/images/ai-year.svg" alt="AI Year" class="ai-year-logo">
-              <p class="sdaia-panel-caption" data-i18n="sdaia_panel_caption">Under the supervision of the Saudi Data and AI Authority (SDAIA)</p>
-            </div>
+          <div>
+            <dt data-i18n="fact_format">Format</dt>
+            <dd><span data-i18n="fact_format_value">One day</span><span class="sub" data-i18n="fact_format_note">Up to 200 participants</span></dd>
           </div>
+        </dl>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="/papers/" data-i18n="cta_papers">Read the call for papers</a>
+          <a class="link-arrow" href="/program/" data-i18n="cta_program">See the program</a>
+        </div>
+        <p class="status" data-countdown></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="deadlines-title">
+      <div class="wrap">
+        <h2 id="deadlines-title" data-i18n="deadlines_title">Dates</h2>
+        <div class="stack-lg">
+          <ol class="timeline">
+            <li><time class="when" data-date="submission" datetime="2027-04-30">30 April 2027</time><span class="what" data-i18n="deadline_submission">Paper submission deadline</span></li>
+            <li><time class="when" data-date="notification" datetime="2027-06-25">25 June 2027</time><span class="what" data-i18n="deadline_notification">Acceptance notification</span></li>
+            <li><time class="when" data-date="finalPapers" datetime="2027-07-15">15 July 2027</time><span class="what" data-i18n="deadline_final">Final papers due</span></li>
+            <li><time class="when" data-date="conference" datetime="2027-09-28">28 September 2027</time><span class="what" data-i18n="deadline_conference">Conference day</span></li>
+          </ol>
+          <p class="status" data-i18n="deadlines_note">All dates are proposed until the organizing committee confirms them.</p>
         </div>
       </div>
     </section>
 
-    <!-- Expected impact -->
-    <section class="section-light-pink" id="impact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="impact_eyebrow">Expected Impact</span>
-          <h2 class="section-heading" data-i18n="impact_heading">Why this conference matters</h2>
-          <p class="section-description" data-i18n="impact_description">Four ways the conference aims to move the needle for Saudi medical AI research.</p>
-        </div>
-        <div class="values-grid">
-          <div class="track-card"><div class="track-icon"><i class="bi bi-journal-check"></i></div><h3 class="track-title" data-i18n="impact1_title">A Real Publication Platform</h3><p class="track-scope" data-i18n="impact1_body">Genuine peer review and publication experience for early-career researchers and students.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-diagram-3"></i></div><h3 class="track-title" data-i18n="impact2_title">Bridges Academia &amp; Healthcare</h3><p class="track-scope" data-i18n="impact2_body">Connects universities with the Ministry of Health, hospitals, and Saudi health-tech companies.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-flag"></i></div><h3 class="track-title" data-i18n="impact3_title">Aligned with Vision 2030</h3><p class="track-scope" data-i18n="impact3_body">Supports the Kingdom's digital health transformation and the localization of AI capabilities.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-globe-asia-australia"></i></div><h3 class="track-title" data-i18n="impact4_title">Regional Research Leadership</h3><p class="track-scope" data-i18n="impact4_body">Aims to make the Kingdom a regional hub for specialized scientific events, and opens collaboration with Gulf and Arab academic institutions.</p></div>
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" data-i18n="about_title">About</h2>
+        <div class="prose">
+          <p data-i18n="about_p1">The conference invites research papers from students and researchers in medical AI. Papers are reviewed in several stages before the strongest work is presented in one day. It aims to become a leading Saudi venue for researchers from the Kingdom and the wider MENA region.</p>
+          <p data-i18n="about_p2">It is organized by the Specialized Medical AI Lab (SMAIL), a Saudi non-profit, under the supervision of SDAIA.</p>
         </div>
       </div>
     </section>
 
-    <!-- Tracks -->
-    <section class="section-light-pink" id="tracks">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="tracks_eyebrow">Scientific Scope</span>
-          <h2 class="section-heading" data-i18n="tracks_heading">Seven research tracks</h2>
-          <p class="section-description" data-i18n="tracks_description">Full submission details on the Call for Papers page.</p>
-        </div>
-        <div class="tracks-grid">
-          <div class="track-card"><div class="track-icon"><i class="bi bi-heart-pulse"></i></div><h3 class="track-title" data-i18n="track1_title">Clinical ML &amp; Risk Prediction</h3><p class="track-scope" data-i18n="track1_scope">Automated diagnosis, disease-course prognosis, clinical decision support, risk-sharing models.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-clipboard2-pulse"></i></div><h3 class="track-title" data-i18n="track2_title">AI in Medical Imaging</h3><p class="track-scope" data-i18n="track2_scope">Radiology, neuroimaging, cardiac and retinal imaging, multimodal imaging.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-stars"></i></div><h3 class="track-title" data-i18n="track3_title">Generative &amp; Foundation Models, Medical NLP</h3><p class="track-scope" data-i18n="track3_scope">Large medical language models, multimodal vision models, healthcare AI agents, Arabic and English clinical text.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-smartwatch"></i></div><h3 class="track-title" data-i18n="track4_title">Multimodal Digital Health</h3><p class="track-scope" data-i18n="track4_scope">Electronic health records, wearables, remote monitoring, digital mental health.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-shield-check"></i></div><h3 class="track-title" data-i18n="track5_title">Trustworthy &amp; Responsible Medical AI</h3><p class="track-scope" data-i18n="track5_scope">Fairness, bias, interpretability, privacy, governance.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-hospital"></i></div><h3 class="track-title" data-i18n="track6_title">Translational &amp; Real-World Applications</h3><p class="track-scope" data-i18n="track6_scope">External validation, real-world deployment, health economics.</p></div>
-          <div class="track-card"><div class="track-icon"><i class="bi bi-capsule"></i></div><h3 class="track-title" data-i18n="track7_title">Genomics, Drug Discovery &amp; Computational Biology</h3><p class="track-scope" data-i18n="track7_scope">Genome analysis, molecular property prediction, drug discovery and repurposing, multi-omics models.</p></div>
-        </div>
-        <div class="text-center mt-4">
-          <a href="call-for-papers.html" class="btn-view-all" data-i18n="btn_view_cfp">View full Call for Papers</a>
+    <section class="section" aria-labelledby="tracks-title">
+      <div class="wrap">
+        <h2 id="tracks-title" data-i18n="tracks_title">Seven tracks</h2>
+        <div class="stack">
+          <ol class="numbered cols">
+            <li data-i18n="track1">Clinical ML and risk prediction</li>
+            <li data-i18n="track2">AI in medical imaging</li>
+            <li data-i18n="track3">Foundation models and agentic AI</li>
+            <li data-i18n="track4">Multimodal digital health</li>
+            <li data-i18n="track5">Trustworthy and responsible medical AI</li>
+            <li data-i18n="track6">Translational and real-world applications</li>
+            <li data-i18n="track7">Genomics, drug discovery and computational biology</li>
+          </ol>
+          <p class="actions"><a class="link-arrow" href="/papers/" data-i18n="tracks_link">Scope of each track</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Program snapshot -->
-    <section class="section-white" id="program">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="program_eyebrow">Two Days</span>
-          <h2 class="section-heading" data-i18n="program_heading">How the program is shaped</h2>
-          <p class="section-description" data-i18n="program_description">A working structure, pending the venue and speakers. Full detail on the Program page.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="role-card h-100">
-              <div class="role-index"><span data-i18n="program_day1_label">Day 1</span>: <span data-i18n="program_day1_theme">Methodologies &amp; New Horizons</span></div>
-              <p class="mb-0" data-i18n="program_day1_desc">Opening, keynote, Track sessions 1–3, an invited clinical perspective, and a poster &amp; demo session.</p>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="role-card h-100">
-              <div class="role-index"><span data-i18n="program_day2_label">Day 2</span>: <span data-i18n="program_day2_theme">Clinical Translation &amp; Impact</span></div>
-              <p class="mb-0" data-i18n="program_day2_desc">Keynote, Track sessions 4–7, real-world deployment case studies, a governance &amp; trust panel, and the closing awards.</p>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-4">
-          <a href="program.html" class="btn-view-all" data-i18n="btn_view_program">View the full program</a>
+    <section class="section" aria-labelledby="program-title">
+      <div class="wrap">
+        <h2 id="program-title" data-i18n="program_title">Program</h2>
+        <div class="stack-lg">
+          <p class="prose" data-i18n="program_intro">One day with keynote talks, two oral sessions and two poster sessions. Every accepted paper is presented as a poster, and about 10% are also presented orally.</p>
+          <ul class="numbered cols">
+            <li data-i18n="program_item1">Keynote talks</li>
+            <li data-i18n="program_item2">Invited clinical perspective</li>
+            <li data-i18n="program_item3">Real-world deployment case studies</li>
+            <li data-i18n="program_item4">Panel on industry</li>
+            <li data-i18n="program_item5">Panel on governance of medical AI</li>
+            <li data-i18n="program_item6">Three awards</li>
+          </ul>
+          <p class="actions"><a class="link-arrow" href="/program/" data-i18n="program_link">Full program</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Speakers -->
-    <section class="section-light-pink" id="speakers">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="speakers_eyebrow">Invited Speakers</span>
-          <h2 class="section-heading" data-i18n="speakers_heading">Speakers to be announced</h2>
-          <p class="section-description" data-i18n="speakers_description">Names will be published as they are confirmed.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="speaker-card-tba"><div class="speaker-avatar"><i class="bi bi-person"></i></div><span class="tba-badge"><i class="bi bi-hourglass-split"></i> <span data-i18n="tba">TBA</span></span><p class="mt-2 mb-0" data-i18n="speaker_tba_label">Speaker: To Be Announced</p></div>
-          </div>
-          <div class="col-md-4">
-            <div class="speaker-card-tba"><div class="speaker-avatar"><i class="bi bi-person"></i></div><span class="tba-badge"><i class="bi bi-hourglass-split"></i> <span data-i18n="tba">TBA</span></span><p class="mt-2 mb-0" data-i18n="speaker_tba_label">Speaker: To Be Announced</p></div>
-          </div>
-          <div class="col-md-4">
-            <div class="speaker-card-tba"><div class="speaker-avatar"><i class="bi bi-person"></i></div><span class="tba-badge"><i class="bi bi-hourglass-split"></i> <span data-i18n="tba">TBA</span></span><p class="mt-2 mb-0" data-i18n="speaker_tba_label">Speaker: To Be Announced</p></div>
-          </div>
+    <section class="section" aria-labelledby="awards-title">
+      <div class="wrap">
+        <h2 id="awards-title" data-i18n="awards_title">Awards</h2>
+        <dl class="rows">
+          <div><dt data-i18n="award1">Best paper</dt></div>
+          <div><dt data-i18n="award2">Best poster</dt></div>
+          <div><dt data-i18n="award3">Best paper using Saudi or MENA data</dt></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sponsors-title">
+      <div class="wrap">
+        <h2 id="sponsors-title" data-i18n="sponsors_title">Sponsors</h2>
+        <div class="stack">
+          <p class="prose" data-i18n="sponsors_text">Sponsorship tiers are proposed. We would like to hear from organizations that want to support medical AI research in the Kingdom.</p>
+          <p class="actions"><a class="link-arrow" href="/sponsors/" data-i18n="sponsors_link">Sponsorship tiers</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Sponsors preview -->
-    <section class="section-dark" id="sponsorship">
-      <div class="container">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-7">
-            <span class="section-eyebrow" data-i18n="sponsors_home_eyebrow">Partner With Us</span>
-            <h2 class="section-heading" data-i18n="sponsors_home_heading">Sponsorship</h2>
-            <p class="section-description" data-i18n="sponsors_home_description">Three tiers are proposed. See the Sponsors page for detail.</p>
-          </div>
-          <div class="col-lg-5 text-lg-end">
-            <a href="sponsors.html" class="btn btn-primary-custom" data-i18n="btn_view_sponsors">View sponsorship tiers</a>
-          </div>
+    <section class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" data-i18n="contact_title">Contact</h2>
+        <div class="stack">
+          <p class="prose" data-i18n="contact_text">Write to the organizing team before submissions open and we will route your question.</p>
+          <p class="actions"><a class="btn btn-secondary" href="mailto:admin@smail.org.sa">admin@smail.org.sa</a></p>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- News teaser -->
-    <section class="section-white" id="news">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="news_home_eyebrow">News</span>
-          <h2 class="section-heading" data-i18n="news_home_heading">Latest updates</h2>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/images/smail-logo.svg" width="106" height="36" alt="SMAIL">
+          <p data-i18n="footer_tagline">The First SMAIL Conference is organized by the Specialized Medical AI Lab (SMAIL), under the supervision of the Saudi Data and AI Authority (SDAIA).</p>
         </div>
-        <div class="news-grid">
-          <a href="news.html" class="news-card">
-            <div class="news-date" data-i18n="news1_date">August 2026</div>
-            <h3 data-i18n="news1_title">Conference website published</h3>
-            <p data-i18n="news1_body">This site goes live with the proposed dates, scientific tracks, and organizing structure.</p>
-          </a>
-          <a href="news.html" class="news-card">
-            <div class="news-date" data-i18n="news2_date">TBA</div>
-            <h3 data-i18n="news2_title">Call for Papers opens</h3>
-            <p data-i18n="news2_body">Submission portal, exact deadlines, and formatting templates will be announced once the committee finalizes them.</p>
-          </a>
+        <div>
+          <h2 data-i18n="footer_conference">Conference</h2>
+          <ul>
+            <li><a href="/program/" data-i18n="nav_program">Program</a></li>
+            <li><a href="/papers/" data-i18n="nav_papers">Papers</a></li>
+            <li><a href="/organizers/" data-i18n="nav_organizers">Organizers</a></li>
+            <li><a href="/sponsors/" data-i18n="nav_sponsors">Sponsors</a></li>
+            <li><a href="/news/" data-i18n="nav_news">News</a></li>
+          </ul>
         </div>
-        <div class="text-center mt-4">
-          <a href="news.html" class="btn-view-all" data-i18n="btn_view_news">View all news</a>
+        <div>
+          <h2 data-i18n="footer_attend">Attend</h2>
+          <ul>
+            <li><a href="/registration/" data-i18n="nav_registration">Registration</a></li>
+            <li><a href="/attend/" data-i18n="footer_venue">Venue and travel</a></li>
+            <li><a href="/registration/#scholarships" data-i18n="footer_scholarships">Scholarships</a></li>
+            <li><a href="/attend/#faq" data-i18n="footer_faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-i18n="footer_contact">Contact</h2>
+          <ul>
+            <li><a href="mailto:admin@smail.org.sa">admin@smail.org.sa</a></li>
+            <li><a href="https://www.linkedin.com/company/saudi-medical-ai-lab" target="_blank" rel="noopener noreferrer" data-i18n="footer_linkedin">LinkedIn</a></li>
+            <li><a href="https://smail.org.sa/" target="_blank" rel="noopener noreferrer" data-i18n="footer_main_site">SMAIL website</a></li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="section-light-pink text-center">
-      <div class="container">
-        <h2 class="section-heading" data-i18n="final_cta_heading">Have a question before the Call for Papers opens?</h2>
-        <p class="section-description centered mb-4" data-i18n="final_cta_body">Reach the organizing team directly, and we'll route it to the right volunteer track.</p>
-        <a href="mailto:SaudiMedicalAILab@gmail.com" class="btn btn-primary-custom" data-i18n="btn_contact_us">Contact the organizers</a>
-      </div>
-    </section>
-
-  </div>
-
-  <div id="footer-placeholder"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>  <script src="./assets/js/i18n.js"></script>
-  <script src="./assets/js/navbarScript.js"></script>
-  <script src="./assets/js/countdown.js"></script>
-  <script src="./assets/js/main.js"></script>
+      <p class="footer-legal" data-i18n="footer_copyright">© 2026 Specialized Medical AI Lab. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
-
 </html>

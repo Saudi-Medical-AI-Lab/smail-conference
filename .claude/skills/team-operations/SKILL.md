@@ -82,7 +82,7 @@ From, to, objective, artifacts (branch, PR, files, output), decisions, open ques
 
 `checker` runs once, before a PR is opened or a gated step is handed off. It does not run on every step. The proof is what already exists here:
 
-- `make check` passes (broken local links, em dashes, missing SRI hashes, missing alt text, AI-tool mentions).
+- `make check` passes (links and anchors, missing translations, a header or footer that differs, dates, inline style or script, files from other hosts, banned words, em dashes, missing alt text, AI-tool mentions).
 - A browser check in English and in Arabic (`make dev`, then `http://localhost:8000`): language button works, text flips to RTL, no raw `data-i18n` key shows, nothing overlaps on a narrow screen.
 
 Each seat that builds carries its own checklist (pass or fail per line) in its agent file.

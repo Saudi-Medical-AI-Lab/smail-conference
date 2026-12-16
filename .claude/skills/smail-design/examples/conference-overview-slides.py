@@ -1,6 +1,6 @@
 """SMAIL conference overview: 8 slides (16:9), in English.
 
-Every fact comes from the repo pages index.html, program.html and call-for-papers.html.
+Every fact comes from the repo pages index.html, program/index.html and papers/index.html.
 Dates are proposed, speakers and times are TBA. No prices, no fees, no names of people.
 
   python3 <skill folder>/build.py <skill folder>/examples/conference-overview-slides.py

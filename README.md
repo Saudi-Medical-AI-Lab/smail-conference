@@ -10,7 +10,7 @@
 
 ## About the conference
 
-The First SMAIL Conference is a two-day medical AI research conference, proposed for 1 and 2 February 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). SMAIL is the Saudi Medical AI Lab ([smail.org.sa](https://smail.org.sa)).
+The First SMAIL Conference is a one-day medical AI research conference in Riyadh, proposed for 28 September 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). It is organized by the Specialized Medical AI Lab (SMAIL, [smail.org.sa](https://smail.org.sa)).
 
 The dates are proposed until the organizing committee confirms them. The pages say so.
 
@@ -19,17 +19,20 @@ The dates are proposed until the organizing committee confirms them. The pages s
 A plain static site. No build step, no framework, nothing to install. The site is in English and Arabic, with a language button in the menu. The decision and its limits are in [ADR-001](docs/decisions/ADR-001-plain-static-site.md).
 
 ```
-*.html              the 12 pages
-assets/css/         styles (design tokens at the top of styles.css)
-assets/js/          i18n.js (English and Arabic text), main.js, navbarScript.js, countdown.js
+index.html          home
+program/ papers/ registration/ attend/ organizers/ sponsors/ news/
+                    one folder per page, each with an index.html (URL: /program/)
+content/dates.json     every date of the conference, the only place dates are written
+assets/css/         tokens.css, base.css, components.css, layout.css
+assets/js/          main.js, i18n.js, dates.js, nav.js, strings/ (English and Arabic text)
+assets/fonts/       IBM Plex Sans and IBM Plex Sans Arabic (self-hosted, SIL OFL)
 assets/images/      logos and icons
-footer.html         shared footer, loaded by main.js
-tools/check_site.py the site checks
+tools/              check_site.py and its tests
 docs/               decisions and who approves what
 .claude/            skills and agent seats for AI coding tools
 ```
 
-Text for each page lives in `assets/js/i18n.js` under both `en` and `ar`. Every change to text is made in both.
+Text lives in `assets/js/strings/`: `common.js` for the menu and footer, one file per page, each with `en` and `ar`. Every change to text is made in both. Dates are written once in `content/dates.json` and shown by `assets/js/dates.js`.
 
 ## Run it on your computer
 
@@ -39,7 +42,7 @@ cd smail-conference
 make dev
 ```
 
-Open http://localhost:8000. Use the local server rather than opening a file, because `main.js` loads `footer.html`.
+Open http://localhost:8000. Use the local server rather than opening a file, because the pages load JavaScript modules and `content/dates.json`.
 
 ## Checks
 
@@ -47,7 +50,7 @@ Open http://localhost:8000. Use the local server rather than opening a file, bec
 make check
 ```
 
-It checks local links and anchors, that every page is in `sitemap.xml`, that every `data-i18n` key exists in English and Arabic, SRI on CDN tags, image `alt` text, `rel="noopener"`, em dashes, and that no AI tool is named as an author. Then open the changed pages in both languages, on a phone and a wide screen.
+It checks local links and anchors, that every page is in `sitemap.xml`, that every `data-i18n` key exists in English and Arabic and the HTML text equals the English string, that the header and footer are the same on every page, that dates match `content/dates.json` and no retired date is left, that nothing is loaded from another host and no inline style or script is used, image `alt` text, `rel="noopener"`, em dashes, words we may not publish yet, and that no AI tool is named as an author. Then open the changed pages in both languages, on a phone and a wide screen.
 
 ## Publishing
 
@@ -59,7 +62,7 @@ Read [AGENTS.md](AGENTS.md). The rules are strict and short. The skills are in `
 
 ## Contact
 
-- Email: Saudimedicalailab@gmail.com
+- Email: admin@smail.org.sa
 - LinkedIn: [Saudi Medical AI Lab](https://www.linkedin.com/company/saudi-medical-ai-lab)
 
 ## License

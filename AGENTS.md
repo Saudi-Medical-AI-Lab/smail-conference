@@ -28,7 +28,7 @@ If a rule blocks you, stop and say what you need. Do not work around it with ano
 
 ## Work efficiently
 
-- Search before you read: `rg`, then read only the range you need. `assets/js/i18n.js` is long: search for the key.
+- Search before you read: `rg`, then read only the range you need. Text is in `assets/js/strings/` (one file per page plus `common.js`): search for the key.
 - Do not re-read a file you just edited. Batch independent searches and reads in one step.
 - Make small edits. Delegate broad multi-file searches to a subagent that returns a short summary.
 - Stop exploring when you can act. Answer short: what changed, what you checked, what is left.
@@ -76,7 +76,7 @@ The default agent is `chief`. It routes and never edits. Work goes to `engineeri
 
 ## Naming and size
 
-- Files: `kebab-case`, no spaces. Pages are `lower-case.html`. Only root files that GitHub and tools look for are upper case.
+- Files: `kebab-case`, no spaces. Pages are folders with an `index.html` (`program/index.html`). Only root files that GitHub and tools look for are upper case.
 - Name by meaning. No `utils`, `helpers`, `data`, `info` or `temp`.
 - About 300 lines per file and about 40 per function. Split by responsibility.
 

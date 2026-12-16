@@ -47,7 +47,7 @@ Strict. An agent cannot waive, bypass or negotiate them. If a rule blocks your p
 | Layer | What it does |
 |---|---|
 | `.gitignore` | Keeps `.env` files, exports, spreadsheets and local data out of git |
-| `make check` | Fails on broken local links, an em dash, a CDN tag without SRI, a missing alt text and an AI tool name in files |
+| `make check` | Fails on broken links, a missing translation, a header or footer that differs between pages, a date that differs from `content/dates.json`, inline style or script, a file from another host, a word we may not publish, an em dash, a missing alt text and an AI tool name in files |
 | CI (`.github/workflows/ci.yml`) | Runs `make check` on every pull request |
 | `.claude/settings.json` | The ask and deny lists: secrets, pushes and hosted commands are refused or asked first |
 | Branch protection on `main` | Set by the owner in GitHub. Agents do not touch it |

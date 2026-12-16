@@ -19,8 +19,8 @@ Thank you for helping with the SMAIL conference site. Fixes are welcome.
 
 ## Rules
 
-- Every text change is made in both English and Arabic (`assets/js/i18n.js`).
-- Dates, fees, deadlines, speakers and sponsors come from the organizing committee through the owner. Dates stay "proposed" until the committee confirms them.
+- Every text change is made in both English and Arabic (`assets/js/strings/`).
+- Dates are written only in `content/dates.json`. Dates, fees, deadlines, speakers and sponsors come from the organizing committee through the owner. Dates stay "proposed" until the committee confirms them.
 - Never add a person's name, photo or details without their permission.
 - Never add secrets, tokens or private emails. Test data is invented.
 - Add a script, a font or a CDN link only after the owner agrees (see `.claude/skills/supply-chain/SKILL.md`).

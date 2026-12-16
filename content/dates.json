@@ -1,0 +1,7 @@
+{
+  "status": "proposed",
+  "conference": { "date": "2027-09-28", "time": "09:00", "offset": "+03:00" },
+  "submission": { "date": "2027-04-30" },
+  "notification": { "date": "2027-06-25" },
+  "finalPapers": { "date": "2027-07-15" }
+}

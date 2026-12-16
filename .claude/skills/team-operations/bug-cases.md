@@ -24,16 +24,16 @@ Pick the cheapest row that fits. Prefer the row that catches the whole class of 
 ## Case 1: the Arabic string is missing and the key shows
 
 - **Seen:** in Arabic, the button shows `registration.cta` instead of text.
-- **Cause:** the key was added to the English table in `assets/js/i18n.js` and not to the Arabic one.
-- **Check that fails first:** extend `tools/check_site.py` to read every `data-i18n` key in the pages and fail when a key is missing from either language table. Run it before the fix: it fails and names the key.
+- **Cause:** the key was added to `en` in `assets/js/strings/registration.js` and not to `ar`.
+- **Check that fails first:** `make check` already fails when a key is missing from either language or the two key sets differ. Remove the Arabic key on purpose and run it: it fails and names the key. A check that is missing would be added to `tools/check_site.py`.
 - **Fix:** add the Arabic text. Run the check: it passes. Then open the page in Arabic to read it.
 
 ## Case 2: the countdown is off by a timezone
 
 - **Seen:** the countdown shows one day too many, or ends hours early, for someone in another timezone.
 - **Cause:** the target date is parsed in the local timezone of the browser.
-- **Check that fails first:** a test of the date function in `assets/js/countdown.js` with a fixed "now" and a fixed target, run with `TZ` set to two zones. Before the fix the two results differ.
-- **Fix:** write the target as a full UTC time and compute from that. Both runs give the same result. The dates stay "proposed" until the committee confirms them, so do not change the date itself.
+- **Check that fails first:** a test of the day count in `assets/js/dates.js` with a fixed "now" and the target from `content/dates.json`, run with `TZ` set to two zones. Before the fix the two results differ.
+- **Fix:** build the target from the date, the time and the offset in `content/dates.json` (`2027-09-28T09:00:00+03:00`) and compute from that. Both runs give the same result. The dates stay "proposed" until the committee confirms them, so do not change the date itself.
 
 ## Case 3: the link works locally and gives a 404 on the host
 
@@ -42,11 +42,11 @@ Pick the cheapest row that fits. Prefer the row that catches the whole class of 
 - **Check that fails first:** extend the link check in `tools/check_site.py` to compare the exact case of each local path with the real file name, and to fail on a space in a name. It fails on this link before the fix.
 - **Fix:** rename the file or the link so they match, with lowercase names and hyphens. The check passes.
 
-## Case 4: a CDN tag has no SRI hash
+## Case 4: a page loads a file from another host
 
-- **Seen:** a new page loads Bootstrap from jsDelivr with no `integrity` attribute.
-- **Check that fails first:** `make check` already flags missing SRI on CDN tags. Run it on the page and see it fail.
-- **Fix:** copy the tag, with its hash and `crossorigin`, from a page that already has it. Do not change the version. Run `make check` and see it pass.
+- **Seen:** a new page adds a stylesheet or a font from a CDN, and the browser console shows a Content Security Policy error.
+- **Check that fails first:** `make check` already flags a file from another host. Run it on the page and see it fail.
+- **Fix:** remove the tag and use the site's own files (`assets/css/`, `assets/fonts/`). A new outside file is ask-first (`supply-chain`). Run `make check` and see it pass.
 
 ## Who does what
 

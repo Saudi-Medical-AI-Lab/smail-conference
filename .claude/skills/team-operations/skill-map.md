@@ -14,7 +14,7 @@ Read the first column's skill, then the "also read" ones. Load only what matches
 | Where a file goes, how it is named | `structure` | `typescript-clean-code` |
 | Script style and types | `typescript-clean-code` | `structure`, `testing` |
 | Writing or fixing tests or `tools/check_site.py` | `testing` | `typescript-clean-code`, `pull-request` |
-| A dependency, a CDN tag, a workflow | `supply-chain` | `security`, `guardrails` |
+| A dependency, a script, a font, an outside host, a workflow | `supply-chain` | `security`, `guardrails` |
 | CSP, links, forms, headers, secrets | `security` | `guardrails`, `supply-chain` |
 | Slow pages, image size, load time | `performance` (later) | `frontend-and-design-tokens` |
 | A metric or analytics | `adding-metrics` (later) | `security`, `guardrails` (a new service is ask-first) |

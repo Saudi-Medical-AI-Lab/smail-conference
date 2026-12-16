@@ -96,9 +96,11 @@ export const people: Person[] = [
     name: "Dr. Imran Razzak",
     roles: ["areaChair"],
     affiliation: {
-      en: "Associate Professor of Computational Biology, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
-      ar: "أستاذ مشارك في البيولوجيا الحسابية، جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
+      en: "Associate Professor of Precision Medicine, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
+      ar: "أستاذ مشارك في الطب الدقيق، جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
     },
+    photo: "/images/people/imran-razzak.webp",
+    photoSource: "Supplied by the organizers",
   },
   {
     id: "aleissa",

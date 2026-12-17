@@ -8,7 +8,7 @@ Dates are in ISO format.
 - Every page has Open Graph and X card tags, a canonical link and `hreflang` links, JSON-LD (organization, website, event, breadcrumbs, FAQ), and the sitemap lists the language alternates. The 404 page is `noindex`.
 - New `llms.txt` and `security.txt`, both written at build.
 - The page checks now cover all of this.
-- The Papers page says that accepted full papers are published in the proceedings, planned to be ready by the conference day, and that short papers are not included.
+- The Papers page no longer lists a short paper type. It says accepted full papers are published in the proceedings, planned to be ready by the conference day.
 - The home page has a Registration section that says fees and the opening date will be announced and links to the registration page.
 
 ## 2026-12-17: new site (SC-5)

@@ -11,7 +11,7 @@ import { TrackExplorer } from "../components/TrackExplorer";
 import { EMAIL } from "../content/links";
 import { Reveal } from "../motion/Reveal";
 
-const FORMAT_ICONS: IconName[] = ["file", "file", "poster", "monitor"];
+const FORMAT_ICONS: IconName[] = ["file", "poster", "monitor"];
 
 export function Papers() {
   const { papers, tracks } = useCopy();
@@ -77,7 +77,7 @@ export function Papers() {
           <Prose>
             <p>{formats.intro}</p>
           </Prose>
-          <Reveal each as="ul" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Reveal each as="ul" className="grid gap-4 md:grid-cols-3">
             {formats.items.map((item, index) => (
               <li key={item.term} className="rounded-[2px] border border-rule p-7 transition-colors sm:p-6 duration-200 hover:border-ink">
                 <Icon name={FORMAT_ICONS[index] ?? "file"} className="mx-auto size-6 text-red sm:mx-0" />

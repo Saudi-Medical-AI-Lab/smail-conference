@@ -38,7 +38,7 @@ export const attend = {
       },
       {
         question: "What paper types are accepted?",
-        answer: 'Full papers, posters and demos. A short paper type may also be offered. Every accepted paper is presented as a poster. Details are in the <a href="page:papers">call for papers</a>.',
+        answer: 'Full papers, posters and demos. Every accepted paper is presented as a poster. Details are in the <a href="page:papers">call for papers</a>.',
       },
       {
         question: "Where and when is the conference?",

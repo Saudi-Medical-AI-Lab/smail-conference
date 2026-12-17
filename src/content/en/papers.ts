@@ -15,7 +15,7 @@ export const papers = {
     criteria: "Reviewers assess novelty, methodological rigor, clinical significance, and evaluation and reproducibility.",
     chairs: "Each track has an Area Chair who assigns papers to reviewers and oversees their evaluation.",
     publicationTitle: "Publication",
-    publicationText: "Accepted papers will be published in the conference proceedings.",
+    publicationText: "Accepted full papers will be published in the conference proceedings, which are planned to be ready by the conference day. Short papers are not included in the proceedings.",
   },
   dates: {
     title: "Dates",
@@ -30,7 +30,7 @@ export const papers = {
     intro: "Full papers are the main submission type. Every accepted paper is presented as a poster, and about 10% are also presented orally based on reviewer scores and Area Chair recommendations.",
     items: [
       { term: "Full paper", text: "The main submission type. Accepted papers need a final camera-ready copy." },
-      { term: "Short paper", text: "4 to 6 pages, for a more compact contribution. This type is optional and will be announced with the submission details." },
+      { term: "Short paper", text: "4 to 6 pages, for a more compact contribution. Short papers are not included in the proceedings. This type is optional and will be announced with the submission details." },
       { term: "Poster", text: "A juried type for applied or early-stage work, shown in the poster session." },
       { term: "Demo", text: "Live or recorded demonstrations of deployed or deployable medical AI systems." },
     ],

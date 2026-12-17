@@ -113,12 +113,12 @@ await writeFile(
 await writeFile(join(dist, "llms.txt"), llmsText());
 
 // security.txt (RFC 9116) must carry an expiry date. Writing it at build time keeps it from going stale.
+// It sits at the root, the place the RFC allows besides /.well-known/, because the Pages upload leaves out hidden folders.
 const expires = new Date();
 expires.setUTCFullYear(expires.getUTCFullYear() + 1);
-await mkdir(join(dist, ".well-known"), { recursive: true });
 await writeFile(
-  join(dist, ".well-known/security.txt"),
-  `Contact: mailto:admin@smail.org.sa\nExpires: ${expires.toISOString()}\nPreferred-Languages: en, ar\nPolicy: https://github.com/Saudi-Medical-AI-Lab/smail-conference/security/policy\nCanonical: ${SITE}/.well-known/security.txt\n`,
+  join(dist, "security.txt"),
+  `Contact: mailto:admin@smail.org.sa\nExpires: ${expires.toISOString()}\nPreferred-Languages: en, ar\nPolicy: https://github.com/Saudi-Medical-AI-Lab/smail-conference/security/policy\nCanonical: ${SITE}/security.txt\n`,
 );
 
 console.log(`prerendered ${urls.length} pages, 404.html, sitemap.xml, llms.txt and security.txt`);

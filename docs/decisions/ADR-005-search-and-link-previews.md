@@ -15,7 +15,7 @@ Everything is written into the pre-rendered HTML at build, from the same content
 - **Search.** A canonical link, `hreflang` links with `x-default`, a sitemap with language alternates, and `noindex` on the 404 page.
 - **Structured data.** JSON-LD built by `src/lib/seo.ts`: Organization, WebSite and Event on the home page, BreadcrumbList on inner pages, FAQPage on the Attend page (its questions are visible on the page). The Event uses the proposed date and Riyadh only, with no venue until it is confirmed.
 - **AI assistants.** `llms.txt` lists the pages and their descriptions in both languages.
-- **Security contact.** `.well-known/security.txt`, written at build so its expiry date never goes stale.
+- **Security contact.** `security.txt` at the root (the RFC 9116 location besides `/.well-known/`, which the Pages upload skips as a hidden folder), written at build so its expiry date never goes stale.
 - **CSP.** Unchanged. A JSON-LD block is data, not code, so `script-src 'self'` does not block it. `check_site.py` allows an inline script only of type `application/ld+json`, and requires that it parses.
 - **Checks.** `tools/check_seo.py` fails the build if a page lacks a tag, a link, an icon or valid JSON-LD, if the preview image is not 1200 by 630, or if a root file is missing.
 

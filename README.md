@@ -61,7 +61,7 @@ Pages: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/
 - **Link previews.** Every page has Open Graph and X card tags. The image is `public/images/og-en.png` or `og-ar.png` (1200 by 630, the logo, the title and the SDAIA line). It shows no date, so it stays true when dates change. If the title changes, draw the two images again at the same size.
 - **Search engines.** `tools/prerender.mjs` writes a canonical link, `hreflang` links (en, ar, x-default), a sitemap with language alternates, and the 404 page with `noindex`.
 - **AI assistants.** Each page carries JSON-LD from `src/lib/seo.ts`: the organization, website and event on the home page, a breadcrumb on inner pages, and the questions and answers of the Attend page as FAQ. `llms.txt` lists the pages with their descriptions. All of it is built from the same text and dates as the pages.
-- **Other root files.** `robots.txt`, and `.well-known/security.txt`, written at build with an expiry one year ahead.
+- **Other root files.** `robots.txt`, and `security.txt` at the root, written at build with an expiry one year ahead.
 
 ## Checks
 

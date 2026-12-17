@@ -50,6 +50,7 @@ Arabic is a first-class language. Each Arabic page is its own route (`/ar/...`),
 - Animate `transform` and `opacity` only.
 - Everything respects `prefers-reduced-motion`: Motion code checks `prefersReducedMotion()` or `useReducedMotion`, and CSS keyframes have a reduce rule.
 - The pre-rendered HTML is fully visible. Only reveals below the first screen are hidden, and only after hydration (`isOnFirstScreen` in `tokens.ts`). The first screen never waits for JavaScript.
+- A reveal runs once, as soon as any part of it is on screen or the reader has already scrolled past it (`onReach` in `tokens.ts`), so a link to a `#section` or a reload in the middle of a page never leaves content hidden. The first page after a reload or a back step plays no entrance animation (`skipsEntrance`).
 - Use the pieces in `src/motion/`: `Reveal`, `CountUp`, `RiseWords`, `Helix`. A new one needs a reason a visitor would feel.
 
 ## Accessibility
@@ -76,6 +77,7 @@ Arabic is a first-class language. Each Arabic page is its own route (`/ar/...`),
 
 - Mobile first. Check 360 px, 768 px and 1280 px. Use Tailwind's default `min-width` breakpoints (`sm`, `md`, `lg`, `xl`), unprefixed classes for the phone.
 - No fixed pixel widths on text containers. Use `max-w-*` and let it shrink. A table wider than the phone scrolls inside its own box (`overflow-x-auto`).
+- On a phone the site is centered: section titles, cards, facts and the footer, with full-width buttons and tap targets of 48 px. From `md` up it is start-aligned. Text inside a centered block that is a list or an answer stays `text-start`. Check 360 px and about 560 px in both languages, because Arabic wraps differently.
 - Test with a very long English name and a long Arabic title (`pr-quality`).
 
 ## Checklist for page changes

@@ -43,7 +43,7 @@ Adding a host is ask-first. If the owner approves one, change the policy in `vit
 | `frame-ancestors` is not set | Gap: browsers ignore `frame-ancestors` (and `report-uri`, `sandbox`) in a meta tag. It only works as an HTTP header, which GitHub Pages does not let us set. The site can still be framed. If clickjacking matters, the owner moves behind a host that can set headers |
 | Nothing is loaded from another host (script, stylesheet, image, font, CSS `url()`) | Yes, `check_site.py` fails otherwise |
 | No CDN, so no SRI is needed | Yes. If a CDN is ever approved, SRI and a check rule come first (`supply-chain`) |
-| No inline script, no inline event handler, no `<style>` block | Yes, `check_site.py` fails otherwise |
+| No inline script (a JSON-LD data block is allowed), no inline event handler, no `<style>` block | Yes, `check_site.py` fails otherwise |
 | Inline `style=""` attributes | Allowed by the policy. Used only for computed values (a CSS variable, a transform) |
 | `target="_blank"` links have `rel="noopener noreferrer"` | Yes. `check_site.py` requires `noopener` |
 | No form, no embed, no analytics | Yes. Any of these is ask-first |

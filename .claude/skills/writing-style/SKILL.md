@@ -30,6 +30,7 @@ Page text is for people who come to attend or submit. It says what the conferenc
 - No internal process words: "once the committee confirms", "pending", "TBA", "placeholder", "route your question", "to be decided by". `tools/check_site.py` fails on them in the built pages.
 - No private details: no personal emails, no names of people who have not agreed to appear, no internal contacts. The public address is `admin@smail.org.sa`.
 - Look at how other conferences write their pages: a short fact, a date, a link, a button. Do the same. If something is not ready, leave it out or say when to look again.
+- Separate words in a line with a comma, not a middle dot (`·`) or a bullet. In Arabic use the Arabic comma. A middle dot between roles or facts reads as machine-made.
 - A date that can still move reads "Subject to change". It does not explain why.
 
 ## Arabic: formal Modern Standard Arabic

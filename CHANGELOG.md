@@ -9,6 +9,7 @@ Dates are in ISO format.
 - New `llms.txt` and `security.txt`, both written at build.
 - The page checks now cover all of this.
 - The Papers page no longer lists a short paper type. It says accepted full papers are published in the proceedings, planned to be ready by the conference day.
+- The skills and docs match the site: page loading, reload behavior, the phone layout, icons and link previews, search metadata, and the new checks.
 - The home page has a Registration section that says fees and the opening date will be announced and links to the registration page.
 
 ## 2026-12-17: new site (SC-5)

@@ -17,11 +17,12 @@ src/components/     Button, Section, content blocks, PersonCard, Rich, Icon, Tim
 src/motion/         Helix (hero art), Reveal, CountUp, RiseWords, tokens.ts
 src/content/        en/<page>.ts and ar/<page>.ts (typed text), common.ts, tracks.ts,
                     people.ts, links.ts, dates.json, index.ts
-src/lib/            dates.ts, lang.ts (PAGES, pathFor), meta.ts
+src/lib/            dates.ts, lang.ts (PAGES, pathFor), meta.ts, seo.ts (JSON-LD, llms.txt)
 src/styles/         index.css: Tailwind @theme tokens, @font-face, keyframes
 src/entry-server.tsx, src/main.tsx   server render and browser entry
-public/             CNAME, robots.txt, fonts/ (with licences), images/, images/people/
-tools/              prerender.mjs, check_site.py, site_parser.py, test_check_site.py
+public/             CNAME, robots.txt, site.webmanifest, favicon and app icons, fonts/ (with licences),
+                    images/ (logos, og-en.png, og-ar.png), images/people/
+tools/              prerender.mjs, check_site.py, check_seo.py, site_parser.py, test_check_site.py
 docs/               decisions/ADR-NNN-*.md, team/roster.md
 .github/            workflows/ci.yml, deploy.yml, PULL_REQUEST_TEMPLATE.md, ISSUE_TEMPLATE/
 .claude/            skills/, agents/, settings.json
@@ -29,7 +30,7 @@ Makefile            make setup, dev, build, check
 dist/, dist-server/ build output (git-ignored)
 ```
 
-URLs: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/`, `/sponsors/`, `/news/`, and the same under `/ar/`. `tools/prerender.mjs` writes `dist/<page>/index.html`, `dist/ar/<page>/index.html`, `sitemap.xml` and `404.html`. Nothing in `dist/` is edited by hand.
+URLs: `/`, `/program/`, `/papers/`, `/registration/`, `/attend/`, `/organizers/`, `/sponsors/`, `/news/`, and the same under `/ar/`. `tools/prerender.mjs` writes `dist/<page>/index.html`, `dist/ar/<page>/index.html`, `sitemap.xml`, `llms.txt`, `security.txt` and `404.html`. Nothing in `dist/` is edited by hand.
 
 Root files for people: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`. Root config: `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `eslint.config.js`.
 
@@ -47,6 +48,8 @@ Root files for people: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_C
 | Motion | `src/motion/`, using the easing and durations in `src/motion/tokens.ts` |
 | A style | Tailwind classes in the component, using the theme tokens in `src/styles/index.css` (skill `frontend-and-design-tokens`). A new token needs the owner. Never a raw color or font |
 | An image | `public/images/kebab-case-name.ext`, with `alt` text in both languages (from the content files) |
+| An icon of the site, or the link preview image | Icons and `site.webmanifest` are in `public/`, made from the logo. The preview images are `public/images/og-en.png` and `og-ar.png`, 1200 by 630, with no date on them. Change them only when the conference title changes (ADR-005) |
+| What search engines and assistants read | `src/lib/seo.ts` (JSON-LD, `llms.txt`) and the head tags in `tools/prerender.mjs`. They are built from the content files and `dates.json`, so a text change needs no second edit. A new page needs its menu word in `common.nav` for the breadcrumb |
 | A font | `public/fonts/` with its licence text, and `@font-face` in `src/styles/index.css`. Ask first (`supply-chain`) |
 | A header or footer change | `src/app/Header.tsx` or `Footer.tsx`. One component, so every page changes. `check_site.py` compares the built pages |
 | A decision about the stack, hosting or a new tool | `docs/decisions/ADR-NNN-what-it-decides.md`: context, decision, alternatives |
@@ -56,7 +59,7 @@ Root files for people: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_C
 
 ## What is shared
 
-The shell (header, footer, language switch, page width, section layout) is one set of components in `src/app` and `src/components`. The head of each page (title, description, canonical and alternate links) comes from `pageMeta` in `src/lib/meta.ts` and `tools/prerender.mjs`. The CSP meta tag comes from `vite.config.ts`. So there is nothing to copy between pages. After a change to shared parts, run `make check` and open two or three pages in both languages.
+The shell (header, footer, language switch, page width, section layout) is one set of components in `src/app` and `src/components`. The head of each page (title, description, canonical and alternate links, link-preview tags, JSON-LD) comes from `pageMeta` in `src/lib/meta.ts`, `src/lib/seo.ts` and `tools/prerender.mjs`. The CSP meta tag comes from `vite.config.ts`. So there is nothing to copy between pages. After a change to shared parts, run `make check` and open two or three pages in both languages.
 
 ## Naming
 

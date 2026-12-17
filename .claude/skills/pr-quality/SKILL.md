@@ -67,7 +67,7 @@ A font that fails to load must not leave the page unusable: text shows in the fa
 
 ## 4. Docs and shipping
 
-- A new page: it follows the steps in `structure` (`PAGES`, both content files, the page component, the route, `PAGE_NAMES` in `check_site.py`), it is linked from the menu or footer, it is in `sitemap.xml` (`make check` fails if not), and its content has a `meta` title and description.
+- A new page: it follows the steps in `structure` (`PAGES`, both content files, the page component, its loader in `src/app/pages.tsx`, its word in `common.nav` for the breadcrumb, `PAGE_NAMES` in `check_site.py`), it is linked from the menu or footer, it is in `sitemap.xml` (`make check` fails if not), and its content has a `meta` title and description (the link-preview tags, JSON-LD and `llms.txt` are built from them, and `check_seo.py` fails on a title over 70 or a description over 320 characters).
 - A new outside host: it is ask-first, it is in the CSP in `vite.config.ts`, and the pull request says why. A new package has an exact version and a lockfile change. A new self-hosted file has its sha256 recorded.
 - A change that affects how people work updates `README.md`, `CONTRIBUTING.md` or the matching skill. A user-visible change gets a line in `CHANGELOG.md`.
 - One task per pull request. A restyle is never mixed with a content change, and a dependency bump has its own pull request. About 400 changed lines or 20 files is the most anyone can review well: split, or say why you cannot.

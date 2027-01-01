@@ -110,6 +110,8 @@ export const people: Person[] = [
       en: "Assistant Professor of Electrical Engineering, Khalifa University",
       ar: "أستاذ مساعد في الهندسة الكهربائية، جامعة خليفة",
     },
+    photo: "/images/people/aamna-al-shehhi.webp",
+    photoSource: "https://www.ku.ac.ae/college-people/aamna-alshehhi",
   },
   {
     id: "aleissa",

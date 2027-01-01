@@ -3,7 +3,7 @@ import type { Person } from "../content/people";
 
 function initials(name: string): string {
   return name
-    .replace(/^Dr\.\s*/, "")
+    .replace(/^(Dr|Prof)\.\s*/, "")
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

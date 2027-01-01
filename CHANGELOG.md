@@ -4,6 +4,9 @@ Dates are in ISO format.
 
 ## Unreleased
 
+- The conference is named SMAIL Conference 2027 (مؤتمر سميل ٢٠٢٧), including both link preview images.
+- Prof. Aamna Al Shehhi is the second area chair of the trustworthy and responsible medical AI track. Professors are titled Prof.
+- The footer year is 2027.
 - Icons from the logo (favicon, Apple touch icon, app icons, web app manifest) and a link preview image in English and Arabic.
 - Every page has Open Graph and X card tags, a canonical link and `hreflang` links, JSON-LD (organization, website, event, breadcrumbs, FAQ), and the sitemap lists the language alternates. The 404 page is `noindex`.
 - New `llms.txt` and `security.txt`, both written at build.

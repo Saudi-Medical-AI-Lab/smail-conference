@@ -1,7 +1,7 @@
 export const program = {
   meta: {
     title: "Program",
-    description: "The program of the First SMAIL Conference: one day in Riyadh with keynote talks, oral and poster sessions, two panels and three awards.",
+    description: "The program of SMAIL Conference 2027: one day in Riyadh with keynote talks, oral and poster sessions, two panels and three awards.",
   },
   lead: "One day of talks, sessions and posters in Riyadh.",
   facts: {

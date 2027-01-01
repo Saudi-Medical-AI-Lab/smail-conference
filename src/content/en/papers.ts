@@ -1,7 +1,7 @@
 export const papers = {
   meta: {
     title: "Call for papers",
-    description: "Call for papers for The First SMAIL Conference: seven medical AI tracks, double-blind review on OpenReview, dates, paper formats, awards, and ethics and policies.",
+    description: "Call for papers for SMAIL Conference 2027: seven medical AI tracks, double-blind review on OpenReview, dates, paper formats, awards, and ethics and policies.",
   },
   lead: "The conference invites research papers in seven areas of medical AI. Every paper is reviewed double-blind by at least three reviewers.",
   review: {

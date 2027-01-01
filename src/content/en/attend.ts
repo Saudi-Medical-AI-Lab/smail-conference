@@ -1,7 +1,7 @@
 export const attend = {
   meta: {
     title: "Attend",
-    description: "Venue, practical information and answers to common questions for the First SMAIL Conference in Riyadh.",
+    description: "Venue, practical information and answers to common questions for SMAIL Conference 2027 in Riyadh.",
   },
   lead: "Venue, practical information and answers to common questions about the conference.",
   venue: {

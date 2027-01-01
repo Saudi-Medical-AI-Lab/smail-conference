@@ -1,5 +1,5 @@
 export const common = {
-  siteName: "The First SMAIL Conference",
+  siteName: "SMAIL Conference 2027",
   orgName: "Specialized Medical AI Lab",
   location: { city: "Riyadh", country: "Saudi Arabia" },
   onThisPage: "On this page",
@@ -25,7 +25,7 @@ export const common = {
     logoAlt: "Saudi Data and AI Authority (SDAIA)",
   },
   footer: {
-    tagline: "The First SMAIL Conference is organized by the Specialized Medical AI Lab (SMAIL).",
+    tagline: "SMAIL Conference 2027 is organized by the Specialized Medical AI Lab (SMAIL).",
     conference: "Conference",
     attend: "Attend",
     contact: "Contact",
@@ -35,7 +35,7 @@ export const common = {
     mainSite: "SMAIL website",
     x: "X",
     linkedin: "LinkedIn",
-    copyright: "© 2026 Specialized Medical AI Lab. All rights reserved.",
+    copyright: "© 2027 Specialized Medical AI Lab. All rights reserved.",
   },
   roles: { generalChair: "General chair", programChair: "Program chair", areaChair: "Area chair", advisor: "Advisory committee" },
   notFound: { title: "Page not found", text: "This page does not exist or has moved.", back: "Go to the home page" },

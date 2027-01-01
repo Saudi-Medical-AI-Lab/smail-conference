@@ -4,7 +4,7 @@ export const trackChairs: string[][] = [
   ["salem", "almasni"],
   ["qiu"],
   ["househ"],
-  ["razzak"],
+  ["razzak", "alshehhi"],
   [],
   ["aleissa"],
 ];

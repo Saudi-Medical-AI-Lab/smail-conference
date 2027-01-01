@@ -1,10 +1,10 @@
 export const home = {
   meta: {
-    title: "The First SMAIL Conference",
-    description: "The First SMAIL Conference: a one-day, peer-reviewed medical AI research conference in Riyadh, on 28 September 2027, under the supervision of SDAIA.",
+    title: "SMAIL Conference 2027",
+    description: "SMAIL Conference 2027: a one-day, peer-reviewed medical AI research conference in Riyadh, on 28 September 2027, under the supervision of SDAIA.",
   },
   hero: {
-    title: "The First SMAIL Conference",
+    title: "SMAIL Conference 2027",
     lead: "A peer-reviewed conference on medical AI research, held in Riyadh.",
     factDate: "Date",
     factPlace: "Place",

@@ -1,7 +1,7 @@
 export const news = {
   meta: {
     title: "News",
-    description: "News and announcements for the First SMAIL Conference, a one-day medical AI research conference in Riyadh.",
+    description: "News and announcements for SMAIL Conference 2027, a one-day medical AI research conference in Riyadh.",
   },
   lead: "News and announcements about the conference.",
   updates: {

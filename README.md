@@ -5,12 +5,12 @@
 <h1 align="center">SMAIL Conference website</h1>
 
 <p align="center">
-  The site of the first SMAIL conference: <a href="https://conference.smail.org.sa">conference.smail.org.sa</a>
+  The site of SMAIL Conference 2027: <a href="https://conference.smail.org.sa">conference.smail.org.sa</a>
 </p>
 
 ## About the conference
 
-The First SMAIL Conference is a one-day medical AI research conference in Riyadh, proposed for 28 September 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). It is organized by the Specialized Medical AI Lab (SMAIL, [smail.org.sa](https://smail.org.sa)).
+SMAIL Conference 2027 is a one-day medical AI research conference in Riyadh, proposed for 28 September 2027, under the supervision of the Saudi Data and AI Authority (SDAIA). It is organized by the Specialized Medical AI Lab (SMAIL, [smail.org.sa](https://smail.org.sa)).
 
 The dates can still change. The pages say "Subject to change" until they are confirmed.
 

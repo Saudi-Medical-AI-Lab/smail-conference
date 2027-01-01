@@ -1,7 +1,7 @@
 export const registration = {
   meta: {
     title: "Registration and scholarships",
-    description: "Registration and scholarships for The First SMAIL Conference, a one-day medical AI conference in Riyadh.",
+    description: "Registration and scholarships for SMAIL Conference 2027, a one-day medical AI conference in Riyadh.",
   },
   title: "Registration",
   lead: "Information on attending the conference in person and on student scholarships.",

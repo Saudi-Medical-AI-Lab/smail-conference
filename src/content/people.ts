@@ -27,7 +27,7 @@ export const people: Person[] = [
   },
   {
     id: "aldeeri",
-    name: "Dr. Abdulrahman Aldeeri",
+    name: "Prof. Abdulrahman Aldeeri",
     roles: ["programChair"],
     affiliation: {
       en: "Assistant Professor, King Saud University; Boston Children's Hospital (Harvard Medical School)",
@@ -60,7 +60,7 @@ export const people: Person[] = [
   },
   {
     id: "almasni",
-    name: "Dr. Mohammed A. Al-masni",
+    name: "Prof. Mohammed A. Al-masni",
     roles: ["areaChair"],
     affiliation: {
       en: "Assistant Professor, Department of Bioengineering, King Fahd University of Petroleum & Minerals (KFUPM)",
@@ -71,7 +71,7 @@ export const people: Person[] = [
   },
   {
     id: "qiu",
-    name: "Dr. Jianing Qiu",
+    name: "Prof. Jianing Qiu",
     roles: ["areaChair"],
     affiliation: {
       en: "Assistant Professor of Personalized Medicine, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
@@ -82,7 +82,7 @@ export const people: Person[] = [
   },
   {
     id: "househ",
-    name: "Dr. Mowafa Househ",
+    name: "Prof. Mowafa Househ",
     roles: ["areaChair"],
     affiliation: {
       en: "Professor, College of Science and Engineering, Hamad Bin Khalifa University (HBKU)",
@@ -93,7 +93,7 @@ export const people: Person[] = [
   },
   {
     id: "razzak",
-    name: "Dr. Imran Razzak",
+    name: "Prof. Imran Razzak",
     roles: ["areaChair"],
     affiliation: {
       en: "Associate Professor of Precision Medicine, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
@@ -103,8 +103,17 @@ export const people: Person[] = [
     photoSource: "Supplied by the organizers",
   },
   {
+    id: "alshehhi",
+    name: "Prof. Aamna Al Shehhi",
+    roles: ["areaChair"],
+    affiliation: {
+      en: "Assistant Professor of Electrical Engineering, Khalifa University",
+      ar: "أستاذ مساعد في الهندسة الكهربائية، جامعة خليفة",
+    },
+  },
+  {
     id: "aleissa",
-    name: "Dr. Mariam AlEissa",
+    name: "Prof. Mariam AlEissa",
     roles: ["areaChair"],
     affiliation: {
       en: "Adjunct Professor, College of Medicine, Alfaisal University",
@@ -115,7 +124,7 @@ export const people: Person[] = [
   },
   {
     id: "yaqub",
-    name: "Dr. Mohammad Yaqub",
+    name: "Prof. Mohammad Yaqub",
     roles: ["advisor"],
     affiliation: {
       en: "Associate Professor of Computer Vision, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
@@ -126,7 +135,7 @@ export const people: Person[] = [
   },
   {
     id: "abdalrazaq",
-    name: "Dr. Alaa Abd-Alrazaq",
+    name: "Prof. Alaa Abd-Alrazaq",
     roles: ["advisor"],
     affiliation: {
       en: "Assistant Professor of Research in Population Health Sciences and Director of AI for Precision Women's Health, Weill Cornell Medicine-Qatar",

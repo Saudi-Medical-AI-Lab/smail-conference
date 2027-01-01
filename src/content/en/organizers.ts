@@ -1,9 +1,9 @@
 export const organizers = {
   meta: {
     title: "Organizers",
-    description: "Chairs and committees of the First SMAIL Conference, organized by the Specialized Medical AI Lab under the supervision of SDAIA.",
+    description: "Chairs and committees of SMAIL Conference 2027, organized by the Specialized Medical AI Lab under the supervision of SDAIA.",
   },
-  lead: "The chairs and committees of the First SMAIL Conference.",
+  lead: "The chairs and committees of SMAIL Conference 2027.",
   committee: {
     title: "Organizing committee",
     generalChair: "General chair",

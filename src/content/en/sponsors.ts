@@ -1,7 +1,7 @@
 export const sponsors = {
   meta: {
     title: "Sponsors",
-    description: "Sponsorship tiers for the First SMAIL Conference, a one-day medical AI research conference in Riyadh under the supervision of SDAIA.",
+    description: "Sponsorship tiers for SMAIL Conference 2027, a one-day medical AI research conference in Riyadh under the supervision of SDAIA.",
   },
   lead: "Three sponsorship tiers for organizations that want to support medical AI research in the Kingdom.",
   tiers: {
